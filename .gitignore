@@ -1,0 +1,23 @@
+# FROZEN. Generated artefacts are NEVER committed (second-largest source of merge conflicts).
+.env
+__pycache__/
+*.pyc
+.venv/
+traces/
+output/
+eval/results/
+models/
+*.gguf
+*.safetensors
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+*.log

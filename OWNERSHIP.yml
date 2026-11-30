@@ -1,0 +1,155 @@
+# OWNERSHIP.yml -- machine-readable path ownership. OWNER: JOINT. STATUS: FROZEN.
+# Read by scripts/check_ownership.py (required PR check) and mirrored by .github/CODEOWNERS.
+# Rules are evaluated TOP TO BOTTOM; the FIRST matching glob wins. A path that matches no glob FAILS CI.
+# Glob syntax: `*` = any chars inside one path segment, `**` = any depth (including zero segments), `?` = one char.
+# Owners: ibrahim | salman | joint
+
+version: 1
+
+# GitHub login of each member. check_ownership.py resolves the PR author from this map and
+# fails CLOSED if a login still equals the sentinel `salman-login-unset`.
+# Set it once with:  scripts/set_login.sh salman <github-login>   (a joint/* PR, both approvals).
+logins:
+  ibrahim: ibrahimshaykh
+  salman: salman-login-unset
+
+# Files that may change ONLY on a joint/* branch even if they are otherwise owned (FROZEN contracts).
+frozen:
+  - OWNERSHIP.yml
+  - .github/CODEOWNERS
+  - CLAUDE.md
+  - schemas/**
+  - harness/01_*
+  - harness/02_*
+  - harness/03_*
+  - harness/04_*
+  - harness/05_*
+  - harness/06_*
+  - harness/07_*
+  - harness/08_*
+  - harness/09_*
+  - harness/1*
+  - harness/2*
+  - harness/30_*
+  - docs/API_CONTRACT.md
+  - docs/PORT_MAP.md
+  - docs/SERVICE_DNS.md
+  - docker-compose.yml
+  - .env.example
+  - .gitignore
+  - requirements-dev.txt
+  - alembic.ini
+  - migrations/env.py
+  - migrations/versions/0001_initial_schema.py
+
+rules:
+  # ---------------- trackers (exceptions inside harness/) ----------------
+  - { glob: "harness/00a_TRACKER_IBRAHIM.md", owner: ibrahim }
+  - { glob: "harness/00b_TRACKER_SALMAN.md",  owner: salman }
+
+  # ---------------- IBRAHIM : Stream A (Intelligence and Decision Core) ----------------
+  - { glob: "services/kb/**",           owner: ibrahim }
+  - { glob: "services/analyst/**",      owner: ibrahim }
+  - { glob: "services/validators/**",   owner: ibrahim }
+  - { glob: "services/scorer/**",       owner: ibrahim }
+  - { glob: "services/verdict/**",      owner: ibrahim }
+  - { glob: "jobs/ingestion/**",        owner: ibrahim }
+  - { glob: "jobs/finetune/**",         owner: ibrahim }
+  - { glob: "rubrics/**",               owner: ibrahim }
+  - { glob: "prompts/stream-a/**",      owner: ibrahim }
+  - { glob: "config/weights.yaml",          owner: ibrahim }
+  - { glob: "config/thresholds.yaml",       owner: ibrahim }
+  - { glob: "config/rubric_versions.yaml",  owner: ibrahim }
+  - { glob: "eval/retrieval/**",        owner: ibrahim }
+  - { glob: "eval/finetune/**",         owner: ibrahim }
+  - { glob: "eval/test_targets_stream_a.txt", owner: ibrahim }
+  - { glob: "k8s/kb.yaml",                 owner: ibrahim }
+  - { glob: "k8s/analyst.yaml",            owner: ibrahim }
+  - { glob: "k8s/validators.yaml",         owner: ibrahim }
+  - { glob: "k8s/scorer.yaml",             owner: ibrahim }
+  - { glob: "k8s/verdict.yaml",            owner: ibrahim }
+  - { glob: "k8s/configmap-verdict.yaml",  owner: ibrahim }
+  - { glob: "k8s/cronjob-ingestion.yaml",  owner: ibrahim }
+  - { glob: "k8s/job-model-import.yaml",   owner: ibrahim }
+  - { glob: "compose/stream-a.yml",        owner: ibrahim }
+  - { glob: "env/stream-a.env.example",    owner: ibrahim }
+  - { glob: "migrations/versions/kb/**",   owner: ibrahim }
+  - { glob: "data/snapshot/**",            owner: ibrahim }
+  - { glob: "docs/run_ibrahim.md",         owner: ibrahim }
+  - { glob: "docs/handover/ibrahim/**",    owner: ibrahim }
+
+  # ---------------- SALMAN : Stream B (Product Surface, Agent Ops and Platform) ----------------
+  - { glob: "services/gateway/**",      owner: salman }
+  - { glob: "services/ui/**",           owner: salman }
+  - { glob: "services/persistence/**",  owner: salman }
+  - { glob: "services/orchestrator/**", owner: salman }
+  - { glob: "services/scouts/**",       owner: salman }
+  - { glob: "services/tools/**",        owner: salman }
+  - { glob: "services/ideation/**",     owner: salman }
+  - { glob: "services/critic/**",       owner: salman }
+  - { glob: "services/agentops/**",     owner: salman }
+  - { glob: "jobs/evaluation/**",       owner: salman }
+  - { glob: "prompts/stream-b/**",      owner: salman }
+  - { glob: "config/budgets.yaml",      owner: salman }
+  - { glob: "config/allowlist.yaml",    owner: salman }
+  - { glob: "eval/behaviour/**",        owner: salman }
+  - { glob: "eval/test_targets_stream_b.txt", owner: salman }
+  - { glob: "k8s/_shared/**",           owner: salman }
+  - { glob: "k8s/gateway.yaml",         owner: salman }
+  - { glob: "k8s/ui.yaml",              owner: salman }
+  - { glob: "k8s/persistence.yaml",     owner: salman }
+  - { glob: "k8s/orchestrator.yaml",    owner: salman }
+  - { glob: "k8s/tools.yaml",           owner: salman }
+  - { glob: "k8s/ideation.yaml",        owner: salman }
+  - { glob: "k8s/critic.yaml",          owner: salman }
+  - { glob: "k8s/agentops.yaml",        owner: salman }
+  - { glob: "k8s/cronjob-scouts.yaml",  owner: salman }
+  - { glob: "k8s/job-eval.yaml",        owner: salman }
+  - { glob: ".github/workflows/**",     owner: salman }
+  - { glob: "Jenkinsfile",              owner: salman }
+  - { glob: "scripts/**",               owner: salman }
+  - { glob: "compose/stream-b.yml",     owner: salman }
+  - { glob: "env/stream-b.env.example", owner: salman }
+  - { glob: "migrations/versions/app/**", owner: salman }
+  - { glob: "docs/run_salman.md",       owner: salman }
+  - { glob: "docs/handover/salman/**",  owner: salman }
+
+  # ---------------- JOINT (joint/* branch, `joint:` PR title, approval from BOTH) ----------------
+  - { glob: "OWNERSHIP.yml",            owner: joint }
+  - { glob: ".github/CODEOWNERS",      owner: joint }
+  - { glob: ".github/PULL_REQUEST_TEMPLATE.md", owner: joint }
+  - { glob: ".github/ISSUE_TEMPLATE/**", owner: joint }
+  - { glob: "CLAUDE.md",               owner: joint }
+  - { glob: "schemas/**",              owner: joint }
+  - { glob: "harness/**",              owner: joint }
+  - { glob: "docs/API_CONTRACT.md",    owner: joint }
+  - { glob: "docs/PORT_MAP.md",        owner: joint }
+  - { glob: "docs/SERVICE_DNS.md",     owner: joint }
+  - { glob: "docs/team_assignments.md", owner: joint }
+  - { glob: "docs/spec/**",            owner: joint }
+  - { glob: "alembic.ini",             owner: joint }
+  - { glob: "migrations/env.py",       owner: joint }
+  - { glob: "migrations/script.py.mako", owner: joint }
+  - { glob: "migrations/versions/0001_initial_schema.py", owner: joint }
+  - { glob: "docker-compose.yml",      owner: joint }
+  - { glob: ".env.example",            owner: joint }
+  - { glob: ".gitignore",              owner: joint }
+  - { glob: ".dockerignore",           owner: joint }
+  - { glob: ".pre-commit-config.yaml", owner: joint }
+  - { glob: "pyproject.toml",          owner: joint }
+  - { glob: "mypy.ini",                owner: joint }
+  - { glob: "requirements-dev.txt",    owner: joint }
+  - { glob: "Makefile",                owner: joint }
+  - { glob: "README.md",               owner: joint }
+  - { glob: "eval/labelled/**",        owner: joint }
+  - { glob: "eval/audits/**",          owner: joint }
+  - { glob: "docs/report/**",          owner: joint }
+  - { glob: "docs/decisions/**",       owner: joint }
+  - { glob: "docs/ai_usage_log.md",    owner: joint }
+  - { glob: "docs/contribution_table.md", owner: joint }
+  - { glob: "docs/MERGE_CONFLICT_EXERCISE.md", owner: joint }
+  # Top-level skeleton marker files of otherwise-split directories:
+  - { glob: "services/OWNER.md",      owner: joint }
+  - { glob: "jobs/OWNER.md",          owner: joint }
+  - { glob: "k8s/OWNER.md",           owner: joint }
+  - { glob: "k8s/namespace.yaml",     owner: salman }
