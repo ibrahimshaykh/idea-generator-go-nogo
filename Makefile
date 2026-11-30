@@ -30,8 +30,8 @@ own:           ## run the ownership guard against origin/main (set PR_AUTHOR, PR
 	python scripts/check_ownership.py
 
 cluster:       ## kind-free: minikube with Calico (CNI that ENFORCES NetworkPolicy)
-	minikube start --cni=calico --cpus=4 --memory=6144 --driver=docker
-	kubectl get pods -n kube-system -l k8s-app=calico-node
+	minikube start -p idea-validator --cni=calico --cpus=4 --memory=5500 --driver=docker
+	kubectl --context idea-validator get pods -n kube-system -l k8s-app=calico-node
 
 deploy:        ## build stub/real images into the minikube daemon, apply manifests
 	bash scripts/deploy_local.sh
