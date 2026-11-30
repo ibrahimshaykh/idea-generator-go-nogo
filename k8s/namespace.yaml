@@ -1,0 +1,6 @@
+# OWNER: salman
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: idea-validator
+  labels: {part-of: idea-validator}

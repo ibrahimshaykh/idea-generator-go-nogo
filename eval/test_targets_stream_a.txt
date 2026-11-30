@@ -1,0 +1,4 @@
+# OWNER: ibrahim. One pytest path per line. Register your tests HERE; never edit .github/workflows/pr-checks.yml.
+services/verdict/tests
+eval/retrieval
+eval/audits

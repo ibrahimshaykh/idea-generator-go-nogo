@@ -1,0 +1,59 @@
+# OWNER: salman. Requires a CNI that ENFORCES NetworkPolicy: Calico (minikube start --cni=calico). Verified by scripts/netpol_test.sh.
+# 1) default deny ALL egress  2) DNS  3) intra-namespace traffic (pods labelled egress-intra)  4) ui -> gateway ONLY
+# 5) internet egress ONLY for pods labelled egress-internet=true (M5 tools).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny-egress, namespace: idea-validator}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-dns, namespace: idea-validator}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-intra-namespace, namespace: idea-validator}
+spec:
+  podSelector: {matchLabels: {egress-intra: "true"}}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector: {}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ui-to-gateway-only, namespace: idea-validator}
+spec:
+  podSelector: {matchLabels: {app: ui}}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector: {matchLabels: {app: gateway}}
+      ports:
+        - {protocol: TCP, port: 8001}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-internet-m5-only, namespace: idea-validator}
+spec:
+  podSelector: {matchLabels: {egress-internet: "true"}}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16]
+      ports:
+        - {protocol: TCP, port: 443}
+        - {protocol: TCP, port: 80}

@@ -1,0 +1,17 @@
+# OWNER: salman. Build context is the repo root (..) so each image can COPY schemas/.
+services:
+  gateway:
+    build: {context: .., dockerfile: services/gateway/Dockerfile}
+    image: gateway:dev
+    environment: {ORCHESTRATOR_URL: "http://orchestrator:8002"}
+    ports: ["8001:8001"]
+    depends_on: [orchestrator]
+  orchestrator:
+    build: {context: .., dockerfile: services/orchestrator/Dockerfile}
+    image: orchestrator:dev
+    environment: {KB_URL: "http://kb:8020", SCORER_URL: "http://scorer:8023", VERDICT_URL: "http://verdict:8024"}
+    ports: ["8002:8002"]
+  tools:
+    build: {context: .., dockerfile: services/tools/Dockerfile}
+    image: tools:dev
+    ports: ["8004:8004"]

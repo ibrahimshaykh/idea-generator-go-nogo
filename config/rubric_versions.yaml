@@ -1,0 +1,3 @@
+# OWNER: ibrahim.  Active rubric version per dimension. Bumping any value changes the cache key and invalidates old verdicts.
+rubric_set: r1
+dimensions: {demand_pain: 1, competition: 1, differentiation: 1, feasibility: 1, risk: 1, learning: 1}

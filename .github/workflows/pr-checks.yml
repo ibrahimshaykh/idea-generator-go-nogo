@@ -1,0 +1,121 @@
+# OWNER: salman. The workflow YAML is NEVER edited to add tests: each stream registers pytest paths in
+# eval/test_targets_stream_a.txt / eval/test_targets_stream_b.txt. All jobs below are REQUIRED status checks on main.
+name: pr-checks
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  ownership-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - run: git fetch origin main:refs/remotes/origin/main
+      - name: Ownership guard
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_BRANCH: ${{ github.head_ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/check_ownership.py
+      - name: CODEOWNERS mirrors OWNERSHIP.yml
+        run: python scripts/gen_codeowners.py --check
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+
+  mypy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt
+      - run: bash scripts/run_mypy.sh
+
+  verdict-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt
+      - run: pytest services/verdict -q --import-mode=importlib
+      - name: Stream test targets (each stream owns its own list)
+        run: bash scripts/run_targets.sh eval/test_targets_stream_a.txt eval/test_targets_stream_b.txt
+
+  ui-component-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: UI component tests
+        run: |
+          if [ -f services/ui/package.json ]; then
+            cd services/ui && npm ci && npm test -- --run
+          else
+            echo "::warning::services/ui/package.json not created yet (Tier-1 evaluator fails the project if still absent after week 2)"
+          fi
+
+  retrieval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt
+      - name: Retrieval quality gate (fails below stored baseline)
+        run: pytest eval/retrieval -q --import-mode=importlib
+
+  docker-build-and-trivy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build every service image (tag = commit SHA) and scan with Trivy (CRITICAL fails the job)
+        run: |
+          set -euo pipefail
+          for d in services/*/; do
+            s=$(basename "$d"); [ -f "$d/Dockerfile" ] || continue
+            docker build -f "$d/Dockerfile" -t "$s:${{ github.sha }}" .
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1 \
+              image --exit-code 1 --severity CRITICAL --ignore-unfixed "$s:${{ github.sha }}"
+          done
+
+  manifest-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - name: Generated ConfigMaps are up to date
+        run: bash scripts/render_configmaps.sh --check
+      - name: kubeconform
+        run: |
+          curl -sL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          for f in $(ls k8s/*.yaml k8s/_shared/*.yaml); do sed "s/IMAGE_TAG/ci/g" "$f"; echo ---; done > /tmp/all.yaml
+          ./kubeconform -strict -summary -ignore-missing-schemas /tmp/all.yaml
+      - name: Every workload has probes, resources, non-root and a non-latest tag
+        run: python scripts/check_manifests.py

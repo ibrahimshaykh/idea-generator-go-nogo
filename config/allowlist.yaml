@@ -1,0 +1,8 @@
+# OWNER: salman.  Domain allow-list for M5 (the only internet exit). Official APIs first.
+user_agent: "IdeaValidatorBot/1.0 (university course project; contact via repository issues)"
+domains:
+  hacker-news.firebaseio.com: {rate_per_min: 60, robots: not_applicable_official_api}
+  api.github.com:             {rate_per_min: 30, robots: not_applicable_official_api}
+  api.producthunt.com:        {rate_per_min: 20, robots: not_applicable_official_api}
+  oauth.reddit.com:           {rate_per_min: 30, robots: not_applicable_official_api}
+  www.ycombinator.com:        {rate_per_min: 6,  robots: enforce}

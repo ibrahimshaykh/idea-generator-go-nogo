@@ -1,0 +1,28 @@
+# FROZEN thin file. OWNER: JOINT. Each stream edits ONLY its own fragment (compose/stream-a.yml | compose/stream-b.yml).
+# `make up` runs the whole stack. Compose is for development only; the deployment target is Kubernetes.
+include:
+  - compose/stream-a.yml   # Ibrahim: kb, analyst, validators, scorer, verdict
+  - compose/stream-b.yml   # Salman : gateway, ui, orchestrator, scouts, tools, ideation, critic, agentops, persistence
+
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env and set POSTGRES_PASSWORD}
+      POSTGRES_DB: idea_validator
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U app -d idea_validator"], interval: 5s, retries: 10}
+  redis:
+    image: redis:7.4.1-alpine
+    ports: ["6379:6379"]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 10}
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    ports: ["6333:6333"]
+    volumes: ["qdrantdata:/qdrant/storage"]
+
+volumes:
+  pgdata: {}
+  qdrantdata: {}

@@ -1,0 +1,6 @@
+# OWNER: salman.  Per-run caps enforced in the orchestrator AND the tool layer.
+discover: {max_tokens: 200000, max_pages: 40, max_steps: 120, max_cost_usd: 0.50, max_debate_rounds: 3}
+validate: {max_tokens: 120000, max_pages: 25, max_steps: 80, max_cost_usd: 0.30}
+approval_required_above_usd: 0.20
+retries: {max: 2}
+timeouts_s: {tool: 15, model: 30, agent: 60}

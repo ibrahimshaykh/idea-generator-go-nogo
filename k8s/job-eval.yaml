@@ -1,0 +1,32 @@
+# OWNER: salman. Evaluation Job (Guide 7/8): runs the harness on the labelled set + behaviour checks, writes eval/results/*.json.
+# Applied by Jenkins nightly (TimerTrigger) and manually: sed "s#IMAGE_TAG#<sha>#" k8s/job-eval.yaml | kubectl apply -f -
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: evaluation
+  namespace: idea-validator
+  labels: {app: evaluation, part-of: idea-validator}
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: evaluation, part-of: idea-validator, egress-intra: "true"}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: evaluation
+          image: evaluation:IMAGE_TAG
+          args: ["--labelled", "/data/labelled", "--baseline", "/data/baseline.json", "--out", "/results"]
+          env:
+            - {name: GATEWAY_URL, value: "http://gateway:8001"}
+            - {name: AGENTOPS_URL, value: "http://agentops:8007"}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: results, mountPath: /results}]
+      volumes:
+        - {name: results, emptyDir: {}}

@@ -1,0 +1,9 @@
+# OWNER: ibrahim.  Starting values (Description 5.3); tuned per Guide Section 10 -> final values recorded here.
+T_go: 70
+T_no: 50
+floor: 1.5                    # applies to the FIRST FIVE dimensions only; `learning` is exempt
+confidence_min: 0.5
+confidence_weights: {mean_dimension_confidence: 0.7, source_coverage: 0.3, source_target: 5}
+challenge: {score_penalty: 0.5, score_penalty_cap: 1.0, confidence_penalty: 0.1}
+sensitivity: {weight_delta: 0.2, score_delta: 1.0}     # 6 weights x 2 + least-confident score x 2 = 14 runs
+duplicate_differentiation_min: 3                       # inclusive

@@ -1,0 +1,16 @@
+# syntax=docker/dockerfile:1
+# Build context = REPO ROOT.  docker build -f services/orchestrator/Dockerfile -t orchestrator:$TAG .
+FROM python:3.12.7-slim AS build
+WORKDIR /app
+COPY services/orchestrator/requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+FROM python:3.12.7-slim
+RUN useradd --system --uid 10001 --create-home app
+WORKDIR /app
+COPY --from=build /install /usr/local
+COPY services/orchestrator/src/ ./src/
+USER 10001
+EXPOSE 8002
+ENV PORT=8002
+CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]

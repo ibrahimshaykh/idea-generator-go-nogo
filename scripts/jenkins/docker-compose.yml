@@ -1,0 +1,12 @@
+# OWNER: salman. Jenkins in a container with Docker access. The kubeconfig is added in the Jenkins UI as a
+# "Secret file" credential with id `kubeconfig-test` (Manage Jenkins -> Credentials). It is NEVER committed.
+services:
+  jenkins:
+    build: .
+    ports: ["8080:8080", "50000:50000"]
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    user: root          # needed for the docker socket on a dev laptop; do not do this on a shared server
+volumes:
+  jenkins_home: {}

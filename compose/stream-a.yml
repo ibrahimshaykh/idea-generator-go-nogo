@@ -1,0 +1,16 @@
+# OWNER: ibrahim. Build context is the repo root (..) so each image can COPY schemas/.
+# Only services that already have a Dockerfile are listed; add yours here when you add its Dockerfile.
+services:
+  kb:
+    build: {context: .., dockerfile: services/kb/Dockerfile}
+    image: kb:dev
+    ports: ["8020:8020"]
+  scorer:
+    build: {context: .., dockerfile: services/scorer/Dockerfile}
+    image: scorer:dev
+    ports: ["8023:8023"]
+  verdict:
+    build: {context: .., dockerfile: services/verdict/Dockerfile}
+    image: verdict:dev
+    ports: ["8024:8024"]
+    volumes: ["../config:/config:ro"]

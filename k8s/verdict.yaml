@@ -1,0 +1,48 @@
+# OWNER: ibrahim. Deployment + Service for verdict (thin-slice stub; the owner replaces src/ with the real module).
+# requests/limits are PLACEHOLDERS until scripts/measure_resources.sh records `kubectl top` data (docs/report/resource_measurements.md).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: verdict
+  namespace: idea-validator
+  labels: {app: verdict, part-of: idea-validator}
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: verdict}
+  template:
+    metadata:
+      labels: {app: verdict, part-of: idea-validator, egress-intra: "true"}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: verdict
+          image: verdict:IMAGE_TAG
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8024}]
+          env:
+            - {name: PORT, value: "8024"}
+          readinessProbe: {httpGet: {path: /ready, port: 8024}, initialDelaySeconds: 3, periodSeconds: 5, failureThreshold: 3}
+          livenessProbe:  {httpGet: {path: /health, port: 8024}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits:   {cpu: 250m, memory: 160Mi}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: config, mountPath: /config, readOnly: true}]
+      volumes:
+        - {name: config, configMap: {name: verdict-config}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: verdict
+  namespace: idea-validator
+  labels: {app: verdict}
+spec:
+  selector: {app: verdict}
+  ports: [{name: http, port: 8024, targetPort: 8024}]
