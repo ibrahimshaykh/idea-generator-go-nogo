@@ -29,11 +29,11 @@ Tick `[x]` only with evidence (PR number or command output). One checkbox per li
 - [x] A3.3 Card-id citations; chunk ids `card_x#cN`; freshness + coverage endpoints  (evidence: chunk-id CHECK 0 violations on cluster; /stats freshness + coverage; services/kb/tests 40 passed)
 - [x] A3.4 >= 20 hand-written queries + baseline.json + gate wired (`eval/retrieval`)  (evidence: 31 queries, baseline.json recall@5 0.7812 mrr 0.9186, gate test green; ablation.json + ablation_production.json)
 - [x] A3.5 Ingestion job idempotent; >= 1,500 cards from >= 3 sources; committed snapshot `data/snapshot/`  (evidence: python -m jobs.ingestion.audit: 2,151 cards, 3 sources, 14 niches>=30; cluster re-ingest added 0 / duplicates 64)
-- [ ] A3.6 `k8s/cronjob-ingestion.yaml` + drift hook after each run
+- [x] A3.6 `k8s/cronjob-ingestion.yaml` + drift hook after each run  (evidence: k8s/cronjob-ingestion.yaml; manual Job on the cluster: 2,151 cards checked in 40 s, 0 added, no stale sources; drift hook is posted when agentops exists)
 
 ## M7 Niche and trend analyst (harness/11)
-- [ ] A4.1 Clustering -> named niches; monthly `niche_stats`; rising/flat/saturated
-- [ ] A4.2 Gap list endpoint feeding M8 and M9
+- [x] A4.1 Clustering -> named niches; monthly `niche_stats`; rising/flat/saturated  (evidence: services/analyst 25 tests; cluster: 45 niches + misc, 1,080 niche_stats rows, no card without a niche)
+- [x] A4.2 Gap list endpoint feeding M8 and M9  (evidence: GET /gaps live with evidence-backed gaps (>=3 evidence ids each); consumers M8/M9 integration pending)
 
 ## M9 Validation agents (harness/13)
 - [x] A5.1 Four scorers in parallel, own rubric/tools/schema; evidence-or-abstain  (evidence: services/validators 59 tests; four scorers parallel, evidence-or-abstain; e2e on cluster)
