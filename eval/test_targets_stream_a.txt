@@ -3,3 +3,5 @@ services/verdict/tests
 eval/retrieval
 eval/audits
 services/validators/tests
+jobs/ingestion/tests
+services/kb/tests
