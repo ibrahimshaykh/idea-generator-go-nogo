@@ -12,6 +12,7 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/
 WORKDIR /app
 COPY --from=build /install /usr/local
 COPY services/verdict/src/ ./src/
+COPY schemas/ ./schemas/
 USER 10001
 EXPOSE 8024
 ENV PORT=8024
