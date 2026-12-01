@@ -83,6 +83,8 @@ spec:
         - name: qdrant
           image: qdrant/qdrant:v1.12.4
           ports: [{containerPort: 6333}]
+          env:   # non-root: the default ./snapshots is not writable, so keep snapshots on the data volume
+            - {name: QDRANT__STORAGE__SNAPSHOTS_PATH, value: /qdrant/storage/snapshots}
           readinessProbe: {tcpSocket: {port: 6333}, periodSeconds: 5}
           livenessProbe: {tcpSocket: {port: 6333}, initialDelaySeconds: 15, periodSeconds: 10}
           resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 512Mi}}
