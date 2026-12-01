@@ -113,3 +113,12 @@ def test_competitor_check_endpoint(client: TestClient) -> None:
 def test_stats_endpoint(client: TestClient) -> None:
     stats = client.get("/stats").json()
     assert stats["cards"] == 6 and stats["chunks"] >= 12 and "stale_sources" in stats and "niches_below_min" in stats
+
+
+def test_niche_tags_are_derived_data_not_card_content(client: TestClient) -> None:
+    """M7 rewrites niche tags; a re-ingested snapshot carrying the old taxonomy tags must count as unchanged, not as an update."""
+    first = {**idea_card(400), "niche_tags": ["productivity"]}
+    client.post("/ingest", json={"cards": [first]})
+    again = {**first, "niche_tags": ["fintech", "education"]}
+    out = client.post("/ingest", json={"cards": [again]}).json()
+    assert out["added"] == 0 and out["updated"] == 0 and out["duplicates"] == 1

@@ -70,7 +70,9 @@ def build_reranker(name: str) -> Reranker:
 
 
 def fingerprint(card: dict[str, Any]) -> str:
-    keep = {k: card.get(k) for k in ("name", "summary", "problem", "customer", "niche_tags", "text", "url", "published_at")}
+    keep = {
+        k: card.get(k) for k in ("name", "summary", "problem", "customer", "text", "url", "published_at")
+    }  # niche tags are M7's output, not content
     return hashlib.sha256(json.dumps(keep, sort_keys=True, default=str).encode("utf-8")).hexdigest()
 
 
@@ -170,6 +172,14 @@ def create_app(index: MemoryIndex | None = None) -> FastAPI:
     @app.post("/competitors/check")
     def competitors(body: CompetitorCheck) -> dict[str, Any]:
         return get_index().check_competitors(body.names)
+
+    @app.post("/admin/reload")
+    def reload() -> dict[str, Any]:
+        """Re-read card metadata from Postgres (M7 rewrites niches and niche tags). A no-op for the in-memory backend."""
+        idx = get_index()
+        if hasattr(idx, "load_cards") and idx.backend == "pg":
+            idx.load_cards()
+        return {"reloaded": idx.backend == "pg", "cards": len(idx.cards), "kb_index_version": idx.version}
 
     @app.post("/ingest")
     def ingest(body: IngestRequest) -> dict[str, Any]:

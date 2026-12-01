@@ -136,3 +136,13 @@ def test_stats_and_competitor_check(pg) -> None:
     assert stats["cards"] >= 5 and stats["chunks"] >= 10
     assert index.check_competitors(["Remindly", "Ghostapp"])["missing"] == ["Ghostapp"]
     assert index.get_card(f"{PREFIX}02")["text"].startswith("Kubeview.")
+
+
+def test_a_content_update_never_overwrites_the_niches_m7_assigned(pg) -> None:
+    index, _ = pg
+    index._query("UPDATE cards SET niche_tags = ARRAY['m7-niche'], niche = NULL WHERE id = %s", (f"{PREFIX}03",))
+    index.load_cards()
+    changed = {**CORPUS[2], "summary": "Flashcards with spaced repetition, now with audio", "niche_tags": ["education"]}
+    index.add_card(changed)
+    assert index._query("SELECT niche_tags FROM cards WHERE id = %s", (f"{PREFIX}03",))[0][0] == ["m7-niche"]
+    assert index.cards[f"{PREFIX}03"]["niche_tags"] == ["m7-niche"]
