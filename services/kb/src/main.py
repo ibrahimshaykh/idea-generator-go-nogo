@@ -112,7 +112,7 @@ def create_app(index: MemoryIndex | None = None) -> FastAPI:
                 if snapshot:
                     state["loaded"] = load_snapshot(idx, Path(snapshot))
                 state["index"] = idx
-        return state["index"]  # type: ignore[no-any-return]
+        return state["index"]
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:

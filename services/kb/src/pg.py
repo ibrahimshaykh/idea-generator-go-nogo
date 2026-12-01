@@ -30,6 +30,8 @@ from .rerank import Reranker
 COLLECTION = "chunks"
 NAMESPACE = uuid.UUID("6f1c0a5e-3d2b-4e8a-9c1d-5b7a2f0e4c11")
 UPSERT_BATCH = 256
+MAX_QUERY_TERMS = 8
+MAX_CANDIDATES = 700  # bound on the chunks `ts_rank_cd` has to rank per query (about 1 ms each on the small cluster)
 
 
 def point_id(chunk_id: str) -> str:
@@ -49,6 +51,7 @@ class PgIndex(MemoryIndex):
     ) -> None:
         super().__init__(embedder, reranker, clock)
         self._lock = threading.RLock()
+        self._df: dict[str, int] | None = None
         self._pg = psycopg2.connect(dsn)
         self._pg.autocommit = True
         self._qdrant = httpx.Client(base_url=qdrant_url.rstrip("/"), timeout=60)
@@ -127,6 +130,7 @@ class PgIndex(MemoryIndex):
                     )
                 self.cards[card["id"]] = {k: v for k, v in card.items() if k not in ("text", "dedupe_key")}
             self._delete_stale_points(cards)
+            self._df = None  # chunk contents changed: document frequencies are recomputed on the next search
             for start in range(0, len(points), UPSERT_BATCH):
                 self._qdrant.put(
                     f"/collections/{COLLECTION}/points?wait=true", json={"points": points[start : start + UPSERT_BATCH]}
@@ -212,12 +216,37 @@ class PgIndex(MemoryIndex):
         response.raise_for_status()
         return [hit["payload"]["chunk_id"] for hit in response.json()["result"]]
 
+    def _document_frequencies(self) -> dict[str, int]:
+        """lexeme -> number of chunks containing it (from ts_stat). Cached; recomputed after the chunk table changes."""
+        if self._df is None:
+            self._df = {word: int(n) for word, n in self._query("SELECT word, ndoc FROM ts_stat('SELECT tsv FROM chunks')")}
+        return self._df
+
+    def _query_lexemes(self, query: str) -> list[str]:
+        """The query's most informative lexemes: stemmed by Postgres itself, stopwords dropped, unseen words dropped, rarest first."""
+        rows = self._query("SELECT unnest(tsvector_to_array(to_tsvector('english', %s)))", (" ".join(raw_words(query)),))
+        df = self._document_frequencies()
+        lexemes = sorted({r[0] for r in rows if df.get(r[0])}, key=lambda w: (df[w], w))
+        chosen: list[str] = []
+        budget = 0
+        for word in lexemes:  # rarest first, until the terms together could match about MAX_CANDIDATES chunks (always keep at least one)
+            if chosen and (len(chosen) >= MAX_QUERY_TERMS or budget + df[word] > MAX_CANDIDATES):
+                break
+            chosen.append(word)
+            budget += df[word]
+        return chosen
+
     def _sparse_ranked(self, query: str, allowed_cards: set[str] | None) -> list[str]:
-        terms = sorted(set(raw_words(query)))  # raw words: the `english` text-search config stems them itself
-        if not terms:
+        """Top chunks by cover density (`ts_rank_cd`) over the query's rarest lexemes (OR).
+
+        Ranking every chunk that matches a common word costs seconds (8.6 s for a sentence-long query); the rare terms carry the signal.
+        """
+        lexemes = self._query_lexemes(query)
+        if not lexemes:
             return []
-        sql = "SELECT chunk_id FROM chunks, to_tsquery('english', %s) q WHERE tsv @@ q"
-        params: list[Any] = [" | ".join(terms)]
+        tsquery = " | ".join(f"'{w}'" for w in lexemes)  # quoted lexemes are used as-is: no second round of stemming
+        sql = "SELECT chunk_id FROM chunks, (SELECT %s::tsquery AS q) AS qq WHERE tsv @@ q"
+        params: list[Any] = [tsquery]
         if allowed_cards is not None:
             sql += " AND card_id = ANY(%s)"
             params.append(sorted(allowed_cards))

@@ -1,4 +1,4 @@
-# OWNER: ibrahim. Deployment + Service for kb (thin-slice stub; the owner replaces src/ with the real module).
+# OWNER: ibrahim. M6 knowledge base: Postgres is authoritative, Qdrant holds the vectors (both StatefulSets in k8s/_shared/stateful.yaml).
 # requests/limits are PLACEHOLDERS until scripts/measure_resources.sh records `kubectl top` data (docs/report/resource_measurements.md).
 apiVersion: apps/v1
 kind: Deployment
@@ -27,11 +27,18 @@ spec:
           ports: [{containerPort: 8020}]
           env:
             - {name: PORT, value: "8020"}
-          readinessProbe: {httpGet: {path: /ready, port: 8020}, initialDelaySeconds: 3, periodSeconds: 5, failureThreshold: 3}
+            - {name: KB_BACKEND, value: pg}
+            - {name: POSTGRES_HOST, value: postgres}
+            - {name: QDRANT_URL, value: "http://qdrant:6333"}
+            - {name: EMBEDDER, value: hashing}
+            - {name: RERANKER, value: lexical}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: app-secrets, key: POSTGRES_PASSWORD}}
+          readinessProbe: {httpGet: {path: /ready, port: 8020}, initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 6}
           livenessProbe:  {httpGet: {path: /health, port: 8020}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
           resources:
-            requests: {cpu: 50m, memory: 64Mi}
-            limits:   {cpu: 250m, memory: 160Mi}
+            requests: {cpu: 100m, memory: 128Mi}
+            limits:   {cpu: 500m, memory: 256Mi}
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
 ---
 apiVersion: v1
