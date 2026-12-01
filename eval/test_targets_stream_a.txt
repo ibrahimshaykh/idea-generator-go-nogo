@@ -5,3 +5,5 @@ eval/audits
 services/validators/tests
 jobs/ingestion/tests
 services/kb/tests
+services/scorer/tests
+services/validators/tests
