@@ -1,0 +1,118 @@
+{
+  "hybrid": {
+    "mode": "hybrid",
+    "mrr": 0.871,
+    "n_queries": 31,
+    "ndcg_at_10": 0.7977,
+    "per_kind": {
+      "exact_name": {
+        "mrr": 1.0,
+        "n": 10,
+        "recall_at_5": 1.0
+      },
+      "filtered": {
+        "mrr": 0.9167,
+        "n": 6,
+        "recall_at_5": 0.9667
+      },
+      "niche": {
+        "mrr": 1.0,
+        "n": 4,
+        "recall_at_5": 0.75
+      },
+      "problem": {
+        "mrr": 0.6818,
+        "n": 11,
+        "recall_at_5": 0.5152
+      }
+    },
+    "recall_at_5": 0.7892
+  },
+  "hybrid+rerank": {
+    "mode": "hybrid+rerank",
+    "mrr": 0.9186,
+    "n_queries": 31,
+    "ndcg_at_10": 0.8095,
+    "per_kind": {
+      "exact_name": {
+        "mrr": 1.0,
+        "n": 10,
+        "recall_at_5": 1.0
+      },
+      "filtered": {
+        "mrr": 1.0,
+        "n": 6,
+        "recall_at_5": 0.9667
+      },
+      "niche": {
+        "mrr": 1.0,
+        "n": 4,
+        "recall_at_5": 0.75
+      },
+      "problem": {
+        "mrr": 0.7706,
+        "n": 11,
+        "recall_at_5": 0.4924
+      }
+    },
+    "recall_at_5": 0.7812
+  },
+  "keyword": {
+    "mode": "keyword",
+    "mrr": 0.9247,
+    "n_queries": 31,
+    "ndcg_at_10": 0.8399,
+    "per_kind": {
+      "exact_name": {
+        "mrr": 1.0,
+        "n": 10,
+        "recall_at_5": 1.0
+      },
+      "filtered": {
+        "mrr": 1.0,
+        "n": 6,
+        "recall_at_5": 0.9667
+      },
+      "niche": {
+        "mrr": 1.0,
+        "n": 4,
+        "recall_at_5": 0.85
+      },
+      "problem": {
+        "mrr": 0.7879,
+        "n": 11,
+        "recall_at_5": 0.6227
+      }
+    },
+    "recall_at_5": 0.8403
+  },
+  "vector": {
+    "mode": "vector",
+    "mrr": 0.7006,
+    "n_queries": 31,
+    "ndcg_at_10": 0.6137,
+    "per_kind": {
+      "exact_name": {
+        "mrr": 0.6233,
+        "n": 10,
+        "recall_at_5": 0.9
+      },
+      "filtered": {
+        "mrr": 0.7833,
+        "n": 6,
+        "recall_at_5": 0.8
+      },
+      "niche": {
+        "mrr": 0.875,
+        "n": 4,
+        "recall_at_5": 0.7
+      },
+      "problem": {
+        "mrr": 0.6623,
+        "n": 11,
+        "recall_at_5": 0.3515
+      }
+    },
+    "recall_at_5": 0.6602
+  }
+}

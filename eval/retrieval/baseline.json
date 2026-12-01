@@ -1,0 +1,6 @@
+{
+  "mode": "hybrid+rerank",
+  "mrr": 0.9186,
+  "n_queries": 31,
+  "recall_at_5": 0.7812
+}
