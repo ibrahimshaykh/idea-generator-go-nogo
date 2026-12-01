@@ -12,6 +12,8 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/
 WORKDIR /app
 COPY --from=build /install /usr/local
 COPY services/kb/src/ ./src/
+COPY schemas/ ./schemas/
+COPY data/snapshot/ ./data/snapshot/
 USER 10001
 EXPOSE 8020
 ENV PORT=8020
