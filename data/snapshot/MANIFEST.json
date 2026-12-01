@@ -1,0 +1,20 @@
+{
+  "count": 2151,
+  "created_at": "2026-12-01T20:45:01Z",
+  "multi_platform_cards": 13,
+  "per_platform": {
+    "devto": 396,
+    "github": 911,
+    "hackernews": 865
+  },
+  "per_source": {
+    "devto": 396,
+    "github": 898,
+    "hackernews": 857
+  },
+  "sha256": "10d1249bd9666dc653ef6ff6bf3ec432870a45a013c6632b6c8bf4054e84c279",
+  "tool_versions": {
+    "pipeline": "ingestion@v1",
+    "python": "3.12"
+  }
+}
