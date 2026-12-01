@@ -1,0 +1,40 @@
+# OWNER: ibrahim. Daily ingestion (harness/10): re-ingest staged records on top of the snapshot (idempotent), push to the KB, check freshness, notify the drift hook.
+# It never fetches: only M5 reaches the internet (NetworkPolicy). Exit 2 = a source is stale, so a dead source makes the Job visibly fail.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ingestion
+  namespace: idea-validator
+  labels: {app: ingestion, part-of: idea-validator}
+spec:
+  schedule: "30 3 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 1800
+      template:
+        metadata:
+          labels: {app: ingestion, part-of: idea-validator, egress-intra: "true"}
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+          containers:
+            - name: ingestion
+              image: ingestion:IMAGE_TAG
+              imagePullPolicy: IfNotPresent
+              env:
+                - {name: KB_URL, value: "http://kb:8020"}
+                - {name: AGENTOPS_URL, value: "http://agentops:8007"}
+                - {name: STAGED_DIR, value: /data/staged}
+              resources:
+                requests: {cpu: 100m, memory: 128Mi}
+                limits:   {cpu: 500m, memory: 384Mi}
+              securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+              volumeMounts:
+                - {name: staged, mountPath: /data/staged, readOnly: true}
+          volumes:
+            - {name: staged, emptyDir: {}}
