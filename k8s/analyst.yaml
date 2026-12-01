@@ -1,0 +1,50 @@
+# OWNER: ibrahim. M7 niche and trend analyst: reads cards from Postgres, writes niches / niche_stats, serves niches, trends and the gap list.
+# requests/limits are PLACEHOLDERS until scripts/measure_resources.sh records `kubectl top` data (docs/report/resource_measurements.md).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analyst
+  namespace: idea-validator
+  labels: {app: analyst, part-of: idea-validator}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: analyst}
+  template:
+    metadata:
+      labels: {app: analyst, part-of: idea-validator, egress-intra: "true"}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: analyst
+          image: analyst:IMAGE_TAG
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8021}]
+          env:
+            - {name: PORT, value: "8021"}
+            - {name: POSTGRES_HOST, value: postgres}
+            - {name: ANALYST_SOURCE, value: pg}
+            - {name: KB_URL, value: "http://kb:8020"}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: app-secrets, key: POSTGRES_PASSWORD}}
+          readinessProbe: {httpGet: {path: /ready, port: 8021}, initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 6}
+          livenessProbe:  {httpGet: {path: /health, port: 8021}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
+          resources:
+            requests: {cpu: 200m, memory: 192Mi}
+            limits:   {cpu: 1000m, memory: 512Mi}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: analyst
+  namespace: idea-validator
+  labels: {app: analyst}
+spec:
+  selector: {app: analyst}
+  ports: [{name: http, port: 8021, targetPort: 8021}]
