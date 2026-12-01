@@ -1,4 +1,5 @@
-# OWNER: ibrahim. Deployment + Service for scorer (thin-slice stub; the owner replaces src/ with the real module).
+# OWNER: ibrahim. M10 scorer. SCORER_BACKEND=rules serves the deterministic rubric baseline; `model` serves the fine-tuned model from the `models` PVC
+# (retry once, hosted fallback). Switching is an env change + rollout, never a code change.
 # requests/limits are PLACEHOLDERS until scripts/measure_resources.sh records `kubectl top` data (docs/report/resource_measurements.md).
 apiVersion: apps/v1
 kind: Deployment
@@ -27,6 +28,7 @@ spec:
           ports: [{containerPort: 8023}]
           env:
             - {name: PORT, value: "8023"}
+            - {name: SCORER_BACKEND, value: rules}
           readinessProbe: {httpGet: {path: /ready, port: 8023}, initialDelaySeconds: 3, periodSeconds: 5, failureThreshold: 3}
           livenessProbe:  {httpGet: {path: /health, port: 8023}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
           resources:
