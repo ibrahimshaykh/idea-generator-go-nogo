@@ -128,7 +128,11 @@ class PgIndex(MemoryIndex):
                             },
                         }
                     )
-                self.cards[card["id"]] = {k: v for k, v in card.items() if k not in ("text", "dedupe_key")}
+                kept = {k: v for k, v in card.items() if k not in ("text", "dedupe_key")}
+                previous = self.cards.get(card["id"])
+                if previous is not None:  # a content update never overwrites the niches M7 assigned
+                    kept["niche_tags"] = previous.get("niche_tags", kept.get("niche_tags"))
+                self.cards[card["id"]] = kept
             self._delete_stale_points(cards)
             self._df = None  # chunk contents changed: document frequencies are recomputed on the next search
             for start in range(0, len(points), UPSERT_BATCH):
@@ -154,9 +158,8 @@ class PgIndex(MemoryIndex):
                                           source, url, fetched_at, niche_tags)
                        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                        ON CONFLICT (id) DO UPDATE SET name=EXCLUDED.name, one_liner=EXCLUDED.one_liner, problem=EXCLUDED.problem,
-                         customer=EXCLUDED.customer, niche=EXCLUDED.niche, stage=EXCLUDED.stage, text=EXCLUDED.text,
-                         published_at=EXCLUDED.published_at, source=EXCLUDED.source, url=EXCLUDED.url, fetched_at=EXCLUDED.fetched_at,
-                         niche_tags=EXCLUDED.niche_tags""",
+                         customer=EXCLUDED.customer, stage=EXCLUDED.stage, text=EXCLUDED.text,
+                         published_at=EXCLUDED.published_at, source=EXCLUDED.source, url=EXCLUDED.url, fetched_at=EXCLUDED.fetched_at""",
                     (
                         card["id"],
                         card["name"],
