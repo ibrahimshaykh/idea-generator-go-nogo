@@ -1,0 +1,98 @@
+{
+  "abstention_share": 0.1315,
+  "abstentions": 305,
+  "checked": 0,
+  "checked_in_test": 0,
+  "examples": 2319,
+  "idea_overlap_between_splits": 0,
+  "ideas": 70,
+  "label_sources": {
+    "rules@v1 (draft)": 2319
+  },
+  "leakage": {
+    "examples_matching_labelled_set": 0,
+    "labelled_ideas_known": 0,
+    "labelled_texts_known": 0
+  },
+  "levels_with_fewer_than_5_examples": {
+    "competition": [
+      0,
+      1
+    ],
+    "demand_pain": [
+      0
+    ],
+    "differentiation": [
+      1
+    ],
+    "feasibility": [],
+    "learning": [
+      0
+    ],
+    "risk": [
+      1
+    ]
+  },
+  "per_dimension": {
+    "competition": 329,
+    "demand_pain": 402,
+    "differentiation": 325,
+    "feasibility": 480,
+    "learning": 460,
+    "risk": 323
+  },
+  "per_dimension_level": {
+    "competition": {
+      "0": 0,
+      "1": 1,
+      "2": 17,
+      "3": 37,
+      "4": 48,
+      "5": 177
+    },
+    "demand_pain": {
+      "0": 0,
+      "1": 55,
+      "2": 56,
+      "3": 154,
+      "4": 72,
+      "5": 13
+    },
+    "differentiation": {
+      "0": 65,
+      "1": 0,
+      "2": 11,
+      "3": 14,
+      "4": 11,
+      "5": 163
+    },
+    "feasibility": {
+      "0": 15,
+      "1": 20,
+      "2": 104,
+      "3": 9,
+      "4": 18,
+      "5": 254
+    },
+    "learning": {
+      "0": 0,
+      "1": 123,
+      "2": 25,
+      "3": 136,
+      "4": 120,
+      "5": 16
+    },
+    "risk": {
+      "0": 70,
+      "1": 2,
+      "2": 16,
+      "3": 69,
+      "4": 77,
+      "5": 46
+    }
+  },
+  "test": 491,
+  "test_ideas": 15,
+  "train": 1828,
+  "train_ideas": 55
+}
