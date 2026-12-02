@@ -11,7 +11,7 @@ version: 1
 # Set it once with:  scripts/set_login.sh salman <github-login>   (a joint/* PR, both approvals).
 logins:
   ibrahim: ibrahimshaykh
-  salman: salman-login-unset
+  salman: SalmanAsadDev
 
 # Files that may change ONLY on a joint/* branch even if they are otherwise owned (FROZEN contracts).
 frozen:
