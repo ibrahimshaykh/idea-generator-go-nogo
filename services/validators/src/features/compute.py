@@ -228,7 +228,7 @@ def learning_features(idea: dict[str, Any], profile: dict[str, Any]) -> dict[str
     est = effort.estimate([str(f) for f in (idea.get("core_features") or [])])
     interests = [tokens(i) for i in profile.get("interests", []) if tokens(i)]
     idea_tokens = tokens(idea_text(idea))
-    required = list(est["skills"])  # type: ignore[call-overload]
+    required = list(est["skills"]) or effort.skills_in(idea_text(idea))  # type: ignore[call-overload]
     cv = 0.5 + sum(WANTED_SKILL_AREAS.get(s, 0.0) for s in required) + (0.1 if profile.get("goal") == "portfolio" else 0.0)
     return {
         "interest_overlap_ratio": round(sum(1 for i in interests if coverage(i, idea_tokens) >= 0.5) / len(interests), 4)

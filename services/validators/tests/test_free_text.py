@@ -20,3 +20,8 @@ def test_prose_idea_gets_a_gap_measure_from_its_sentences() -> None:
 def test_an_idea_with_nothing_stated_still_cannot_be_judged() -> None:
     features = fx.differentiation_features({**IDEA, "text": ""}, [CARD])
     assert features["gap_coverage"] is None
+
+
+def test_prose_idea_names_the_skills_it_needs() -> None:
+    profile = {"skills": ["python"], "interests": [], "goal": "portfolio"}
+    assert fx.learning_features(IDEA, profile)["skill_overlap_ratio"] is not None

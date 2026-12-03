@@ -65,6 +65,12 @@ def classify(feature: str) -> Category | None:
     return next((c for c in CATEGORIES if any(k in lowered for k in c.keywords)), None)
 
 
+def skills_in(text: str) -> list[str]:
+    """Skill areas of every category the text mentions: for ideas whose feature list names none."""
+    lowered = f" {text.lower()} "
+    return sorted({skill for c in CATEGORIES if any(k in lowered for k in c.keywords) for skill in c.skills})
+
+
 def estimate(core_features: list[str]) -> dict[str, object]:
     """{hours, breakdown, skills, needs_gpu}: hours includes the integration margin."""
     features = [f for f in core_features if f and f.strip()]
