@@ -69,8 +69,8 @@ def test_staged_records_are_ingested_and_a_rerun_adds_zero(world: dict[str, Any]
 def test_freshness_report_goes_to_the_drift_hook(world: dict[str, Any]) -> None:
     go(world)
     urls = [u for u, _ in world["calls"]]
-    assert urls == ["http://kb:8020/stats", "http://agentops:8007/drift"]
-    assert world["calls"][1][1]["kind"] == "kb_freshness" and world["calls"][1][1]["report"]["kb_index_version"] == 7
+    assert urls == ["http://kb:8020/runs"] * 3 + ["http://kb:8020/stats", "http://agentops:8007/drift"]  # one run row per source
+    assert world["calls"][-1][1]["kind"] == "kb_freshness" and world["calls"][-1][1]["report"]["kb_index_version"] == 7
 
 
 def test_a_stale_source_makes_the_job_exit_2(world: dict[str, Any], capsys: pytest.CaptureFixture[str]) -> None:

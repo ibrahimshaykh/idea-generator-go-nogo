@@ -14,3 +14,13 @@ services:
     image: verdict:dev
     ports: ["8024:8024"]
     volumes: ["../config:/config:ro"]
+  analyst:
+    build: {context: .., dockerfile: services/analyst/Dockerfile}
+    image: analyst:dev
+    ports: ["8021:8021"]
+    environment: {KB_URL: "http://kb:8020"}
+  validators:
+    build: {context: .., dockerfile: services/validators/Dockerfile}
+    image: validators:dev
+    ports: ["8022:8022"]
+    environment: {KB_URL: "http://kb:8020", SCORER_URL: "http://scorer:8023"}

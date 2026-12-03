@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -54,6 +55,16 @@ class IngestRequest(BaseModel):
     cards: list[IngestCard]
     source: str = ""
     run_id: str = ""
+
+
+class IngestionRun(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    run_id: str = Field(min_length=1)
+    source: str = Field(min_length=1)
+    added: int = Field(ge=0)
+    dropped: int = Field(ge=0)
+    started_at: datetime
+    finished_at: datetime
 
 
 class CompetitorCheck(BaseModel):
@@ -207,6 +218,11 @@ def create_app(index: MemoryIndex | None = None) -> FastAPI:
             "cards": len(idx.cards),
             "kb_index_version": idx.version,
         }
+
+    @app.post("/runs")
+    def record_run(body: IngestionRun) -> dict[str, Any]:
+        get_index().record_run(body.model_dump())
+        return {"recorded": body.run_id}
 
     return app
 
