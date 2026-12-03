@@ -1,0 +1,21 @@
+2026-12-03T10:32:47Z
+$ minikube -p idea-validator addons enable ingress; minikube -p idea-validator tunnel
+$ curl -i http://127.0.0.1/api/health
+HTTP/1.1 200 OK
+Date: Thu, 03 Dec 2026 10:32:48 GMT
+Content-Type: application/json
+Content-Length: 35
+Connection: keep-alive
+
+{"status":"ok","service":"gateway"}
+
+$ kubectl get ingress -n idea-validator
+NAME                CLASS   HOSTS   ADDRESS        PORTS   AGE
+idea-validator      nginx   *       192.168.58.2   80      43h
+idea-validator-ui   nginx   *       192.168.58.2   80      43h
+
+$ kubectl get hpa gateway -n idea-validator
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+gateway   Deployment/gateway   cpu: 76%/70%   2         5         5          43h
+
+The / route needs the UI service, which is not deployed yet.

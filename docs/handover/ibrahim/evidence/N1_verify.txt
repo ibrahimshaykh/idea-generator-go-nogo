@@ -1,0 +1,53 @@
+
+$ kubectl get pods -n kube-system -l k8s-app=calico-node
+NAME                READY   STATUS    RESTARTS       AGE
+calico-node-cfr2r   1/1     Running   3 (106m ago)   2d11h
+
+$ kubectl get pods -n idea-validator
+NAME                            READY   STATUS        RESTARTS       AGE
+analyst-6fb9d88676-pbvp7        1/1     Running       0              3m32s
+gateway-7f8c6d44c5-cc8mf        1/1     Terminating   11 (31m ago)   4h31m
+gateway-98c6c859c-22w7d         1/1     Running       1 (2m8s ago)   3m29s
+gateway-98c6c859c-4dzpg         1/1     Running       0              3m24s
+gateway-98c6c859c-6mk7n         1/1     Running       0              104s
+gateway-98c6c859c-m7qjg         1/1     Running       0              2m25s
+gateway-98c6c859c-rlgz9         1/1     Running       0              64s
+ingestion-29936370-7d7x4        0/1     Completed     0              29h
+ingestion-manual2-p6c8k         0/1     Completed     0              35h
+kb-7dc9d7585c-b4phx             1/1     Running       0              3m28s
+orchestrator-557b6fbd65-46l4g   1/1     Running       0              3m26s
+postgres-0                      1/1     Running       3 (106m ago)   42h
+qdrant-0                        1/1     Running       4 (106m ago)   42h
+redis-0                         1/1     Running       4 (106m ago)   42h
+scorer-7fb67db84b-6x46p         1/1     Running       0              3m24s
+tools-78cc79c59c-96w5n          1/1     Running       0              3m22s
+validators-746fb9c79f-jwpph     1/1     Running       0              3m20s
+verdict-74f7dd9dd7-vhhw4        1/1     Running       0              2m32s
+verdict-74f7dd9dd7-ztbk5        1/1     Running       0              3m18s
+
+$ bash scripts/smoke_test.sh
+deployment "gateway" successfully rolled out
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ibrahim\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+exit=1
+
+$ bash scripts/smoke_test.sh   (second run; the first, started while old gateway pods were still terminating, got an empty reply)
+Waiting for deployment "gateway" rollout to finish: 1 of 5 updated replicas are available...
+Waiting for deployment "gateway" rollout to finish: 2 of 5 updated replicas are available...
+Waiting for deployment "gateway" rollout to finish: 3 of 5 updated replicas are available...
+Waiting for deployment "gateway" rollout to finish: 4 of 5 updated replicas are available...
+deployment "gateway" successfully rolled out
+SMOKE OK {'confidence': 0.79, 'gate_detail': {}, 'gates': {'duplicate': 'pass', 'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass'}, 'idea_id': 'idea_thin_slice', 'run_id': 'run_thin_slice', 'score': 70.5, 'scores': [{'abstained': False, 'confidence': 0.7, 'dimension': 'demand_pain', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'demand_pain@v1', 'score': 3.5}, {'abstained': False, 'confidence': 0.7, 'dimension': 'competition', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice'
+exit=0
