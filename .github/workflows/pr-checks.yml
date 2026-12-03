@@ -56,6 +56,17 @@ jobs:
 
   verdict-tests:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.4-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
+        ports: [5432/tcp]
+      redis:
+        image: redis:7.4.1-alpine
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+        ports: [6379/tcp]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -63,6 +74,9 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: pytest services/verdict -q --import-mode=importlib
       - name: Stream test targets (each stream owns its own list)
+        env:
+          M2_TEST_DATABASE_URL: postgresql+psycopg2://postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+          M2_TEST_REDIS_URL: redis://127.0.0.1:${{ job.services.redis.ports[6379] }}/0
         run: bash scripts/run_targets.sh eval/test_targets_stream_a.txt eval/test_targets_stream_b.txt
 
   ui-component-tests:

@@ -15,3 +15,14 @@ services:
     build: {context: .., dockerfile: services/tools/Dockerfile}
     image: tools:dev
     ports: ["8004:8004"]
+  persistence:
+    build: {context: .., dockerfile: services/persistence/Dockerfile}
+    image: persistence:dev
+    environment:
+      DATABASE_URL: postgresql+psycopg2://app@postgres:5432/idea_validator
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    command: ["sh", "-ec", "python -m src.migrate && exec uvicorn src.main:app --host 0.0.0.0 --port 8008"]
