@@ -243,3 +243,13 @@ Total: 2 (CRITICAL: 2)
 │              │                │          │              │                         │               │ overflow in zipOpenNewFileInZip4_6                     │
 │              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2023-45853             │
 └──────────────┴────────────────┴──────────┴──────────────┴─────────────────────────┴───────────────┴────────────────────────────────────────────────────────┘
+
+$ same scan with the CI flag --ignore-unfixed
+gateway: exit=0
+orchestrator: exit=0
+tools: exit=0
+kb: exit=0
+analyst: exit=0
+validators: exit=0
+scorer: exit=0
+verdict: exit=0
