@@ -11,7 +11,7 @@ version: 1
 # Set it once with:  scripts/set_login.sh salman <github-login>   (a joint/* PR, both approvals).
 logins:
   ibrahim: ibrahimshaykh
-  salman: salman-login-unset
+  salman: SalmanAsadDev
 
 # Files that may change ONLY on a joint/* branch even if they are otherwise owned (FROZEN contracts).
 frozen:
@@ -99,6 +99,7 @@ rules:
   - { glob: "k8s/ui.yaml",              owner: salman }
   - { glob: "k8s/persistence.yaml",     owner: salman }
   - { glob: "k8s/orchestrator.yaml",    owner: salman }
+  - { glob: "k8s/scouts.yaml",          owner: salman }
   - { glob: "k8s/tools.yaml",           owner: salman }
   - { glob: "k8s/ideation.yaml",        owner: salman }
   - { glob: "k8s/critic.yaml",          owner: salman }

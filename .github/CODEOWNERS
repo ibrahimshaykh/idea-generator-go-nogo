@@ -1,77 +1,78 @@
 # GENERATED from OWNERSHIP.yml by scripts/gen_codeowners.py -- do not edit by hand.
 # CODEOWNERS is last-match-wins, so rules appear in REVERSE order of OWNERSHIP.yml.
 
-/k8s/namespace.yaml @salman-login-unset
-/k8s/OWNER.md @ibrahimshaykh @salman-login-unset
-/jobs/OWNER.md @ibrahimshaykh @salman-login-unset
-/services/OWNER.md @ibrahimshaykh @salman-login-unset
-/docs/MERGE_CONFLICT_EXERCISE.md @ibrahimshaykh @salman-login-unset
-/docs/contribution_table.md @ibrahimshaykh @salman-login-unset
-/docs/ai_usage_log.md @ibrahimshaykh @salman-login-unset
-/docs/decisions/ @ibrahimshaykh @salman-login-unset
-/docs/report/ @ibrahimshaykh @salman-login-unset
-/eval/audits/ @ibrahimshaykh @salman-login-unset
-/eval/labelled/ @ibrahimshaykh @salman-login-unset
-/README.md @ibrahimshaykh @salman-login-unset
-/Makefile @ibrahimshaykh @salman-login-unset
-/requirements-dev.txt @ibrahimshaykh @salman-login-unset
-/mypy.ini @ibrahimshaykh @salman-login-unset
-/pyproject.toml @ibrahimshaykh @salman-login-unset
-/.pre-commit-config.yaml @ibrahimshaykh @salman-login-unset
-/.dockerignore @ibrahimshaykh @salman-login-unset
-/.gitignore @ibrahimshaykh @salman-login-unset
-/.env.example @ibrahimshaykh @salman-login-unset
-/docker-compose.yml @ibrahimshaykh @salman-login-unset
-/migrations/versions/0001_initial_schema.py @ibrahimshaykh @salman-login-unset
-/migrations/script.py.mako @ibrahimshaykh @salman-login-unset
-/migrations/env.py @ibrahimshaykh @salman-login-unset
-/alembic.ini @ibrahimshaykh @salman-login-unset
-/docs/spec/ @ibrahimshaykh @salman-login-unset
-/docs/team_assignments.md @ibrahimshaykh @salman-login-unset
-/docs/SERVICE_DNS.md @ibrahimshaykh @salman-login-unset
-/docs/PORT_MAP.md @ibrahimshaykh @salman-login-unset
-/docs/API_CONTRACT.md @ibrahimshaykh @salman-login-unset
-/harness/ @ibrahimshaykh @salman-login-unset
-/schemas/ @ibrahimshaykh @salman-login-unset
-/CLAUDE.md @ibrahimshaykh @salman-login-unset
-/.github/ISSUE_TEMPLATE/ @ibrahimshaykh @salman-login-unset
-/.github/PULL_REQUEST_TEMPLATE.md @ibrahimshaykh @salman-login-unset
-/.github/CODEOWNERS @ibrahimshaykh @salman-login-unset
-/OWNERSHIP.yml @ibrahimshaykh @salman-login-unset
-/docs/handover/salman/ @salman-login-unset
-/docs/run_salman.md @salman-login-unset
-/migrations/versions/app/ @salman-login-unset
-/env/stream-b.env.example @salman-login-unset
-/compose/stream-b.yml @salman-login-unset
-/scripts/ @salman-login-unset
-/Jenkinsfile @salman-login-unset
-/.github/workflows/ @salman-login-unset
-/k8s/job-eval.yaml @salman-login-unset
-/k8s/cronjob-scouts.yaml @salman-login-unset
-/k8s/agentops.yaml @salman-login-unset
-/k8s/critic.yaml @salman-login-unset
-/k8s/ideation.yaml @salman-login-unset
-/k8s/tools.yaml @salman-login-unset
-/k8s/orchestrator.yaml @salman-login-unset
-/k8s/persistence.yaml @salman-login-unset
-/k8s/ui.yaml @salman-login-unset
-/k8s/gateway.yaml @salman-login-unset
-/k8s/_shared/ @salman-login-unset
-/eval/test_targets_stream_b.txt @salman-login-unset
-/eval/behaviour/ @salman-login-unset
-/config/allowlist.yaml @salman-login-unset
-/config/budgets.yaml @salman-login-unset
-/prompts/stream-b/ @salman-login-unset
-/jobs/evaluation/ @salman-login-unset
-/services/agentops/ @salman-login-unset
-/services/critic/ @salman-login-unset
-/services/ideation/ @salman-login-unset
-/services/tools/ @salman-login-unset
-/services/scouts/ @salman-login-unset
-/services/orchestrator/ @salman-login-unset
-/services/persistence/ @salman-login-unset
-/services/ui/ @salman-login-unset
-/services/gateway/ @salman-login-unset
+/k8s/namespace.yaml @SalmanAsadDev
+/k8s/OWNER.md @ibrahimshaykh @SalmanAsadDev
+/jobs/OWNER.md @ibrahimshaykh @SalmanAsadDev
+/services/OWNER.md @ibrahimshaykh @SalmanAsadDev
+/docs/MERGE_CONFLICT_EXERCISE.md @ibrahimshaykh @SalmanAsadDev
+/docs/contribution_table.md @ibrahimshaykh @SalmanAsadDev
+/docs/ai_usage_log.md @ibrahimshaykh @SalmanAsadDev
+/docs/decisions/ @ibrahimshaykh @SalmanAsadDev
+/docs/report/ @ibrahimshaykh @SalmanAsadDev
+/eval/audits/ @ibrahimshaykh @SalmanAsadDev
+/eval/labelled/ @ibrahimshaykh @SalmanAsadDev
+/README.md @ibrahimshaykh @SalmanAsadDev
+/Makefile @ibrahimshaykh @SalmanAsadDev
+/requirements-dev.txt @ibrahimshaykh @SalmanAsadDev
+/mypy.ini @ibrahimshaykh @SalmanAsadDev
+/pyproject.toml @ibrahimshaykh @SalmanAsadDev
+/.pre-commit-config.yaml @ibrahimshaykh @SalmanAsadDev
+/.dockerignore @ibrahimshaykh @SalmanAsadDev
+/.gitignore @ibrahimshaykh @SalmanAsadDev
+/.env.example @ibrahimshaykh @SalmanAsadDev
+/docker-compose.yml @ibrahimshaykh @SalmanAsadDev
+/migrations/versions/0001_initial_schema.py @ibrahimshaykh @SalmanAsadDev
+/migrations/script.py.mako @ibrahimshaykh @SalmanAsadDev
+/migrations/env.py @ibrahimshaykh @SalmanAsadDev
+/alembic.ini @ibrahimshaykh @SalmanAsadDev
+/docs/spec/ @ibrahimshaykh @SalmanAsadDev
+/docs/team_assignments.md @ibrahimshaykh @SalmanAsadDev
+/docs/SERVICE_DNS.md @ibrahimshaykh @SalmanAsadDev
+/docs/PORT_MAP.md @ibrahimshaykh @SalmanAsadDev
+/docs/API_CONTRACT.md @ibrahimshaykh @SalmanAsadDev
+/harness/ @ibrahimshaykh @SalmanAsadDev
+/schemas/ @ibrahimshaykh @SalmanAsadDev
+/CLAUDE.md @ibrahimshaykh @SalmanAsadDev
+/.github/ISSUE_TEMPLATE/ @ibrahimshaykh @SalmanAsadDev
+/.github/PULL_REQUEST_TEMPLATE.md @ibrahimshaykh @SalmanAsadDev
+/.github/CODEOWNERS @ibrahimshaykh @SalmanAsadDev
+/OWNERSHIP.yml @ibrahimshaykh @SalmanAsadDev
+/docs/handover/salman/ @SalmanAsadDev
+/docs/run_salman.md @SalmanAsadDev
+/migrations/versions/app/ @SalmanAsadDev
+/env/stream-b.env.example @SalmanAsadDev
+/compose/stream-b.yml @SalmanAsadDev
+/scripts/ @SalmanAsadDev
+/Jenkinsfile @SalmanAsadDev
+/.github/workflows/ @SalmanAsadDev
+/k8s/job-eval.yaml @SalmanAsadDev
+/k8s/cronjob-scouts.yaml @SalmanAsadDev
+/k8s/agentops.yaml @SalmanAsadDev
+/k8s/critic.yaml @SalmanAsadDev
+/k8s/ideation.yaml @SalmanAsadDev
+/k8s/tools.yaml @SalmanAsadDev
+/k8s/scouts.yaml @SalmanAsadDev
+/k8s/orchestrator.yaml @SalmanAsadDev
+/k8s/persistence.yaml @SalmanAsadDev
+/k8s/ui.yaml @SalmanAsadDev
+/k8s/gateway.yaml @SalmanAsadDev
+/k8s/_shared/ @SalmanAsadDev
+/eval/test_targets_stream_b.txt @SalmanAsadDev
+/eval/behaviour/ @SalmanAsadDev
+/config/allowlist.yaml @SalmanAsadDev
+/config/budgets.yaml @SalmanAsadDev
+/prompts/stream-b/ @SalmanAsadDev
+/jobs/evaluation/ @SalmanAsadDev
+/services/agentops/ @SalmanAsadDev
+/services/critic/ @SalmanAsadDev
+/services/ideation/ @SalmanAsadDev
+/services/tools/ @SalmanAsadDev
+/services/scouts/ @SalmanAsadDev
+/services/orchestrator/ @SalmanAsadDev
+/services/persistence/ @SalmanAsadDev
+/services/ui/ @SalmanAsadDev
+/services/gateway/ @SalmanAsadDev
 /docs/handover/ibrahim/ @ibrahimshaykh
 /docs/run_ibrahim.md @ibrahimshaykh
 /data/snapshot/ @ibrahimshaykh
@@ -101,5 +102,5 @@
 /services/validators/ @ibrahimshaykh
 /services/analyst/ @ibrahimshaykh
 /services/kb/ @ibrahimshaykh
-/harness/00b_TRACKER_SALMAN.md @salman-login-unset
+/harness/00b_TRACKER_SALMAN.md @SalmanAsadDev
 /harness/00a_TRACKER_IBRAHIM.md @ibrahimshaykh
