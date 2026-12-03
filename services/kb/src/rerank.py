@@ -5,6 +5,7 @@ loaded lazily when RERANKER=cross-encoder. Both implement `score(query, candidat
 
 from __future__ import annotations
 
+import os
 import re
 from typing import Any, Protocol
 
@@ -52,7 +53,7 @@ class CrossEncoderReranker:  # pragma: no cover - needs the optional `fastembed`
     def __init__(self) -> None:
         from fastembed.rerank.cross_encoder import TextCrossEncoder
 
-        self._model = TextCrossEncoder("Xenova/ms-marco-MiniLM-L-6-v2")
+        self._model = TextCrossEncoder("Xenova/ms-marco-MiniLM-L-6-v2", threads=int(os.environ.get("ORT_THREADS", "2")))
 
     def score(self, query: str, candidates: list[dict[str, Any]]) -> list[float]:
-        return [float(s) for s in self._model.rerank(query, [c["text"] for c in candidates])]
+        return [float(s) for s in self._model.rerank(query, [c["text"] for c in candidates], batch_size=8)]

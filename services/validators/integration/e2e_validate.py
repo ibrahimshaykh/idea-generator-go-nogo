@@ -94,6 +94,8 @@ def main() -> int:
     failures = []
     if len(validated["scores"]) != 6:
         failures.append("expected six scores")
+    if all(s["abstained"] for s in validated["scores"]):
+        failures.append("every dimension abstained: a dependency is failing or too slow")
     if any(not s["abstained"] and not s["evidence_ids"] for s in validated["scores"]):
         failures.append("a non-abstained score has no evidence ids")
     if any(not i.startswith("card_") or "#c" not in i for s in validated["scores"] for i in s["evidence_ids"]):

@@ -4,7 +4,7 @@
 The knowledge base holds 2,151 cards and 7,328 chunks from three sources: Hacker News (857), GitHub (898) and DEV (396). Postgres is authoritative and Qdrant holds the vectors. Ingestion is idempotent and runs daily as a CronJob.
 
 ## Retrieval
-Search fuses dense and keyword results with reciprocal rank fusion and then reranks. On 31 hand-written queries the production models reach recall@5 0.89 to 0.91 (see `eval/retrieval/ablation_production.json`). The deployed offline setup reaches 0.78 recall@5 and 0.92 MRR. The production models were not deployed: the pod ran out of memory on the laptop cluster.
+Search fuses dense and keyword results with reciprocal rank fusion and then reranks. On 31 hand-written queries the production models reach recall@5 0.89 to 0.91 (see `eval/retrieval/ablation_production.json`). The deployed offline setup reaches 0.78 recall@5 and 0.92 MRR. The production models run on the cluster but take 6 to 14 s per search on the laptop, so the offline setup stays the default.
 
 ## Niche analysis
 45 named niches plus `misc`, with monthly series and a gap list that cites evidence. All niches classify as flat, because the snapshot over-samples old months. We use TF-IDF k-means instead of HDBSCAN.

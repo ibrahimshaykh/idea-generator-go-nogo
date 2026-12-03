@@ -6,6 +6,7 @@ Pipeline (harness/09): filters -> dense top 50 + sparse top 50 -> RRF top 30 -> 
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
@@ -18,6 +19,7 @@ from .sparse import BM25
 
 TOP_DENSE = TOP_SPARSE = 50
 TOP_FUSED = 30
+RERANK_TOP = int(os.environ.get("RERANK_TOP", str(TOP_FUSED)))  # a slow cluster CPU can rerank only the head of the fused list
 DEFAULT_K, MAX_K = 8, 20
 QUOTE_MAX = 280
 STALE_DAYS = 7
@@ -163,6 +165,7 @@ class MemoryIndex:
 
         chunks = self._chunks_for([cid for cid, _ in ordered])
         if mode == "hybrid+rerank" and ordered:
+            ordered = ordered[: max(RERANK_TOP, k)]
             candidates = [{**chunks[cid], "card_name": self.cards[chunks[cid]["card_id"]]["name"]} for cid, _ in ordered]
             scores = self.reranker.score(query, candidates)
             ordered = sorted(((cid, s) for (cid, _), s in zip(ordered, scores)), key=lambda t: (-t[1], t[0]))
