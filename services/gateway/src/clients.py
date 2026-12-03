@@ -54,6 +54,7 @@ class Backends:
         try:
             response = await self.client.request(
                 method, self.url(target, path), headers=self.headers(run_id), json=body, params=params,
+                timeout=httpx.Timeout(120, connect=5) if path.endswith("/challenge") else httpx.USE_CLIENT_DEFAULT,
             )
         except httpx.TimeoutException as exc:
             raise GatewayError(504, "UPSTREAM_TIMEOUT", f"{target} timed out") from exc

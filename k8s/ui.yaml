@@ -1,0 +1,34 @@
+# OWNER: salman. Resource values are placeholders pending live measurements.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ui
+  namespace: idea-validator
+  labels: {app: ui, part-of: idea-validator}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: ui}}
+  template:
+    metadata: {labels: {app: ui, part-of: idea-validator}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 101, runAsGroup: 101, fsGroup: 101, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: ui
+          image: ui:IMAGE_TAG
+          ports: [{name: http, containerPort: 3000}]
+          env: [{name: API_BASE_URL, value: "/api"}]
+          livenessProbe: {httpGet: {path: /health, port: http}, periodSeconds: 10}
+          readinessProbe: {httpGet: {path: /ready, port: http}, periodSeconds: 5}
+          resources: {requests: {cpu: 20m, memory: 32Mi}, limits: {cpu: 150m, memory: 96Mi}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ui, namespace: idea-validator}
+spec:
+  selector: {app: ui}
+  ports: [{name: http, port: 3000, targetPort: http}]

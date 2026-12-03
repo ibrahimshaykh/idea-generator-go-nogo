@@ -1,4 +1,4 @@
-# OWNER: salman. Deployment + Service for orchestrator (thin-slice stub; the owner replaces src/ with the real module).
+# OWNER: salman. Deployment and Service for the run orchestrator.
 # requests/limits are PLACEHOLDERS until scripts/measure_resources.sh records `kubectl top` data (docs/report/resource_measurements.md).
 apiVersion: apps/v1
 kind: Deployment
@@ -27,14 +27,26 @@ spec:
           ports: [{containerPort: 8002}]
           env:
             - {name: KB_URL, value: "http://kb:8020"}
-            - {name: SCORER_URL, value: "http://scorer:8023"}
+            - {name: ANALYST_URL, value: "http://analyst:8021"}
+            - {name: VALIDATORS_URL, value: "http://validators:8022"}
             - {name: VERDICT_URL, value: "http://verdict:8024"}
-          readinessProbe: {httpGet: {path: /ready, port: 8002}, initialDelaySeconds: 3, periodSeconds: 5, failureThreshold: 3}
+            - {name: PERSISTENCE_URL, value: "http://persistence:8008"}
+            - {name: REDIS_URL, value: "redis://redis:6379/0"}
+            - {name: BUDGETS_FILE, value: "/etc/project/budgets.yaml"}
+            - {name: RUBRIC_VERSIONS_FILE, value: "/etc/verdict/rubric_versions.yaml"}
+            - {name: WEIGHTS_FILE, value: "/etc/verdict/weights.yaml"}
+          volumeMounts:
+            - {name: budgets, mountPath: /etc/project, readOnly: true}
+            - {name: verdict-config, mountPath: /etc/verdict, readOnly: true}
+          readinessProbe: {httpGet: {path: /ready, port: 8002}, initialDelaySeconds: 3, periodSeconds: 5, timeoutSeconds: 8, failureThreshold: 3}
           livenessProbe:  {httpGet: {path: /health, port: 8002}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
           resources:
             requests: {cpu: 50m, memory: 64Mi}
             limits:   {cpu: 250m, memory: 160Mi}
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+      volumes:
+        - {name: budgets, configMap: {name: budgets-config}}
+        - {name: verdict-config, configMap: {name: verdict-config}}
 ---
 apiVersion: v1
 kind: Service
