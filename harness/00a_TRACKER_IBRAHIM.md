@@ -25,7 +25,7 @@ Tick `[x]` only with evidence (PR number or command output). One checkbox per li
 
 ## M6 Knowledge base (harness/09) and M6i (harness/10)
 - [x] A3.1 Postgres cards/chunks/card_sources via `kb` Alembic branch; Qdrant collection `chunks`  (evidence: alembic heads kb_0002+app_0001 applied on cluster; qdrant collection chunks 7,328 points green)
-- [ ] A3.2 Hybrid search (dense + BM25/FTS) + cross-encoder rerank; filters date/source/niche
+- [x] A3.2 Hybrid search (dense + BM25/FTS) + cross-encoder rerank; filters date/source/niche  (evidence: filters + hybrid in services/kb; production models ran on the cluster at 12-14 s per search, not the default; docs/handover/ibrahim/production_retrieval.md)
 - [x] A3.3 Card-id citations; chunk ids `card_x#cN`; freshness + coverage endpoints  (evidence: chunk-id CHECK 0 violations on cluster; /stats freshness + coverage; services/kb/tests 40 passed)
 - [x] A3.4 >= 20 hand-written queries + baseline.json + gate wired (`eval/retrieval`)  (evidence: 31 queries, baseline.json recall@5 0.7812 mrr 0.9186, gate test green; ablation.json + ablation_production.json)
 - [x] A3.5 Ingestion job idempotent; >= 1,500 cards from >= 3 sources; committed snapshot `data/snapshot/`  (evidence: python -m jobs.ingestion.audit: 2,151 cards, 3 sources, 14 niches>=30; cluster re-ingest added 0 / duplicates 64)

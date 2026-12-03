@@ -1,7 +1,7 @@
 # Stream A resource measurements (A1.9)
 
 Minikube profile `idea-validator` on a 4-CPU laptop. Load: `services/validators/integration/e2e_validate.py` run in a loop for 150 s
-(39 of 39 runs passed, 2.7-6 s each after the first at 12.3 s). Sampled with `kubectl top pods`. The analyst was computing niches during the run.
+(39 of 39 runs exited 0, 2.7-6 s each after the first at 12.3 s; the script then did not fail when every dimension abstained, and only the last run's output was read. A later 90 s loop with the stricter check passed 18 of 18). Sampled with `kubectl top pods`. The analyst was computing niches during the run.
 
 | Service | Avg CPU | Peak CPU | Peak memory | Request | Limit |
 |---|---|---|---|---|---|

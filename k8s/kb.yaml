@@ -30,8 +30,9 @@ spec:
             - {name: KB_BACKEND, value: pg}
             - {name: POSTGRES_HOST, value: postgres}
             - {name: QDRANT_URL, value: "http://qdrant:6333"}
-            - {name: EMBEDDER, value: hashing}
-            - {name: RERANKER, value: lexical}
+            - {name: EMBEDDER, value: hashing}  # production: bge (then run `python -m src.reembed`), see production_retrieval.md
+            - {name: RERANKER, value: lexical}  # production: cross-encoder, needs limits 2000m / 1536Mi
+            - {name: ORT_THREADS, value: "2"}
             - name: POSTGRES_PASSWORD
               valueFrom: {secretKeyRef: {name: app-secrets, key: POSTGRES_PASSWORD}}
           startupProbe:   {httpGet: {path: /health, port: 8020}, periodSeconds: 5, timeoutSeconds: 5, failureThreshold: 36}
@@ -39,8 +40,11 @@ spec:
           livenessProbe:  {httpGet: {path: /health, port: 8020}, initialDelaySeconds: 10, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 3}
           resources:
             requests: {cpu: 100m, memory: 128Mi}
-            limits:   {cpu: 500m, memory: 256Mi}
+            limits:   {cpu: 500m, memory: 512Mi}
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]  # fastembed needs a temp dir on the read-only root
+      volumes:
+        - {name: tmp, emptyDir: {sizeLimit: 64Mi}}
 ---
 apiVersion: v1
 kind: Service

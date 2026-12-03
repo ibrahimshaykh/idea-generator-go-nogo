@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import re
 from typing import Protocol
 
@@ -76,7 +77,7 @@ class BgeEmbedder:  # pragma: no cover - needs the optional `fastembed` package 
     def __init__(self) -> None:
         from fastembed import TextEmbedding
 
-        self._model = TextEmbedding("BAAI/bge-small-en-v1.5")
+        self._model = TextEmbedding("BAAI/bge-small-en-v1.5", threads=int(os.environ.get("ORT_THREADS", "2")))
 
     def embed(self, text: str) -> SparseVector:
         vector = next(iter(self._model.embed([text])))
