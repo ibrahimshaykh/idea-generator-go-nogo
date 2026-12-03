@@ -103,7 +103,7 @@ class Debate:
         )
 
     async def supporting(self, evidence_ids: list[str], run_id: str) -> list[str]:
-        cards = {}
+        cards: dict[str, set[str]] = {}
         known = []
         for evidence in evidence_ids:
             match = EVIDENCE.fullmatch(evidence)
@@ -162,7 +162,7 @@ class Debate:
             if content and not flags["removed"] and gap.evidence_ids:
                 vetted.append(gap.model_copy(update={"description": content}))
         gap_by_id = {gap.gap_id: gap for gap in vetted}
-        surviving = []
+        surviving: list[dict] = []
         dropped = []
         feedback = ""
         rounds_used = 0
