@@ -271,9 +271,11 @@ class Workflow:
             await self.emit(run, "approval_required", run.pending_approval)
             return False
         if decision != "declined":
-            await self.tool(run, "scouts", "POST", "/scout", body={
+            collection = await self.tool(run, "scouts", "POST", "/scout", body={
                 "source": "hackernews", "query": run.context["idea"]["title"], "run_id": run.run_id,
             })
+            if collection.get("blocked_injections"):
+                await self.emit(run, "blocked_injection", {"source_url": "https://news.ycombinator.com/", "rule": "scout_sanitiser"})
             run.context["evidence"] = await self.evidence(run)
         return True
 

@@ -35,7 +35,7 @@ class Store:
     async def save(self, run: Run) -> None:
         key = f"v1:run:{run.run_id}"
         async with self.redis.pipeline() as pipe:
-            pipe.hset(key, mapping={"status": run.status, "data": json.dumps(asdict(run), separators=(",", ":"))})
+            pipe.hset(key, mapping={"status": run.status, "kind": run.kind, "data": json.dumps(asdict(run), separators=(",", ":"))})
             pipe.expire(key, TTL)
             await pipe.execute()
 

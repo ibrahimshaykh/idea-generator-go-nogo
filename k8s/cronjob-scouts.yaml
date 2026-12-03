@@ -1,0 +1,81 @@
+# OWNER: salman. Each source runs independently and reaches external APIs only through M5.
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: scouts-hn, namespace: idea-validator, labels: {app: scouts}}
+spec:
+  schedule: "0 */6 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 180
+      template:
+        metadata: {labels: {app: scouts, part-of: idea-validator, egress-intra: "true"}}
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+          containers:
+            - name: scout
+              image: scouts:IMAGE_TAG
+              command: ["python", "-m", "src.main", "--source", "hackernews"]
+              env:
+                - {name: TOOLS_URL, value: "http://tools:8004"}
+                - {name: KB_URL, value: "http://kb:8020"}
+                - {name: REDIS_URL, value: "redis://redis:6379/0"}
+              resources: {requests: {cpu: 25m, memory: 48Mi}, limits: {cpu: 200m, memory: 128Mi}}
+              securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: scouts-github, namespace: idea-validator, labels: {app: scouts}}
+spec:
+  schedule: "15 2 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 180
+      template:
+        metadata: {labels: {app: scouts, part-of: idea-validator, egress-intra: "true"}}
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+          containers:
+            - name: scout
+              image: scouts:IMAGE_TAG
+              command: ["python", "-m", "src.main", "--source", "github"]
+              env:
+                - {name: TOOLS_URL, value: "http://tools:8004"}
+                - {name: KB_URL, value: "http://kb:8020"}
+                - {name: REDIS_URL, value: "redis://redis:6379/0"}
+              resources: {requests: {cpu: 25m, memory: 48Mi}, limits: {cpu: 200m, memory: 128Mi}}
+              securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: scouts-reddit, namespace: idea-validator, labels: {app: scouts}}
+spec:
+  schedule: "45 2 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 180
+      template:
+        metadata: {labels: {app: scouts, part-of: idea-validator, egress-intra: "true"}}
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+          containers:
+            - name: scout
+              image: scouts:IMAGE_TAG
+              command: ["python", "-m", "src.main", "--source", "reddit"]
+              env:
+                - {name: TOOLS_URL, value: "http://tools:8004"}
+                - {name: KB_URL, value: "http://kb:8020"}
+                - {name: REDIS_URL, value: "redis://redis:6379/0"}
+              resources: {requests: {cpu: 25m, memory: 48Mi}, limits: {cpu: 200m, memory: 128Mi}}
+              securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}

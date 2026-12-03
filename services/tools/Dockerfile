@@ -12,6 +12,8 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/
 WORKDIR /app
 COPY --from=build /install /usr/local
 COPY services/tools/src/ ./src/
+COPY schemas/ ./schemas/
+COPY config/allowlist.yaml config/budgets.yaml ./config/
 USER 10001
 EXPOSE 8004
 ENV PORT=8004
