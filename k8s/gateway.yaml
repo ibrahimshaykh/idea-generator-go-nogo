@@ -1,4 +1,4 @@
-# OWNER: salman. Deployment + Service for gateway (thin-slice stub; the owner replaces src/ with the real module).
+# OWNER: salman. Deployment and Service for the public gateway.
 # requests/limits are PLACEHOLDERS until scripts/measure_resources.sh records `kubectl top` data (docs/report/resource_measurements.md).
 apiVersion: apps/v1
 kind: Deployment
@@ -27,7 +27,11 @@ spec:
           ports: [{containerPort: 8001}]
           env:
             - {name: ORCHESTRATOR_URL, value: "http://orchestrator:8002"}
-          readinessProbe: {httpGet: {path: /ready, port: 8001}, initialDelaySeconds: 3, periodSeconds: 5, failureThreshold: 3}
+            - {name: PERSISTENCE_URL, value: "http://persistence:8008"}
+            - {name: REDIS_URL, value: "redis://redis:6379/0"}
+            - name: JWT_SECRET
+              valueFrom: {secretKeyRef: {name: app-secrets, key: JWT_SECRET}}
+          readinessProbe: {httpGet: {path: /ready, port: 8001}, initialDelaySeconds: 3, periodSeconds: 5, timeoutSeconds: 6, failureThreshold: 3}
           livenessProbe:  {httpGet: {path: /health, port: 8001}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
           resources:
             requests: {cpu: 50m, memory: 64Mi}

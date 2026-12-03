@@ -1,3 +1,4 @@
 # OWNER: salman. One pytest path per line. Register your tests HERE; never edit .github/workflows/pr-checks.yml.
 scripts/tests
 services/persistence/tests
+services/gateway/tests

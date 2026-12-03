@@ -3,9 +3,13 @@ services:
   gateway:
     build: {context: .., dockerfile: services/gateway/Dockerfile}
     image: gateway:dev
-    environment: {ORCHESTRATOR_URL: "http://orchestrator:8002"}
+    environment:
+      ORCHESTRATOR_URL: http://orchestrator:8002
+      PERSISTENCE_URL: http://persistence:8008
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
     ports: ["8001:8001"]
-    depends_on: [orchestrator]
+    depends_on: [orchestrator, persistence]
   orchestrator:
     build: {context: .., dockerfile: services/orchestrator/Dockerfile}
     image: orchestrator:dev

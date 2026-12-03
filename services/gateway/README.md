@@ -1,4 +1,4 @@
-# gateway -- M1 API Gateway
+# M1 API Gateway
 
 - **Module id:** M1
 - **Owner:** Salman
