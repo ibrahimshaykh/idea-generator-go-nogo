@@ -43,7 +43,7 @@ class Persistence:
         return [name for name, live in (("postgres", self.postgres.ping()), ("redis", self.cache.ping())) if not live]
 
     def create_user(self, user: UserCreate) -> Row:
-        row = self.postgres.create_user(f"user_{uuid4().hex}", user.email.lower(), user.password_hash)
+        row = self.postgres.create_user(f"u_{uuid4().hex}", user.email.lower(), user.password_hash)
         if row is None:
             raise PersistenceError(409, "EMAIL_EXISTS", "Email is already registered")
         return row
