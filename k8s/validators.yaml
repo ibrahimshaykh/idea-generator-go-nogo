@@ -1,5 +1,5 @@
 # OWNER: ibrahim. M9 validation agents: four parallel scorers (features in code + judgement from M10 + the evidence rule).
-# requests/limits are PLACEHOLDERS until scripts/measure_resources.sh records `kubectl top` data (docs/report/resource_measurements.md).
+# requests/limits measured under load: docs/handover/ibrahim/resource_measurements.md
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -30,10 +30,11 @@ spec:
             - {name: KB_URL, value: "http://kb:8020"}
             - {name: SCORER_URL, value: "http://scorer:8023"}
             - {name: RUBRIC_VERSIONS_FILE, value: /app/config/rubric_versions.yaml}
-          readinessProbe: {httpGet: {path: /ready, port: 8022}, initialDelaySeconds: 3, periodSeconds: 5, failureThreshold: 3}
-          livenessProbe:  {httpGet: {path: /health, port: 8022}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
+          startupProbe:   {httpGet: {path: /health, port: 8022}, periodSeconds: 5, timeoutSeconds: 5, failureThreshold: 36}
+          readinessProbe: {httpGet: {path: /ready, port: 8022}, initialDelaySeconds: 3, periodSeconds: 5, timeoutSeconds: 5, failureThreshold: 3}
+          livenessProbe:  {httpGet: {path: /health, port: 8022}, initialDelaySeconds: 10, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 3}
           resources:
-            requests: {cpu: 50m, memory: 96Mi}
+            requests: {cpu: 100m, memory: 96Mi}
             limits:   {cpu: 500m, memory: 256Mi}
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
 ---
