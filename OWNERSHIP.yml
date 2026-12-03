@@ -13,9 +13,15 @@ logins:
   ibrahim: ibrahimshaykh
   salman: SalmanAsadDev
 
+# git `user.email` per member: the local hooks (.githooks/) resolve the author from this map.
+emails:
+  ibrahim: [ibrahimshaykh05@gmail.com]
+  salman: [salmanasad561@gmail.com]
+
 # Files that may change ONLY on a joint/* branch even if they are otherwise owned (FROZEN contracts).
 frozen:
   - OWNERSHIP.yml
+  - .githooks/**
   - .github/CODEOWNERS
   - CLAUDE.md
   - schemas/**
@@ -140,6 +146,7 @@ rules:
   - { glob: "pyproject.toml",          owner: joint }
   - { glob: "mypy.ini",                owner: joint }
   - { glob: "requirements-dev.txt",    owner: joint }
+  - { glob: ".githooks/**",            owner: joint }
   - { glob: "Makefile",                owner: joint }
   - { glob: "README.md",               owner: joint }
   - { glob: "eval/labelled/**",        owner: joint }
