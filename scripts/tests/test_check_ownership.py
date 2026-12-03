@@ -92,11 +92,12 @@ def test_frozen_file_off_joint_branch_fails(own: Path) -> None:
     assert r.returncode == 1 and "FROZEN" in r.stdout
 
 
-def test_unset_login_fails_closed() -> None:
-    r = subprocess.run(
-        [sys.executable, str(SCRIPT), "--files", "services/kb/x.py", "--author", "ibrahimshaykh"], capture_output=True, text=True, cwd=ROOT
-    )
-    assert r.returncode == 1 and ("login map incomplete" in r.stdout or "PASS" in r.stdout)
+def test_unset_login_fails_closed(own: Path) -> None:
+    ownership = yaml.safe_load(own.read_text(encoding="utf-8"))
+    ownership["logins"]["salman"] = "salman-login-unset"
+    own.write_text(yaml.safe_dump(ownership), encoding="utf-8")
+    result = run(own, "services/kb/x.py")
+    assert result.returncode == 1 and "login map incomplete" in result.stdout
 
 
 def test_every_skeleton_dir_marker_is_owned(own: Path) -> None:
