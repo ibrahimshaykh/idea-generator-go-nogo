@@ -3,7 +3,9 @@ FROM node:20.20.2-alpine AS build
 WORKDIR /app
 COPY services/ui/package.json services/ui/package-lock.json ./
 RUN npm ci
-COPY services/ui/ ./
+COPY services/ui/index.html services/ui/tsconfig.json services/ui/vite.config.ts ./
+COPY services/ui/public/ ./public/
+COPY services/ui/src/ ./src/
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:1.28.0-alpine
