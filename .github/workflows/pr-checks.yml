@@ -72,6 +72,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements-dev.txt
+      - run: pip install --no-deps -r services/gateway/requirements.txt
       - run: pytest services/verdict -q --import-mode=importlib
       - name: Stream test targets (each stream owns its own list)
         env:
@@ -110,7 +111,7 @@ jobs:
       - name: Build every service image (tag = commit SHA) and scan with Trivy (CRITICAL fails the job)
         run: |
           set -euo pipefail
-          for d in services/*/; do
+          for d in services/*/ jobs/ingestion/ jobs/evaluation/; do
             s=$(basename "$d"); [ -f "$d/Dockerfile" ] || continue
             docker build -f "$d/Dockerfile" -t "$s:${{ github.sha }}" .
             docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1 \
@@ -126,6 +127,10 @@ jobs:
       - run: pip install pyyaml
       - name: Generated ConfigMaps are up to date
         run: bash scripts/render_configmaps.sh --check
+      - name: Prompt and rubric versions
+        run: |
+          git fetch origin main:refs/remotes/origin/main
+          python scripts/check_registry.py
       - name: kubeconform
         run: |
           curl -sL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz

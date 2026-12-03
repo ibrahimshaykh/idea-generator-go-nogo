@@ -1,0 +1,33 @@
+# OWNER: salman. Resource values are placeholders pending live measurements.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: critic, namespace: idea-validator, labels: {app: critic, part-of: idea-validator}}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app: critic}}
+  template:
+    metadata: {labels: {app: critic, part-of: idea-validator, egress-intra: "true"}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: critic
+          image: critic:IMAGE_TAG
+          ports: [{name: http, containerPort: 8006}]
+          env:
+            - {name: KB_URL, value: "http://kb:8020"}
+            - {name: BUDGETS_FILE, value: "/etc/project/budgets.yaml"}
+          readinessProbe: {httpGet: {path: /ready, port: http}, periodSeconds: 10, timeoutSeconds: 5}
+          livenessProbe: {httpGet: {path: /health, port: http}, periodSeconds: 10}
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {cpu: 250m, memory: 192Mi}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: budgets, mountPath: /etc/project, readOnly: true}]
+      volumes: [{name: budgets, configMap: {name: budgets-config}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: critic, namespace: idea-validator}
+spec:
+  selector: {app: critic}
+  ports: [{name: http, port: 8006, targetPort: http}]

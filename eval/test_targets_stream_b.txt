@@ -5,3 +5,8 @@ services/gateway/tests
 services/orchestrator/tests
 services/tools/tests
 services/scouts/tests
+services/critic/tests
+services/ideation/tests
+services/agentops/tests
+eval/behaviour
+jobs/evaluation/tests

@@ -23,18 +23,19 @@ services:
       KB_URL: http://kb:8020
       ANALYST_URL: http://analyst:8021
       SCOUTS_URL: http://scouts:8003
+      CRITIC_URL: http://critic:8006
+      IDEATION_URL: http://ideation:8005
+      AGENTOPS_URL: http://agentops:8007
       VALIDATORS_URL: http://validators:8022
       VERDICT_URL: http://verdict:8024
       PERSISTENCE_URL: http://persistence:8008
       REDIS_URL: redis://redis:6379/0
-    ports: ["8002:8002"]
   tools:
     build: {context: .., dockerfile: services/tools/Dockerfile}
     image: tools:dev
     environment:
       REDIS_URL: redis://redis:6379/0
       REDDIT_ACCESS_TOKEN: ${REDDIT_ACCESS_TOKEN:-}
-    ports: ["8004:8004"]
   scouts:
     build: {context: .., dockerfile: services/scouts/Dockerfile}
     image: scouts:dev
@@ -43,6 +44,17 @@ services:
       KB_URL: http://kb:8020
       REDIS_URL: redis://redis:6379/0
     depends_on: [tools]
+  critic:
+    build: {context: .., dockerfile: services/critic/Dockerfile}
+    image: critic:dev
+    environment: {KB_URL: "http://kb:8020"}
+  ideation:
+    build: {context: .., dockerfile: services/ideation/Dockerfile}
+    image: ideation:dev
+    environment:
+      KB_URL: http://kb:8020
+      CRITIC_URL: http://critic:8006
+      REDIS_URL: redis://redis:6379/0
   persistence:
     build: {context: .., dockerfile: services/persistence/Dockerfile}
     image: persistence:dev
@@ -54,3 +66,15 @@ services:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
     command: ["sh", "-ec", "python -m src.migrate && exec uvicorn src.main:app --host 0.0.0.0 --port 8008"]
+  agentops:
+    build: {context: .., dockerfile: services/agentops/Dockerfile}
+    image: agentops:dev
+    environment:
+      DATABASE_URL: postgresql+psycopg2://app@postgres:5432/idea_validator
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      REDIS_URL: redis://redis:6379/0
+      VERDICT_URL: http://verdict:8024
+      TRACE_DIR: /app/traces
+    volumes: ["agentops_traces:/app/traces"]
+volumes:
+  agentops_traces: {}

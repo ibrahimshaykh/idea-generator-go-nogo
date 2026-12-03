@@ -1,0 +1,3 @@
+{"local":"unparseable scorer response"}
+{"local":"second recorded invalid response"}
+{"hosted":{"score":3,"confidence":0.8,"evidence_ids":["card_abcd#c0"],"reason":"Recorded evidence supports the anchor."}}

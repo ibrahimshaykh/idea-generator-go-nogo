@@ -15,11 +15,11 @@ spec:
     spec:
       restartPolicy: Never
       automountServiceAccountToken: false
-      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: evaluation
           image: evaluation:IMAGE_TAG
-          args: ["--labelled", "/data/labelled", "--baseline", "/data/baseline.json", "--out", "/results"]
+          args: ["--labelled", "/data/labelled", "--baseline", "/data/behaviour/baseline.json", "--out", "/results"]
           env:
             - {name: GATEWAY_URL, value: "http://gateway:8001"}
             - {name: AGENTOPS_URL, value: "http://agentops:8007"}
