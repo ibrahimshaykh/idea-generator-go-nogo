@@ -89,7 +89,7 @@ jobs:
       - name: UI component tests
         run: |
           if [ -f services/ui/package.json ]; then
-            cd services/ui && npm ci && npm test -- --run
+            cd services/ui && npm ci && npm test -- --run && npm run build
           else
             echo "::warning::services/ui/package.json not created yet (Tier-1 evaluator fails the project if still absent after week 2)"
           fi
@@ -111,10 +111,11 @@ jobs:
       - name: Build every service image (tag = commit SHA) and scan with Trivy (CRITICAL fails the job)
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/trivy-cache"
           for d in services/*/ jobs/ingestion/ jobs/evaluation/; do
             s=$(basename "$d"); [ -f "$d/Dockerfile" ] || continue
             docker build -f "$d/Dockerfile" -t "$s:${{ github.sha }}" .
-            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1 \
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$RUNNER_TEMP/trivy-cache:/root/.cache/trivy" aquasec/trivy:0.58.1 \
               image --exit-code 1 --severity CRITICAL --ignore-unfixed "$s:${{ github.sha }}"
           done
 
