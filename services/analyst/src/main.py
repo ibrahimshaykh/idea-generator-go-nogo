@@ -11,7 +11,7 @@ import threading
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
@@ -49,7 +49,7 @@ def create_app(source: Source | None = None, today: Callable[[], date] = date.to
     def src() -> Source:
         if state["source"] is None:
             state["source"] = build_source()
-        return state["source"]
+        return cast(Source, state["source"])
 
     def compute() -> None:
         try:

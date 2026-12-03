@@ -14,7 +14,7 @@ MODEL = "rules@v1"
 
 def _n(features: dict[str, Any], key: str) -> float | None:
     value = features.get(key)
-    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+    return float(value) if isinstance(value, int | float) and not isinstance(value, bool) else None
 
 
 def _demand(f: dict[str, Any]) -> tuple[int, str] | None:

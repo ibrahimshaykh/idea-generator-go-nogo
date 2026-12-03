@@ -27,7 +27,7 @@ def parse_and_validate(text: str, supplied_ids: set[str]) -> tuple[dict[str, Any
     if not isinstance(reason, str) or not reason.strip() or len(reason) > MAX_REASON:
         return None, "bad_reason"
     confidence = data.get("confidence")
-    if isinstance(confidence, bool) or not isinstance(confidence, (int, float)) or not 0 <= confidence <= 1:
+    if isinstance(confidence, bool) or not isinstance(confidence, int | float) or not 0 <= confidence <= 1:
         return None, "bad_confidence"
     ids = data.get("evidence_ids")
     if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
@@ -37,7 +37,7 @@ def parse_and_validate(text: str, supplied_ids: set[str]) -> tuple[dict[str, Any
             return None, "abstained_with_content"
         return {**data, "abstained": True}, None
     score = data.get("score")
-    if isinstance(score, bool) or not isinstance(score, (int, float)) or not 0 <= score <= 5:
+    if isinstance(score, bool) or not isinstance(score, int | float) or not 0 <= score <= 5:
         return None, "bad_score"
     if not ids:
         return None, "no_evidence_ids"

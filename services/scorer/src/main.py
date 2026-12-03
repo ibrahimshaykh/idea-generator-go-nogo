@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import logging
 import os
-from typing import Any
+from typing import Any, cast
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -67,7 +67,7 @@ def create_app(scorer: Scorer | None = None) -> FastAPI:
     def get_scorer() -> Scorer:
         if state["scorer"] is None:
             state["scorer"] = build_scorer()
-        return state["scorer"]
+        return cast(Scorer, state["scorer"])
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request: Request, exc: RequestValidationError) -> JSONResponse:

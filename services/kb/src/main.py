@@ -11,7 +11,7 @@ import json
 import os
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -125,7 +125,7 @@ def create_app(index: MemoryIndex | None = None) -> FastAPI:
                 if snapshot:
                     state["loaded"] = load_snapshot(idx, Path(snapshot))
                 state["index"] = idx
-        return state["index"]
+        return cast(MemoryIndex, state["index"])
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:

@@ -49,7 +49,7 @@ def config_dir() -> Path:
 
 
 def _num(value: Any, name: str) -> Decimal:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, int | float):
         raise ConfigError(f"{name} must be a number, got {value!r}")
     return Decimal(str(value))
 
