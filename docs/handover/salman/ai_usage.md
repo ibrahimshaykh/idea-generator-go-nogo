@@ -3,3 +3,4 @@
 | Date | Tool | Work | Verification |
 | --- | --- | --- | --- |
 | 2026-12-03 | Codex | Applied the Salman login change, fixed the unset-login test, registered the scouts manifest, pinned Redis, JWT, and password-hashing dependencies, and fixed branch lookup on CI review events. | Ownership tests, CODEOWNERS generation, registered test targets, lint, and manifest checks passed locally. |
+| 2026-12-03 | Codex | Implemented M2 storage routes, versioned caching, the app history-index migration, and service deployment wiring. | Added cache and layering tests and a Postgres and Redis integration test covering migration and CRUD. |
