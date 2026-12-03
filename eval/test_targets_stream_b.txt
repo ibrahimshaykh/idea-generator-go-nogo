@@ -2,3 +2,4 @@
 scripts/tests
 services/persistence/tests
 services/gateway/tests
+services/orchestrator/tests

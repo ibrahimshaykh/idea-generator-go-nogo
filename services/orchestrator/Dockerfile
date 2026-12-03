@@ -12,6 +12,8 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/
 WORKDIR /app
 COPY --from=build /install /usr/local
 COPY services/orchestrator/src/ ./src/
+COPY schemas/ ./schemas/
+COPY config/budgets.yaml config/rubric_versions.yaml config/weights.yaml ./config/
 USER 10001
 EXPOSE 8002
 ENV PORT=8002
