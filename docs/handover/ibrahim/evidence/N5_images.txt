@@ -1,0 +1,245 @@
+2026-12-03T10:37:39Z
+commit 9fb79c8
+$ docker compose config --services
+analyst
+orchestrator
+gateway
+kb
+postgres
+redis
+tools
+validators
+qdrant
+scorer
+verdict
+$ docker compose up --build -d
+ Container sd_projet-qdrant-1 Created 
+ Container sd_projet-postgres-1 Created 
+ Container sd_projet-gateway-1 Created 
+ Container sd_projet-validators-1 Starting 
+ Container sd_projet-kb-1 Starting 
+ Container sd_projet-qdrant-1 Starting 
+ Container sd_projet-redis-1 Starting 
+ Container sd_projet-verdict-1 Starting 
+ Container sd_projet-postgres-1 Starting 
+ Container sd_projet-tools-1 Starting 
+ Container sd_projet-orchestrator-1 Starting 
+ Container sd_projet-analyst-1 Starting 
+ Container sd_projet-scorer-1 Starting 
+ Container sd_projet-validators-1 Started 
+ Container sd_projet-kb-1 Started 
+ Container sd_projet-qdrant-1 Started 
+ Container sd_projet-redis-1 Started 
+ Container sd_projet-verdict-1 Started 
+ Container sd_projet-postgres-1 Started 
+ Container sd_projet-tools-1 Started 
+ Container sd_projet-orchestrator-1 Started 
+ Container sd_projet-gateway-1 Starting 
+ Container sd_projet-gateway-1 Started 
+ Container sd_projet-analyst-1 Started 
+ Container sd_projet-scorer-1 Started 
+exit=0
+$ docker compose ps
+SERVICE    STATE     STATUS
+postgres   running   Up About a minute (healthy)
+qdrant     running   Up About a minute
+redis      running   Up About a minute (healthy)
+
+FIRST ATTEMPT FAILED: every application container exited 2. Cause: the local python:3.12.7-slim base image was damaged (/usr/local/bin/python3.12 had size 0). Base image removed, build cache pruned, image pulled again.
+
+2026-12-03T10:44:43Z
+$ docker compose up --build -d
+#34 67.40 update-alternatives: error: alternative path /usr/share/man/man7/bash-builtins.7.gz doesn't exist
+ Image tools:dev Built 
+ Image validators:dev Built 
+ Image analyst:dev Built 
+ Image orchestrator:dev Built 
+ Image kb:dev Built 
+ Image verdict:dev Built 
+ Image gateway:dev Built 
+ Image scorer:dev Built 
+ Container sd_projet-orchestrator-1 Started 
+ Container sd_projet-gateway-1 Starting 
+ Container sd_projet-gateway-1 Started 
+ Container sd_projet-scorer-1 Started 
+$ docker compose ps -a
+SERVICE        STATE     STATUS
+analyst        running   Up About a minute
+gateway        running   Up About a minute
+kb             running   Up About a minute
+orchestrator   running   Up About a minute
+postgres       running   Up About a minute (healthy)
+qdrant         running   Up About a minute
+redis          running   Up About a minute (healthy)
+scorer         running   Up About a minute
+tools          running   Up About a minute
+validators     running   Up About a minute
+verdict        running   Up About a minute
+
+$ docker images
+REPOSITORY                    TAG            SIZE
+kb                            dev            929MB
+validators                    dev            314MB
+verdict                       dev            312MB
+analyst                       dev            321MB
+gateway                       dev            310MB
+orchestrator                  dev            310MB
+scorer                        dev            310MB
+tools                         dev            310MB
+rahbar-ui                     dev            129MB
+rahbar-ragops-03              dev            1.27GB
+rahbar-api                    dev            372MB
+rahbar-indexer                dev            728MB
+qdrant/qdrant                 v1.12.4        279MB
+redis                         7.4.1-alpine   68.7MB
+postgres                      16.4-alpine    359MB
+
+$ runtime user of each application image (docker run --rm --entrypoint id)
+gateway: uid=10001(app) gid=999(app) groups=999(app)
+orchestrator: uid=10001(app) gid=999(app) groups=999(app)
+tools: uid=10001(app) gid=999(app) groups=999(app)
+kb: uid=10001(app) gid=999(app) groups=999(app)
+analyst: uid=10001(app) gid=999(app) groups=999(app)
+validators: uid=10001(app) gid=999(app) groups=999(app)
+scorer: uid=10001(app) gid=999(app) groups=999(app)
+verdict: uid=10001(app) gid=999(app) groups=999(app)
+
+$ docker history: lines mentioning password, secret, token or api key
+gateway: 0
+orchestrator: 0
+tools: 0
+kb: 0
+analyst: 0
+validators: 0
+scorer: 0
+verdict: 0
+
+$ trivy image --severity CRITICAL (aquasec/trivy:0.58.1)
+gateway: exit=1
+
+gateway:dev (debian 12.15)
+==========================
+Total: 2 (CRITICAL: 2)
+
+┌──────────────┬────────────────┬──────────┬──────────────┬─────────────────────────┬───────────────┬────────────────────────────────────────────────────────┐
+│   Library    │ Vulnerability  │ Severity │    Status    │    Installed Version    │ Fixed Version │                         Title                          │
+├──────────────┼────────────────┼──────────┼──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ libsqlite3-0 │ CVE-2025-7458  │ CRITICAL │ affected     │ 3.40.1-2+deb12u2        │               │ sqlite: SQLite integer overflow                        │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2025-7458              │
+├──────────────┼────────────────┤          ├──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ zlib1g       │ CVE-2023-45853 │          │ will_not_fix │ 1:1.2.13.dfsg-1+deb12u1 │               │ zlib: integer overflow and resultant heap-based buffer │
+│              │                │          │              │                         │               │ overflow in zipOpenNewFileInZip4_6                     │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2023-45853             │
+└──────────────┴────────────────┴──────────┴──────────────┴─────────────────────────┴───────────────┴────────────────────────────────────────────────────────┘
+orchestrator: exit=1
+
+orchestrator:dev (debian 12.15)
+===============================
+Total: 2 (CRITICAL: 2)
+
+┌──────────────┬────────────────┬──────────┬──────────────┬─────────────────────────┬───────────────┬────────────────────────────────────────────────────────┐
+│   Library    │ Vulnerability  │ Severity │    Status    │    Installed Version    │ Fixed Version │                         Title                          │
+├──────────────┼────────────────┼──────────┼──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ libsqlite3-0 │ CVE-2025-7458  │ CRITICAL │ affected     │ 3.40.1-2+deb12u2        │               │ sqlite: SQLite integer overflow                        │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2025-7458              │
+├──────────────┼────────────────┤          ├──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ zlib1g       │ CVE-2023-45853 │          │ will_not_fix │ 1:1.2.13.dfsg-1+deb12u1 │               │ zlib: integer overflow and resultant heap-based buffer │
+│              │                │          │              │                         │               │ overflow in zipOpenNewFileInZip4_6                     │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2023-45853             │
+└──────────────┴────────────────┴──────────┴──────────────┴─────────────────────────┴───────────────┴────────────────────────────────────────────────────────┘
+tools: exit=1
+
+tools:dev (debian 12.15)
+========================
+Total: 2 (CRITICAL: 2)
+
+┌──────────────┬────────────────┬──────────┬──────────────┬─────────────────────────┬───────────────┬────────────────────────────────────────────────────────┐
+│   Library    │ Vulnerability  │ Severity │    Status    │    Installed Version    │ Fixed Version │                         Title                          │
+├──────────────┼────────────────┼──────────┼──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ libsqlite3-0 │ CVE-2025-7458  │ CRITICAL │ affected     │ 3.40.1-2+deb12u2        │               │ sqlite: SQLite integer overflow                        │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2025-7458              │
+├──────────────┼────────────────┤          ├──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ zlib1g       │ CVE-2023-45853 │          │ will_not_fix │ 1:1.2.13.dfsg-1+deb12u1 │               │ zlib: integer overflow and resultant heap-based buffer │
+│              │                │          │              │                         │               │ overflow in zipOpenNewFileInZip4_6                     │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2023-45853             │
+└──────────────┴────────────────┴──────────┴──────────────┴─────────────────────────┴───────────────┴────────────────────────────────────────────────────────┘
+kb: exit=1
+
+kb:dev (debian 12.15)
+=====================
+Total: 2 (CRITICAL: 2)
+
+┌──────────────┬────────────────┬──────────┬──────────────┬─────────────────────────┬───────────────┬────────────────────────────────────────────────────────┐
+│   Library    │ Vulnerability  │ Severity │    Status    │    Installed Version    │ Fixed Version │                         Title                          │
+├──────────────┼────────────────┼──────────┼──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ libsqlite3-0 │ CVE-2025-7458  │ CRITICAL │ affected     │ 3.40.1-2+deb12u2        │               │ sqlite: SQLite integer overflow                        │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2025-7458              │
+├──────────────┼────────────────┤          ├──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ zlib1g       │ CVE-2023-45853 │          │ will_not_fix │ 1:1.2.13.dfsg-1+deb12u1 │               │ zlib: integer overflow and resultant heap-based buffer │
+│              │                │          │              │                         │               │ overflow in zipOpenNewFileInZip4_6                     │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2023-45853             │
+└──────────────┴────────────────┴──────────┴──────────────┴─────────────────────────┴───────────────┴────────────────────────────────────────────────────────┘
+analyst: exit=1
+
+analyst:dev (debian 12.15)
+==========================
+Total: 2 (CRITICAL: 2)
+
+┌──────────────┬────────────────┬──────────┬──────────────┬─────────────────────────┬───────────────┬────────────────────────────────────────────────────────┐
+│   Library    │ Vulnerability  │ Severity │    Status    │    Installed Version    │ Fixed Version │                         Title                          │
+├──────────────┼────────────────┼──────────┼──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ libsqlite3-0 │ CVE-2025-7458  │ CRITICAL │ affected     │ 3.40.1-2+deb12u2        │               │ sqlite: SQLite integer overflow                        │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2025-7458              │
+├──────────────┼────────────────┤          ├──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ zlib1g       │ CVE-2023-45853 │          │ will_not_fix │ 1:1.2.13.dfsg-1+deb12u1 │               │ zlib: integer overflow and resultant heap-based buffer │
+│              │                │          │              │                         │               │ overflow in zipOpenNewFileInZip4_6                     │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2023-45853             │
+└──────────────┴────────────────┴──────────┴──────────────┴─────────────────────────┴───────────────┴────────────────────────────────────────────────────────┘
+validators: exit=1
+
+validators:dev (debian 12.15)
+=============================
+Total: 2 (CRITICAL: 2)
+
+┌──────────────┬────────────────┬──────────┬──────────────┬─────────────────────────┬───────────────┬────────────────────────────────────────────────────────┐
+│   Library    │ Vulnerability  │ Severity │    Status    │    Installed Version    │ Fixed Version │                         Title                          │
+├──────────────┼────────────────┼──────────┼──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ libsqlite3-0 │ CVE-2025-7458  │ CRITICAL │ affected     │ 3.40.1-2+deb12u2        │               │ sqlite: SQLite integer overflow                        │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2025-7458              │
+├──────────────┼────────────────┤          ├──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ zlib1g       │ CVE-2023-45853 │          │ will_not_fix │ 1:1.2.13.dfsg-1+deb12u1 │               │ zlib: integer overflow and resultant heap-based buffer │
+│              │                │          │              │                         │               │ overflow in zipOpenNewFileInZip4_6                     │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2023-45853             │
+└──────────────┴────────────────┴──────────┴──────────────┴─────────────────────────┴───────────────┴────────────────────────────────────────────────────────┘
+scorer: exit=1
+
+scorer:dev (debian 12.15)
+=========================
+Total: 2 (CRITICAL: 2)
+
+┌──────────────┬────────────────┬──────────┬──────────────┬─────────────────────────┬───────────────┬────────────────────────────────────────────────────────┐
+│   Library    │ Vulnerability  │ Severity │    Status    │    Installed Version    │ Fixed Version │                         Title                          │
+├──────────────┼────────────────┼──────────┼──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ libsqlite3-0 │ CVE-2025-7458  │ CRITICAL │ affected     │ 3.40.1-2+deb12u2        │               │ sqlite: SQLite integer overflow                        │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2025-7458              │
+├──────────────┼────────────────┤          ├──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ zlib1g       │ CVE-2023-45853 │          │ will_not_fix │ 1:1.2.13.dfsg-1+deb12u1 │               │ zlib: integer overflow and resultant heap-based buffer │
+│              │                │          │              │                         │               │ overflow in zipOpenNewFileInZip4_6                     │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2023-45853             │
+└──────────────┴────────────────┴──────────┴──────────────┴─────────────────────────┴───────────────┴────────────────────────────────────────────────────────┘
+verdict: exit=1
+
+verdict:dev (debian 12.15)
+==========================
+Total: 2 (CRITICAL: 2)
+
+┌──────────────┬────────────────┬──────────┬──────────────┬─────────────────────────┬───────────────┬────────────────────────────────────────────────────────┐
+│   Library    │ Vulnerability  │ Severity │    Status    │    Installed Version    │ Fixed Version │                         Title                          │
+├──────────────┼────────────────┼──────────┼──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ libsqlite3-0 │ CVE-2025-7458  │ CRITICAL │ affected     │ 3.40.1-2+deb12u2        │               │ sqlite: SQLite integer overflow                        │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2025-7458              │
+├──────────────┼────────────────┤          ├──────────────┼─────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ zlib1g       │ CVE-2023-45853 │          │ will_not_fix │ 1:1.2.13.dfsg-1+deb12u1 │               │ zlib: integer overflow and resultant heap-based buffer │
+│              │                │          │              │                         │               │ overflow in zipOpenNewFileInZip4_6                     │
+│              │                │          │              │                         │               │ https://avd.aquasec.com/nvd/cve-2023-45853             │
+└──────────────┴────────────────┴──────────┴──────────────┴─────────────────────────┴───────────────┴────────────────────────────────────────────────────────┘
