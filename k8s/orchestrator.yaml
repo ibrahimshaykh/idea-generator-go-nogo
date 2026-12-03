@@ -29,6 +29,9 @@ spec:
             - {name: KB_URL, value: "http://kb:8020"}
             - {name: ANALYST_URL, value: "http://analyst:8021"}
             - {name: SCOUTS_URL, value: "http://scouts:8003"}
+            - {name: CRITIC_URL, value: "http://critic:8006"}
+            - {name: IDEATION_URL, value: "http://ideation:8005"}
+            - {name: AGENTOPS_URL, value: "http://agentops:8007"}
             - {name: VALIDATORS_URL, value: "http://validators:8022"}
             - {name: VERDICT_URL, value: "http://verdict:8024"}
             - {name: PERSISTENCE_URL, value: "http://persistence:8008"}

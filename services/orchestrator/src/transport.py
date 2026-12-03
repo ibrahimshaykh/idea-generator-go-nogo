@@ -50,7 +50,7 @@ class Backends:
                     headers={"X-Run-Id": run_id} if run_id else {}, timeout=httpx.Timeout(timeout, connect=min(3, timeout)),
                 )
                 if response.is_success:
-                    return response.json()
+                    return response.json() if response.content else {}
                 code, message = "UPSTREAM_ERROR", f"{service} rejected the request"
                 try:
                     error = response.json()["error"]

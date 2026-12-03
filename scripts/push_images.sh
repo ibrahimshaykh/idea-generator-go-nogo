@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 TAG="${1:?commit-sha tag}"
 REGISTRY="${REGISTRY:-localhost:5000}"
-for d in services/*/; do
+for d in services/*/ jobs/ingestion/ jobs/evaluation/; do
   s=$(basename "$d")
   [ -f "$d/Dockerfile" ] || continue
   docker tag "$s:$TAG" "$REGISTRY/$s:$TAG"

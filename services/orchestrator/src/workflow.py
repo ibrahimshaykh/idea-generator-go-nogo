@@ -33,11 +33,12 @@ def input_idea(payload: dict) -> dict:
     text = payload["idea_text"]
     customer = CUSTOMER.search(text)
     competitors = re.search(r"\bcompetitors?:\s*([^.!?;\n]+)", text, re.IGNORECASE)
+    features = [line[2:].strip() for line in text.splitlines() if line.startswith(("- ", "* "))][:30]
     return {
         "title": payload.get("title") or text.splitlines()[0][:120],
         "text": text[:3000],
-        "core_features": [line[2:].strip() for line in text.splitlines() if line.startswith(("- ", "* "))][:30],
-        "customer": customer[1].strip() if customer else "",
+        "core_features": payload.get("core_features") or features,
+        "customer": payload.get("target_user") or (customer[1].strip() if customer else ""),
         "niche": payload.get("niche", ""),
         "named_competitors": [item.strip() for item in competitors[1].split(",") if item.strip()][:20] if competitors else [],
     }
@@ -131,12 +132,15 @@ class Workflow:
             await self.emit(run, "tool_result", {
                 "step_id": step, "latency_ms": round((perf_counter() - started) * 1000), "cache_hit": False, "error": exc.code,
             })
-            await self.trace(run, service, "tool_call", path, step=step, retries=retry_count, error=exc.code)
+            await self.trace(run, service, "tool_call", f"{service}{path}", step=step, retries=retry_count, error=exc.code)
             raise
         duration = round((perf_counter() - started) * 1000)
         cache_hit = bool(answer.get("from_cache")) if isinstance(answer, dict) else False
         await self.emit(run, "tool_result", {"step_id": step, "latency_ms": duration, "cache_hit": cache_hit})
-        await self.trace(run, service, "tool_call", path, step=step, retries=retry_count, latency_ms=duration, cache_hit=cache_hit)
+        await self.trace(
+            run, service, "tool_call", f"{service}{path}", step=step, retries=retry_count, latency_ms=duration, cache_hit=cache_hit,
+            input=json.dumps({"body": body, "params": params}, sort_keys=True), output=json.dumps(answer, sort_keys=True),
+        )
         return answer
 
     async def profile(self, run: Run) -> None:
@@ -205,7 +209,8 @@ class Workflow:
             await self.move(run, "budget")
             await self.emit(run, "error", {"code": "BUDGET_EXCEEDED", "message": f"Run reached its {exc} cap"})
         except (BackendError, KeyError, ValidationError, ValueError, TypeError) as exc:
-            await self.move(run, "fail")
+            over_budget = isinstance(exc, BackendError) and exc.status == 402
+            await self.move(run, "budget" if over_budget else "fail")
             code = exc.code if isinstance(exc, BackendError) else "INVALID_AGENT_RESULT"
             message = str(exc) if isinstance(exc, BackendError) else "A workflow input or result was invalid"
             await self.emit(run, "error", {"code": code, "message": message})
@@ -259,6 +264,11 @@ class Workflow:
         cap = self.limits(run)["cost_micro_usd"] / COST_UNIT
         spent = run.spent["cost_micro_usd"] / COST_UNIT
         approval_needed = estimate > self.policy["approval_required_above_usd"] or spent + estimate > cap
+        if decision is None and "critic" in self.backends.urls:
+            rail = await self.tool(run, "critic", "POST", "/guard/action", body={
+                "action": "deep_search", "estimated_cost_usd": estimate, "spent_usd": spent, "caps": {"max_cost_usd": cap},
+            })
+            approval_needed = approval_needed or rail["requires_approval"]
         if decision is None and approval_needed:
             run.pending_approval = {
                 "approval_id": f"approval_{uuid4().hex}", "action": "deep_search", "estimated_cost_usd": estimate,
@@ -431,6 +441,7 @@ class Workflow:
                 try:
                     child = await self.prepare("validate", run.user_id, {
                         "idea_text": item["text"], "title": item["title"], "niche": niche or "",
+                        "core_features": item.get("core_features"), "target_user": item.get("target_user"),
                     }, parent=run)
                     await self.execute(child)
                     return {**item, "idea_id": child.idea_id, "run_id": child.run_id, "card": child.result}
