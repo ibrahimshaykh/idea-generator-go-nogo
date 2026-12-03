@@ -1,0 +1,1002 @@
+Started by user unknown or anonymous
+Checking out git file:///var/jenkins_home/failrepo into /var/jenkins_home/workspace/idea-validator-fail@script/cdaf62f57bc4c8daef519d37eaea6bd50da3c77186d785e8d91bda31c72f2e01 to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository file:///var/jenkins_home/failrepo
+ > git init /var/jenkins_home/workspace/idea-validator-fail@script/cdaf62f57bc4c8daef519d37eaea6bd50da3c77186d785e8d91bda31c72f2e01 # timeout=10
+Fetching upstream changes from file:///var/jenkins_home/failrepo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///var/jenkins_home/failrepo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url file:///var/jenkins_home/failrepo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/fail-demo^{commit} # timeout=10
+Checking out Revision 1d8017135ec4ce63bed1b022a6cecbc9a4d6a85c (refs/remotes/origin/fail-demo)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 1d8017135ec4ce63bed1b022a6cecbc9a4d6a85c # timeout=10
+Commit message: "demo: wrong expected score so that Smoke fails (never merged)"
+First time build. Skipping changelog.
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/idea-validator-fail
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository file:///var/jenkins_home/failrepo
+ > git init /var/jenkins_home/workspace/idea-validator-fail # timeout=10
+Fetching upstream changes from file:///var/jenkins_home/failrepo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///var/jenkins_home/failrepo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url file:///var/jenkins_home/failrepo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/fail-demo^{commit} # timeout=10
+Checking out Revision 1d8017135ec4ce63bed1b022a6cecbc9a4d6a85c (refs/remotes/origin/fail-demo)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 1d8017135ec4ce63bed1b022a6cecbc9a4d6a85c # timeout=10
+Commit message: "demo: wrong expected score so that Smoke fails (never merged)"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-03T14:16:05.007Z] Timeout set to expire in 45 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-03T14:16:05.295Z] The recommended git tool is: NONE
+[2026-12-03T14:16:05.295Z] No credentials specified
+[2026-12-03T14:16:05.296Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/idea-validator-fail/.git # timeout=10
+[2026-12-03T14:16:05.311Z] Fetching changes from the remote Git repository
+[2026-12-03T14:16:05.317Z]  > git config remote.origin.url file:///var/jenkins_home/failrepo # timeout=10
+[2026-12-03T14:16:05.328Z] Fetching upstream changes from file:///var/jenkins_home/failrepo
+[2026-12-03T14:16:05.328Z]  > git --version # timeout=10
+[2026-12-03T14:16:05.337Z]  > git --version # 'git version 2.47.3'
+[2026-12-03T14:16:05.338Z]  > git fetch --tags --force --progress -- file:///var/jenkins_home/failrepo +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-03T14:16:05.366Z]  > git rev-parse refs/remotes/origin/fail-demo^{commit} # timeout=10
+[2026-12-03T14:16:05.376Z] Checking out Revision 1d8017135ec4ce63bed1b022a6cecbc9a4d6a85c (refs/remotes/origin/fail-demo)
+[2026-12-03T14:16:05.376Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-03T14:16:05.384Z]  > git checkout -f 1d8017135ec4ce63bed1b022a6cecbc9a4d6a85c # timeout=10
+[2026-12-03T14:16:05.482Z] Commit message: "demo: wrong expected score so that Smoke fails (never merged)"
+[Pipeline] sh
+[2026-12-03T14:16:05.781Z] + git log -1 --oneline
+[2026-12-03T14:16:05.782Z] 1d80171 demo: wrong expected score so that Smoke fails (never merged)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] sh
+[2026-12-03T14:16:06.293Z] + basename services/agentops/
+[2026-12-03T14:16:06.294Z] + s=agentops
+[2026-12-03T14:16:06.294Z] + [ -f services/agentops//Dockerfile ]
+[2026-12-03T14:16:06.294Z] + basename services/analyst/
+[2026-12-03T14:16:06.294Z] + s=analyst
+[2026-12-03T14:16:06.294Z] + [ -f services/analyst//Dockerfile ]
+[2026-12-03T14:16:06.294Z] + docker build -f services/analyst//Dockerfile -t analyst:1d80171 .
+[2026-12-03T14:16:06.294Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:16:06.294Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:16:06.294Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:16:06.294Z] 
+[2026-12-03T14:16:09.541Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:16:09.541Z] 
+[2026-12-03T14:16:09.541Z] Step 1/13 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:16:09.793Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:09.793Z] Step 2/13 : WORKDIR /app
+[2026-12-03T14:16:10.043Z]  ---> Using cache
+[2026-12-03T14:16:10.044Z]  ---> fb3fe348662d
+[2026-12-03T14:16:10.044Z] Step 3/13 : COPY services/analyst/requirements.txt .
+[2026-12-03T14:16:10.296Z]  ---> Using cache
+[2026-12-03T14:16:10.296Z]  ---> c908e4fdbf70
+[2026-12-03T14:16:10.296Z] Step 4/13 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:16:10.296Z]  ---> Using cache
+[2026-12-03T14:16:10.296Z]  ---> 6869ca17afd2
+[2026-12-03T14:16:10.296Z] Step 5/13 : FROM python:3.12.7-slim
+[2026-12-03T14:16:10.296Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:10.296Z] Step 6/13 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:16:10.548Z]  ---> Using cache
+[2026-12-03T14:16:10.548Z]  ---> b1c7aa36c00a
+[2026-12-03T14:16:10.548Z] Step 7/13 : WORKDIR /app
+[2026-12-03T14:16:10.548Z]  ---> Using cache
+[2026-12-03T14:16:10.548Z]  ---> 4b7a3691f567
+[2026-12-03T14:16:10.548Z] Step 8/13 : COPY --from=build /install /usr/local
+[2026-12-03T14:16:10.808Z]  ---> Using cache
+[2026-12-03T14:16:11.062Z]  ---> 7c1dc8e2da9f
+[2026-12-03T14:16:11.062Z] Step 9/13 : COPY services/analyst/src/ ./src/
+[2026-12-03T14:16:11.062Z]  ---> Using cache
+[2026-12-03T14:16:11.062Z]  ---> b191a00c4b90
+[2026-12-03T14:16:11.062Z] Step 10/13 : USER 10001
+[2026-12-03T14:16:11.062Z]  ---> Using cache
+[2026-12-03T14:16:11.062Z]  ---> 3c01bb72b17c
+[2026-12-03T14:16:11.062Z] Step 11/13 : EXPOSE 8021
+[2026-12-03T14:16:11.062Z]  ---> Using cache
+[2026-12-03T14:16:11.062Z]  ---> def44d54c5ac
+[2026-12-03T14:16:11.062Z] Step 12/13 : ENV PORT=8021
+[2026-12-03T14:16:11.062Z]  ---> Using cache
+[2026-12-03T14:16:11.062Z]  ---> 201cf02ea900
+[2026-12-03T14:16:11.062Z] Step 13/13 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:16:11.317Z]  ---> Using cache
+[2026-12-03T14:16:11.317Z]  ---> a5b2537f468c
+[2026-12-03T14:16:13.204Z] Successfully built a5b2537f468c
+[2026-12-03T14:16:13.204Z] Successfully tagged analyst:1d80171
+[2026-12-03T14:16:13.204Z] + basename services/critic/
+[2026-12-03T14:16:13.204Z] + s=critic
+[2026-12-03T14:16:13.204Z] + [ -f services/critic//Dockerfile ]
+[2026-12-03T14:16:13.204Z] + basename services/gateway/
+[2026-12-03T14:16:13.204Z] + s=gateway
+[2026-12-03T14:16:13.204Z] + [ -f services/gateway//Dockerfile ]
+[2026-12-03T14:16:13.204Z] + docker build -f services/gateway//Dockerfile -t gateway:1d80171 .
+[2026-12-03T14:16:13.204Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:16:13.204Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:16:13.204Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:16:13.204Z] 
+[2026-12-03T14:16:17.384Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:16:17.384Z] 
+[2026-12-03T14:16:17.636Z] Step 1/13 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:16:17.636Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:17.636Z] Step 2/13 : WORKDIR /app
+[2026-12-03T14:16:17.636Z]  ---> Using cache
+[2026-12-03T14:16:17.636Z]  ---> fb3fe348662d
+[2026-12-03T14:16:17.636Z] Step 3/13 : COPY services/gateway/requirements.txt .
+[2026-12-03T14:16:17.888Z]  ---> Using cache
+[2026-12-03T14:16:17.888Z]  ---> 80b2f60b1efd
+[2026-12-03T14:16:17.888Z] Step 4/13 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:16:17.888Z]  ---> Using cache
+[2026-12-03T14:16:17.888Z]  ---> 432aba73074f
+[2026-12-03T14:16:17.888Z] Step 5/13 : FROM python:3.12.7-slim
+[2026-12-03T14:16:18.139Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:18.139Z] Step 6/13 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:16:18.139Z]  ---> Using cache
+[2026-12-03T14:16:18.139Z]  ---> b1c7aa36c00a
+[2026-12-03T14:16:18.139Z] Step 7/13 : WORKDIR /app
+[2026-12-03T14:16:18.139Z]  ---> Using cache
+[2026-12-03T14:16:18.139Z]  ---> 4b7a3691f567
+[2026-12-03T14:16:18.139Z] Step 8/13 : COPY --from=build /install /usr/local
+[2026-12-03T14:16:18.422Z]  ---> Using cache
+[2026-12-03T14:16:18.677Z]  ---> 736b9b870d13
+[2026-12-03T14:16:18.677Z] Step 9/13 : COPY services/gateway/src/ ./src/
+[2026-12-03T14:16:18.677Z]  ---> Using cache
+[2026-12-03T14:16:18.677Z]  ---> e7de9ac0ce83
+[2026-12-03T14:16:18.677Z] Step 10/13 : USER 10001
+[2026-12-03T14:16:18.677Z]  ---> Using cache
+[2026-12-03T14:16:18.677Z]  ---> 3ffd131fd0ea
+[2026-12-03T14:16:18.677Z] Step 11/13 : EXPOSE 8001
+[2026-12-03T14:16:18.677Z]  ---> Using cache
+[2026-12-03T14:16:18.677Z]  ---> d033fcf78d68
+[2026-12-03T14:16:18.677Z] Step 12/13 : ENV PORT=8001
+[2026-12-03T14:16:18.677Z]  ---> Using cache
+[2026-12-03T14:16:18.677Z]  ---> 42534e7c24bc
+[2026-12-03T14:16:18.677Z] Step 13/13 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:16:18.928Z]  ---> Using cache
+[2026-12-03T14:16:18.928Z]  ---> 94d3f92f5aab
+[2026-12-03T14:16:18.928Z] Successfully built 94d3f92f5aab
+[2026-12-03T14:16:19.179Z] Successfully tagged gateway:1d80171
+[2026-12-03T14:16:19.179Z] + basename services/ideation/
+[2026-12-03T14:16:19.179Z] + s=ideation
+[2026-12-03T14:16:19.179Z] + [ -f services/ideation//Dockerfile ]
+[2026-12-03T14:16:19.179Z] + basename services/kb/
+[2026-12-03T14:16:19.179Z] + s=kb
+[2026-12-03T14:16:19.179Z] + [ -f services/kb//Dockerfile ]
+[2026-12-03T14:16:19.179Z] + docker build -f services/kb//Dockerfile -t kb:1d80171 .
+[2026-12-03T14:16:19.179Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:16:19.179Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:16:19.179Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:16:19.179Z] 
+[2026-12-03T14:16:23.311Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:16:23.311Z] 
+[2026-12-03T14:16:23.864Z] Step 1/18 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:16:24.117Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:24.117Z] Step 2/18 : WORKDIR /app
+[2026-12-03T14:16:24.117Z]  ---> Using cache
+[2026-12-03T14:16:24.117Z]  ---> fb3fe348662d
+[2026-12-03T14:16:24.117Z] Step 3/18 : COPY services/kb/requirements.txt .
+[2026-12-03T14:16:24.368Z]  ---> Using cache
+[2026-12-03T14:16:24.368Z]  ---> 42502e8b1146
+[2026-12-03T14:16:24.368Z] Step 4/18 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:16:24.368Z]  ---> Using cache
+[2026-12-03T14:16:24.368Z]  ---> 4f6b128074c6
+[2026-12-03T14:16:24.368Z] Step 5/18 : RUN PYTHONPATH=/install/lib/python3.12/site-packages FASTEMBED_CACHE_PATH=/models python -c "from fastembed import TextEmbedding; from fastembed.rerank.cross_encoder import TextCrossEncoder; TextEmbedding('BAAI/bge-small-en-v1.5'); TextCrossEncoder('Xenova/ms-marco-MiniLM-L-6-v2')" && chmod -R a+rX /models
+[2026-12-03T14:16:24.368Z]  ---> Using cache
+[2026-12-03T14:16:24.369Z]  ---> a55189f6503b
+[2026-12-03T14:16:24.369Z] Step 6/18 : FROM python:3.12.7-slim
+[2026-12-03T14:16:24.369Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:24.369Z] Step 7/18 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:16:24.369Z]  ---> Using cache
+[2026-12-03T14:16:24.369Z]  ---> b1c7aa36c00a
+[2026-12-03T14:16:24.369Z] Step 8/18 : WORKDIR /app
+[2026-12-03T14:16:24.629Z]  ---> Using cache
+[2026-12-03T14:16:24.629Z]  ---> 4b7a3691f567
+[2026-12-03T14:16:24.629Z] Step 9/18 : COPY --from=build /install /usr/local
+[2026-12-03T14:16:24.880Z]  ---> Using cache
+[2026-12-03T14:16:24.880Z]  ---> d47ba21a0a98
+[2026-12-03T14:16:24.880Z] Step 10/18 : COPY --from=build /models /models
+[2026-12-03T14:16:24.880Z]  ---> Using cache
+[2026-12-03T14:16:24.880Z]  ---> 578c2669e776
+[2026-12-03T14:16:24.880Z] Step 11/18 : ENV FASTEMBED_CACHE_PATH=/models HF_HUB_OFFLINE=1
+[2026-12-03T14:16:24.880Z]  ---> Using cache
+[2026-12-03T14:16:24.880Z]  ---> 041eca1b99e7
+[2026-12-03T14:16:24.880Z] Step 12/18 : COPY services/kb/src/ ./src/
+[2026-12-03T14:16:24.880Z]  ---> Using cache
+[2026-12-03T14:16:24.880Z]  ---> 99b685547787
+[2026-12-03T14:16:24.880Z] Step 13/18 : COPY schemas/ ./schemas/
+[2026-12-03T14:16:24.880Z]  ---> Using cache
+[2026-12-03T14:16:24.880Z]  ---> 404dcfd6a37f
+[2026-12-03T14:16:24.880Z] Step 14/18 : COPY data/snapshot/ ./data/snapshot/
+[2026-12-03T14:16:24.880Z]  ---> Using cache
+[2026-12-03T14:16:24.880Z]  ---> e5d555c8fa89
+[2026-12-03T14:16:24.880Z] Step 15/18 : USER 10001
+[2026-12-03T14:16:24.880Z]  ---> Using cache
+[2026-12-03T14:16:24.880Z]  ---> 69664030a74b
+[2026-12-03T14:16:24.880Z] Step 16/18 : EXPOSE 8020
+[2026-12-03T14:16:24.880Z]  ---> Using cache
+[2026-12-03T14:16:24.880Z]  ---> d04993c4b18a
+[2026-12-03T14:16:24.880Z] Step 17/18 : ENV PORT=8020
+[2026-12-03T14:16:25.133Z]  ---> Using cache
+[2026-12-03T14:16:25.133Z]  ---> a5cabec85078
+[2026-12-03T14:16:25.133Z] Step 18/18 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:16:25.133Z]  ---> Using cache
+[2026-12-03T14:16:25.133Z]  ---> a9c4ee456250
+[2026-12-03T14:16:25.133Z] Successfully built a9c4ee456250
+[2026-12-03T14:16:25.133Z] Successfully tagged kb:1d80171
+[2026-12-03T14:16:25.133Z] + basename services/orchestrator/
+[2026-12-03T14:16:25.133Z] + s=orchestrator
+[2026-12-03T14:16:25.133Z] + [ -f services/orchestrator//Dockerfile ]
+[2026-12-03T14:16:25.133Z] + docker build -f services/orchestrator//Dockerfile -t orchestrator:1d80171 .
+[2026-12-03T14:16:25.383Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:16:25.384Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:16:25.384Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:16:25.384Z] 
+[2026-12-03T14:16:31.951Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:16:31.951Z] 
+[2026-12-03T14:16:32.210Z] Step 1/13 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:16:32.463Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:32.463Z] Step 2/13 : WORKDIR /app
+[2026-12-03T14:16:32.463Z]  ---> Using cache
+[2026-12-03T14:16:32.463Z]  ---> fb3fe348662d
+[2026-12-03T14:16:32.463Z] Step 3/13 : COPY services/orchestrator/requirements.txt .
+[2026-12-03T14:16:32.714Z]  ---> Using cache
+[2026-12-03T14:16:32.714Z]  ---> 4f7469b88da2
+[2026-12-03T14:16:32.714Z] Step 4/13 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:16:32.714Z]  ---> Using cache
+[2026-12-03T14:16:32.714Z]  ---> cf2540f65429
+[2026-12-03T14:16:32.714Z] Step 5/13 : FROM python:3.12.7-slim
+[2026-12-03T14:16:32.966Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:32.966Z] Step 6/13 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:16:32.966Z]  ---> Using cache
+[2026-12-03T14:16:32.966Z]  ---> b1c7aa36c00a
+[2026-12-03T14:16:32.966Z] Step 7/13 : WORKDIR /app
+[2026-12-03T14:16:32.966Z]  ---> Using cache
+[2026-12-03T14:16:32.966Z]  ---> 4b7a3691f567
+[2026-12-03T14:16:32.966Z] Step 8/13 : COPY --from=build /install /usr/local
+[2026-12-03T14:16:33.927Z]  ---> Using cache
+[2026-12-03T14:16:33.927Z]  ---> 49235b239236
+[2026-12-03T14:16:33.927Z] Step 9/13 : COPY services/orchestrator/src/ ./src/
+[2026-12-03T14:16:33.928Z]  ---> Using cache
+[2026-12-03T14:16:33.928Z]  ---> 8ba73c03f247
+[2026-12-03T14:16:33.928Z] Step 10/13 : USER 10001
+[2026-12-03T14:16:33.928Z]  ---> Using cache
+[2026-12-03T14:16:33.928Z]  ---> 256dfc24882d
+[2026-12-03T14:16:33.928Z] Step 11/13 : EXPOSE 8002
+[2026-12-03T14:16:33.928Z]  ---> Using cache
+[2026-12-03T14:16:33.928Z]  ---> 0b153cfdb47e
+[2026-12-03T14:16:33.928Z] Step 12/13 : ENV PORT=8002
+[2026-12-03T14:16:33.928Z]  ---> Using cache
+[2026-12-03T14:16:33.928Z]  ---> 900cfb113305
+[2026-12-03T14:16:33.928Z] Step 13/13 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:16:33.928Z]  ---> Using cache
+[2026-12-03T14:16:33.928Z]  ---> 1fd297243aed
+[2026-12-03T14:16:33.928Z] Successfully built 1fd297243aed
+[2026-12-03T14:16:33.928Z] Successfully tagged orchestrator:1d80171
+[2026-12-03T14:16:33.928Z] + basename services/persistence/
+[2026-12-03T14:16:33.928Z] + s=persistence
+[2026-12-03T14:16:33.928Z] + [ -f services/persistence//Dockerfile ]
+[2026-12-03T14:16:33.928Z] + basename services/scorer/
+[2026-12-03T14:16:33.928Z] + s=scorer
+[2026-12-03T14:16:33.928Z] + [ -f services/scorer//Dockerfile ]
+[2026-12-03T14:16:33.928Z] + docker build -f services/scorer//Dockerfile -t scorer:1d80171 .
+[2026-12-03T14:16:34.181Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:16:34.181Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:16:34.181Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:16:34.181Z] 
+[2026-12-03T14:16:39.408Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:16:39.408Z] 
+[2026-12-03T14:16:39.965Z] Step 1/13 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:16:39.965Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:39.965Z] Step 2/13 : WORKDIR /app
+[2026-12-03T14:16:39.965Z]  ---> Using cache
+[2026-12-03T14:16:39.965Z]  ---> fb3fe348662d
+[2026-12-03T14:16:39.965Z] Step 3/13 : COPY services/scorer/requirements.txt .
+[2026-12-03T14:16:40.216Z]  ---> Using cache
+[2026-12-03T14:16:40.216Z]  ---> 90a75ced8854
+[2026-12-03T14:16:40.216Z] Step 4/13 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:16:40.217Z]  ---> Using cache
+[2026-12-03T14:16:40.217Z]  ---> 3050149d3130
+[2026-12-03T14:16:40.217Z] Step 5/13 : FROM python:3.12.7-slim
+[2026-12-03T14:16:40.467Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:40.467Z] Step 6/13 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:16:40.720Z]  ---> Using cache
+[2026-12-03T14:16:40.720Z]  ---> b1c7aa36c00a
+[2026-12-03T14:16:40.720Z] Step 7/13 : WORKDIR /app
+[2026-12-03T14:16:40.720Z]  ---> Using cache
+[2026-12-03T14:16:40.720Z]  ---> 4b7a3691f567
+[2026-12-03T14:16:40.720Z] Step 8/13 : COPY --from=build /install /usr/local
+[2026-12-03T14:16:40.972Z]  ---> Using cache
+[2026-12-03T14:16:40.972Z]  ---> 902ec667c510
+[2026-12-03T14:16:40.972Z] Step 9/13 : COPY services/scorer/src/ ./src/
+[2026-12-03T14:16:41.224Z]  ---> Using cache
+[2026-12-03T14:16:41.224Z]  ---> 82d613008ee8
+[2026-12-03T14:16:41.224Z] Step 10/13 : USER 10001
+[2026-12-03T14:16:41.224Z]  ---> Using cache
+[2026-12-03T14:16:41.224Z]  ---> 92032f3f827a
+[2026-12-03T14:16:41.224Z] Step 11/13 : EXPOSE 8023
+[2026-12-03T14:16:41.224Z]  ---> Using cache
+[2026-12-03T14:16:41.224Z]  ---> 1fbb9af54a02
+[2026-12-03T14:16:41.224Z] Step 12/13 : ENV PORT=8023
+[2026-12-03T14:16:41.224Z]  ---> Using cache
+[2026-12-03T14:16:41.224Z]  ---> c9c2b02dac9e
+[2026-12-03T14:16:41.224Z] Step 13/13 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:16:41.476Z]  ---> Using cache
+[2026-12-03T14:16:41.476Z]  ---> 393621221bab
+[2026-12-03T14:16:41.476Z] Successfully built 393621221bab
+[2026-12-03T14:16:41.476Z] Successfully tagged scorer:1d80171
+[2026-12-03T14:16:41.476Z] + basename services/scouts/
+[2026-12-03T14:16:41.476Z] + s=scouts
+[2026-12-03T14:16:41.476Z] + [ -f services/scouts//Dockerfile ]
+[2026-12-03T14:16:41.476Z] + basename services/tools/
+[2026-12-03T14:16:41.476Z] + s=tools
+[2026-12-03T14:16:41.476Z] + [ -f services/tools//Dockerfile ]
+[2026-12-03T14:16:41.476Z] + docker build -f services/tools//Dockerfile -t tools:1d80171 .
+[2026-12-03T14:16:41.728Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:16:41.728Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:16:41.728Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:16:41.728Z] 
+[2026-12-03T14:16:46.971Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:16:46.971Z] 
+[2026-12-03T14:16:46.971Z] Step 1/13 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:16:47.222Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:47.222Z] Step 2/13 : WORKDIR /app
+[2026-12-03T14:16:47.222Z]  ---> Using cache
+[2026-12-03T14:16:47.222Z]  ---> fb3fe348662d
+[2026-12-03T14:16:47.222Z] Step 3/13 : COPY services/tools/requirements.txt .
+[2026-12-03T14:16:47.473Z]  ---> Using cache
+[2026-12-03T14:16:47.473Z]  ---> 88ce20be68da
+[2026-12-03T14:16:47.473Z] Step 4/13 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:16:47.473Z]  ---> Using cache
+[2026-12-03T14:16:47.473Z]  ---> 0d89e32f266d
+[2026-12-03T14:16:47.473Z] Step 5/13 : FROM python:3.12.7-slim
+[2026-12-03T14:16:47.473Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:47.473Z] Step 6/13 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:16:47.473Z]  ---> Using cache
+[2026-12-03T14:16:47.473Z]  ---> b1c7aa36c00a
+[2026-12-03T14:16:47.473Z] Step 7/13 : WORKDIR /app
+[2026-12-03T14:16:47.473Z]  ---> Using cache
+[2026-12-03T14:16:47.473Z]  ---> 4b7a3691f567
+[2026-12-03T14:16:47.473Z] Step 8/13 : COPY --from=build /install /usr/local
+[2026-12-03T14:16:48.025Z]  ---> Using cache
+[2026-12-03T14:16:48.025Z]  ---> 43b6d4dcf95b
+[2026-12-03T14:16:48.025Z] Step 9/13 : COPY services/tools/src/ ./src/
+[2026-12-03T14:16:48.025Z]  ---> Using cache
+[2026-12-03T14:16:48.025Z]  ---> 4606057ddfa2
+[2026-12-03T14:16:48.025Z] Step 10/13 : USER 10001
+[2026-12-03T14:16:48.276Z]  ---> Using cache
+[2026-12-03T14:16:48.276Z]  ---> 4ab1d7df3f29
+[2026-12-03T14:16:48.276Z] Step 11/13 : EXPOSE 8004
+[2026-12-03T14:16:48.276Z]  ---> Using cache
+[2026-12-03T14:16:48.276Z]  ---> 8e9341320027
+[2026-12-03T14:16:48.276Z] Step 12/13 : ENV PORT=8004
+[2026-12-03T14:16:48.276Z]  ---> Using cache
+[2026-12-03T14:16:48.276Z]  ---> 0fd0542802d6
+[2026-12-03T14:16:48.276Z] Step 13/13 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:16:48.276Z]  ---> Using cache
+[2026-12-03T14:16:48.276Z]  ---> be0ac0c919fe
+[2026-12-03T14:16:48.276Z] Successfully built be0ac0c919fe
+[2026-12-03T14:16:48.276Z] Successfully tagged tools:1d80171
+[2026-12-03T14:16:48.276Z] + basename services/ui/
+[2026-12-03T14:16:48.276Z] + s=ui
+[2026-12-03T14:16:48.276Z] + [ -f services/ui//Dockerfile ]
+[2026-12-03T14:16:48.276Z] + basename services/validators/
+[2026-12-03T14:16:48.276Z] + s=validators
+[2026-12-03T14:16:48.276Z] + [ -f services/validators//Dockerfile ]
+[2026-12-03T14:16:48.276Z] + docker build -f services/validators//Dockerfile -t validators:1d80171 .
+[2026-12-03T14:16:48.527Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:16:48.528Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:16:48.528Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:16:48.528Z] 
+[2026-12-03T14:16:53.753Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:16:53.753Z] 
+[2026-12-03T14:16:53.753Z] Step 1/15 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:16:53.753Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:53.753Z] Step 2/15 : WORKDIR /app
+[2026-12-03T14:16:53.753Z]  ---> Using cache
+[2026-12-03T14:16:53.753Z]  ---> fb3fe348662d
+[2026-12-03T14:16:53.753Z] Step 3/15 : COPY services/validators/requirements.txt .
+[2026-12-03T14:16:53.753Z]  ---> Using cache
+[2026-12-03T14:16:53.753Z]  ---> 9721e9cb0528
+[2026-12-03T14:16:53.753Z] Step 4/15 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:16:53.753Z]  ---> Using cache
+[2026-12-03T14:16:53.753Z]  ---> b619ba572fc2
+[2026-12-03T14:16:53.753Z] Step 5/15 : FROM python:3.12.7-slim
+[2026-12-03T14:16:53.753Z]  ---> 60d9996b6a8a
+[2026-12-03T14:16:53.753Z] Step 6/15 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:16:54.004Z]  ---> Using cache
+[2026-12-03T14:16:54.004Z]  ---> b1c7aa36c00a
+[2026-12-03T14:16:54.004Z] Step 7/15 : WORKDIR /app
+[2026-12-03T14:16:54.004Z]  ---> Using cache
+[2026-12-03T14:16:54.004Z]  ---> 4b7a3691f567
+[2026-12-03T14:16:54.004Z] Step 8/15 : COPY --from=build /install /usr/local
+[2026-12-03T14:16:54.366Z]  ---> Using cache
+[2026-12-03T14:16:54.623Z]  ---> 416ae25ec7fb
+[2026-12-03T14:16:54.623Z] Step 9/15 : COPY services/validators/src/ ./src/
+[2026-12-03T14:16:54.623Z]  ---> Using cache
+[2026-12-03T14:16:54.623Z]  ---> b79bd7f3bc72
+[2026-12-03T14:16:54.623Z] Step 10/15 : COPY schemas/ ./schemas/
+[2026-12-03T14:16:54.893Z]  ---> Using cache
+[2026-12-03T14:16:54.893Z]  ---> ffe44b746bb6
+[2026-12-03T14:16:54.893Z] Step 11/15 : COPY config/rubric_versions.yaml ./config/rubric_versions.yaml
+[2026-12-03T14:16:54.893Z]  ---> Using cache
+[2026-12-03T14:16:54.893Z]  ---> 5cd58a238aa6
+[2026-12-03T14:16:54.893Z] Step 12/15 : USER 10001
+[2026-12-03T14:16:54.893Z]  ---> Using cache
+[2026-12-03T14:16:54.893Z]  ---> 4a85c66ed4ca
+[2026-12-03T14:16:54.893Z] Step 13/15 : EXPOSE 8022
+[2026-12-03T14:16:55.155Z]  ---> Using cache
+[2026-12-03T14:16:55.155Z]  ---> cabc7caab62b
+[2026-12-03T14:16:55.155Z] Step 14/15 : ENV PORT=8022
+[2026-12-03T14:16:55.155Z]  ---> Using cache
+[2026-12-03T14:16:55.155Z]  ---> 7f40e374a307
+[2026-12-03T14:16:55.155Z] Step 15/15 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:16:55.155Z]  ---> Using cache
+[2026-12-03T14:16:55.155Z]  ---> dccf9e099f13
+[2026-12-03T14:16:55.409Z] Successfully built dccf9e099f13
+[2026-12-03T14:16:55.409Z] Successfully tagged validators:1d80171
+[2026-12-03T14:16:55.409Z] + basename services/verdict/
+[2026-12-03T14:16:55.409Z] + s=verdict
+[2026-12-03T14:16:55.409Z] + [ -f services/verdict//Dockerfile ]
+[2026-12-03T14:16:55.409Z] + docker build -f services/verdict//Dockerfile -t verdict:1d80171 .
+[2026-12-03T14:16:55.975Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:16:55.975Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:16:55.975Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:16:55.975Z] 
+[2026-12-03T14:17:01.197Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:17:01.197Z] 
+[2026-12-03T14:17:01.198Z] Step 1/14 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:17:01.198Z]  ---> 60d9996b6a8a
+[2026-12-03T14:17:01.198Z] Step 2/14 : WORKDIR /app
+[2026-12-03T14:17:01.198Z]  ---> Using cache
+[2026-12-03T14:17:01.198Z]  ---> fb3fe348662d
+[2026-12-03T14:17:01.198Z] Step 3/14 : COPY services/verdict/requirements.txt .
+[2026-12-03T14:17:01.452Z]  ---> Using cache
+[2026-12-03T14:17:01.452Z]  ---> de551b0b56d1
+[2026-12-03T14:17:01.452Z] Step 4/14 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:17:01.452Z]  ---> Using cache
+[2026-12-03T14:17:01.452Z]  ---> 47b2f0db470a
+[2026-12-03T14:17:01.452Z] Step 5/14 : FROM python:3.12.7-slim
+[2026-12-03T14:17:01.452Z]  ---> 60d9996b6a8a
+[2026-12-03T14:17:01.452Z] Step 6/14 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:17:01.707Z]  ---> Using cache
+[2026-12-03T14:17:01.708Z]  ---> b1c7aa36c00a
+[2026-12-03T14:17:01.708Z] Step 7/14 : WORKDIR /app
+[2026-12-03T14:17:01.964Z]  ---> Using cache
+[2026-12-03T14:17:01.964Z]  ---> 4b7a3691f567
+[2026-12-03T14:17:01.964Z] Step 8/14 : COPY --from=build /install /usr/local
+[2026-12-03T14:17:02.518Z]  ---> Using cache
+[2026-12-03T14:17:02.773Z]  ---> b07eb324dd04
+[2026-12-03T14:17:02.773Z] Step 9/14 : COPY services/verdict/src/ ./src/
+[2026-12-03T14:17:02.773Z]  ---> Using cache
+[2026-12-03T14:17:02.773Z]  ---> eb8f5eb595cd
+[2026-12-03T14:17:02.773Z] Step 10/14 : COPY schemas/ ./schemas/
+[2026-12-03T14:17:02.773Z]  ---> Using cache
+[2026-12-03T14:17:02.773Z]  ---> 4c66b8f78cde
+[2026-12-03T14:17:02.773Z] Step 11/14 : USER 10001
+[2026-12-03T14:17:02.773Z]  ---> Using cache
+[2026-12-03T14:17:02.773Z]  ---> f224ab543ed1
+[2026-12-03T14:17:02.773Z] Step 12/14 : EXPOSE 8024
+[2026-12-03T14:17:02.773Z]  ---> Using cache
+[2026-12-03T14:17:02.773Z]  ---> f5cfdfd3b64a
+[2026-12-03T14:17:02.773Z] Step 13/14 : ENV PORT=8024
+[2026-12-03T14:17:02.773Z]  ---> Using cache
+[2026-12-03T14:17:02.773Z]  ---> ab5ee7ab227f
+[2026-12-03T14:17:02.773Z] Step 14/14 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:17:03.024Z]  ---> Using cache
+[2026-12-03T14:17:03.024Z]  ---> d613d6dbd585
+[2026-12-03T14:17:03.024Z] Successfully built d613d6dbd585
+[2026-12-03T14:17:03.024Z] Successfully tagged verdict:1d80171
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push)
+[Pipeline] sh
+[2026-12-03T14:17:03.779Z] + ./scripts/push_images.sh 1d80171
+[2026-12-03T14:17:04.038Z] The push refers to repository [localhost:5000/analyst]
+[2026-12-03T14:17:04.038Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:04.038Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:04.038Z] 5e739003c334: Waiting
+[2026-12-03T14:17:04.038Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:04.291Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:04.291Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:04.291Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:04.291Z] 5e739003c334: Waiting
+[2026-12-03T14:17:04.291Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:04.291Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:04.291Z] 5e739003c334: Waiting
+[2026-12-03T14:17:04.291Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:04.544Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:04.544Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:04.544Z] 5e739003c334: Waiting
+[2026-12-03T14:17:04.544Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:04.544Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:04.544Z] 5e739003c334: Waiting
+[2026-12-03T14:17:04.544Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:04.544Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:04.545Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:04.545Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:04.546Z] 5e739003c334: Waiting
+[2026-12-03T14:17:04.546Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:04.799Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:04.799Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:04.799Z] 5e739003c334: Waiting
+[2026-12-03T14:17:04.799Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:04.799Z] bc0965b23a04: Layer already exists
+[2026-12-03T14:17:04.799Z] 5e739003c334: Waiting
+[2026-12-03T14:17:04.799Z] 5f86e0092844: Layer already exists
+[2026-12-03T14:17:04.799Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:17:04.799Z] 5035240b3083: Waiting
+[2026-12-03T14:17:04.799Z] f5ef6460525c: Waiting
+[2026-12-03T14:17:04.799Z] eebb21b75d94: Waiting
+[2026-12-03T14:17:04.799Z] 46271edb89ae: Layer already exists
+[2026-12-03T14:17:04.800Z] 5e739003c334: Layer already exists
+[2026-12-03T14:17:04.801Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:17:04.801Z] 5035240b3083: Layer already exists
+[2026-12-03T14:17:04.801Z] f5ef6460525c: Waiting
+[2026-12-03T14:17:04.801Z] eebb21b75d94: Layer already exists
+[2026-12-03T14:17:05.055Z] f5ef6460525c: Layer already exists
+[2026-12-03T14:17:05.055Z] 60a20ae4b06b: Layer already exists
+[2026-12-03T14:17:05.055Z] 1d80171: digest: sha256:a5b2537f468c3db985277cf4186951794e51540caec83c5032ee65c5e84a73cd size: 2061
+[2026-12-03T14:17:05.622Z] The push refers to repository [localhost:5000/gateway]
+[2026-12-03T14:17:05.622Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:05.622Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:05.622Z] 5e739003c334: Waiting
+[2026-12-03T14:17:05.622Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:05.873Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:05.873Z] 5e739003c334: Waiting
+[2026-12-03T14:17:05.873Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:05.873Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:05.873Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:05.873Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:05.873Z] 5e739003c334: Waiting
+[2026-12-03T14:17:05.874Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:06.126Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:06.126Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:06.126Z] 5e739003c334: Waiting
+[2026-12-03T14:17:06.127Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:06.127Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:06.127Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:06.128Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:06.128Z] 5e739003c334: Waiting
+[2026-12-03T14:17:06.128Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:06.130Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:06.130Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:06.130Z] 5e739003c334: Waiting
+[2026-12-03T14:17:06.418Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:06.418Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:17:06.418Z] 5035240b3083: Waiting
+[2026-12-03T14:17:06.418Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:06.418Z] bc0965b23a04: Layer already exists
+[2026-12-03T14:17:06.418Z] 5e739003c334: Layer already exists
+[2026-12-03T14:17:06.672Z] 8de401e76cde: Layer already exists
+[2026-12-03T14:17:06.672Z] 5f86e0092844: Layer already exists
+[2026-12-03T14:17:06.672Z] 60a20ae4b06b: Layer already exists
+[2026-12-03T14:17:06.672Z] 5035240b3083: Layer already exists
+[2026-12-03T14:17:06.672Z] 46271edb89ae: Layer already exists
+[2026-12-03T14:17:06.672Z] 600847384bfb: Layer already exists
+[2026-12-03T14:17:07.228Z] 1d80171: digest: sha256:94d3f92f5aab2cae4418d65ded0c0f407c9fb060a2246d470efd902f33895321 size: 2059
+[2026-12-03T14:17:07.800Z] The push refers to repository [localhost:5000/kb]
+[2026-12-03T14:17:07.800Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:07.800Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:07.801Z] 5e739003c334: Waiting
+[2026-12-03T14:17:07.801Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:07.801Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:07.801Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:07.801Z] 5e739003c334: Waiting
+[2026-12-03T14:17:07.801Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:08.051Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:08.051Z] 5e739003c334: Waiting
+[2026-12-03T14:17:08.051Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:08.051Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:08.051Z] 5e739003c334: Waiting
+[2026-12-03T14:17:08.051Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:08.051Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:08.051Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:08.051Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:08.051Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:08.051Z] 5e739003c334: Waiting
+[2026-12-03T14:17:08.051Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:08.304Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:08.304Z] 5e739003c334: Waiting
+[2026-12-03T14:17:08.304Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:08.304Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:08.304Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:17:08.304Z] 5035240b3083: Waiting
+[2026-12-03T14:17:08.304Z] 08f98adb8f81: Waiting
+[2026-12-03T14:17:08.304Z] cfbaf493b448: Waiting
+[2026-12-03T14:17:08.304Z] 46271edb89ae: Layer already exists
+[2026-12-03T14:17:08.304Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:08.304Z] 5e739003c334: Layer already exists
+[2026-12-03T14:17:08.304Z] 5f86e0092844: Layer already exists
+[2026-12-03T14:17:08.556Z] 9e35f407657f: Layer already exists
+[2026-12-03T14:17:08.556Z] 60a20ae4b06b: Layer already exists
+[2026-12-03T14:17:08.556Z] 5035240b3083: Layer already exists
+[2026-12-03T14:17:08.556Z] 08f98adb8f81: Layer already exists
+[2026-12-03T14:17:08.556Z] cfbaf493b448: Layer already exists
+[2026-12-03T14:17:08.556Z] e5e5ee3ab937: Layer already exists
+[2026-12-03T14:17:08.556Z] bc0965b23a04: Layer already exists
+[2026-12-03T14:17:08.556Z] 28ebe178a76a: Layer already exists
+[2026-12-03T14:17:08.556Z] 1d80171: digest: sha256:a9c4ee456250444e0c7eff67095bca67fd67f65bdab628e82cd8d880defc0349 size: 2733
+[2026-12-03T14:17:08.808Z] The push refers to repository [localhost:5000/orchestrator]
+[2026-12-03T14:17:08.808Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:08.808Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:08.808Z] 5e739003c334: Waiting
+[2026-12-03T14:17:08.808Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:09.058Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:09.059Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:09.059Z] 5e739003c334: Waiting
+[2026-12-03T14:17:09.059Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:09.059Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:09.059Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:09.059Z] 5e739003c334: Waiting
+[2026-12-03T14:17:09.059Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:09.310Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:09.310Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:09.310Z] 5e739003c334: Waiting
+[2026-12-03T14:17:09.310Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:09.310Z] 5e739003c334: Waiting
+[2026-12-03T14:17:09.310Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:09.310Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:09.310Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:09.310Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:09.310Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:09.310Z] 5e739003c334: Waiting
+[2026-12-03T14:17:09.310Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:09.562Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:09.562Z] 5e739003c334: Waiting
+[2026-12-03T14:17:09.562Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:09.562Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:09.562Z] bc0965b23a04: Layer already exists
+[2026-12-03T14:17:09.562Z] 60a20ae4b06b: Layer already exists
+[2026-12-03T14:17:09.562Z] 5035240b3083: Layer already exists
+[2026-12-03T14:17:09.562Z] b62a133fae00: Layer already exists
+[2026-12-03T14:17:09.562Z] 9e5887e35a64: Layer already exists
+[2026-12-03T14:17:09.562Z] 46271edb89ae: Layer already exists
+[2026-12-03T14:17:09.562Z] 5f86e0092844: Layer already exists
+[2026-12-03T14:17:09.562Z] 5e739003c334: Layer already exists
+[2026-12-03T14:17:09.819Z] 1d80171: digest: sha256:1fd297243aed7c4ac902dbe11b808eb2f326da2f7007be6026eed7386fa7cccc size: 2059
+[2026-12-03T14:17:10.071Z] The push refers to repository [localhost:5000/scorer]
+[2026-12-03T14:17:10.071Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:10.071Z] 5e739003c334: Waiting
+[2026-12-03T14:17:10.071Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:10.071Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:10.325Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:10.325Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:10.325Z] 5e739003c334: Waiting
+[2026-12-03T14:17:10.325Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:10.325Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:10.325Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:10.325Z] 5e739003c334: Waiting
+[2026-12-03T14:17:10.325Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:10.325Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:10.325Z] 5e739003c334: Waiting
+[2026-12-03T14:17:10.325Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:10.325Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:10.580Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:10.580Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:10.580Z] 5e739003c334: Waiting
+[2026-12-03T14:17:10.580Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:10.580Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:10.580Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:10.580Z] 5e739003c334: Waiting
+[2026-12-03T14:17:10.580Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:10.831Z] 60a20ae4b06b: Layer already exists
+[2026-12-03T14:17:10.832Z] 5035240b3083: Layer already exists
+[2026-12-03T14:17:10.832Z] 7fcb9c954b62: Layer already exists
+[2026-12-03T14:17:10.832Z] f00d5f7c75b5: Layer already exists
+[2026-12-03T14:17:10.832Z] 46271edb89ae: Layer already exists
+[2026-12-03T14:17:10.832Z] bc0965b23a04: Layer already exists
+[2026-12-03T14:17:10.832Z] 5e739003c334: Layer already exists
+[2026-12-03T14:17:10.832Z] 5f86e0092844: Layer already exists
+[2026-12-03T14:17:10.832Z] 1d80171: digest: sha256:393621221bab509d766e09ce5f976b6bfe26362fed3a4ea4efc69428f590db1f size: 2060
+[2026-12-03T14:17:11.751Z] The push refers to repository [localhost:5000/tools]
+[2026-12-03T14:17:11.751Z] 5e739003c334: Waiting
+[2026-12-03T14:17:11.751Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:11.751Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:11.752Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:11.752Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:11.752Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:11.752Z] 5e739003c334: Waiting
+[2026-12-03T14:17:11.752Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:12.003Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:12.003Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:12.003Z] 5e739003c334: Waiting
+[2026-12-03T14:17:12.003Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:12.003Z] 5e739003c334: Waiting
+[2026-12-03T14:17:12.003Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:12.003Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:12.003Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:12.003Z] 5e739003c334: Waiting
+[2026-12-03T14:17:12.003Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:12.003Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:12.003Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:12.255Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:12.255Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:12.255Z] 5e739003c334: Waiting
+[2026-12-03T14:17:12.255Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:12.255Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:12.255Z] 5e739003c334: Waiting
+[2026-12-03T14:17:12.255Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:12.255Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:12.506Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:12.506Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:17:12.506Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:12.506Z] bc0965b23a04: Layer already exists
+[2026-12-03T14:17:12.506Z] 5e739003c334: Waiting
+[2026-12-03T14:17:12.506Z] 5f86e0092844: Layer already exists
+[2026-12-03T14:17:12.506Z] 60a20ae4b06b: Layer already exists
+[2026-12-03T14:17:12.506Z] 0095c42f4887: Waiting
+[2026-12-03T14:17:12.506Z] 6010a7959049: Layer already exists
+[2026-12-03T14:17:12.506Z] 46271edb89ae: Layer already exists
+[2026-12-03T14:17:12.506Z] 5035240b3083: Layer already exists
+[2026-12-03T14:17:12.506Z] 5e739003c334: Layer already exists
+[2026-12-03T14:17:12.506Z] 0095c42f4887: Layer already exists
+[2026-12-03T14:17:12.758Z] 1d80171: digest: sha256:be0ac0c919fe8b85a173b9810056c64e5b8dc2db8bc71c79936c88b0ed8a145b size: 2059
+[2026-12-03T14:17:13.016Z] The push refers to repository [localhost:5000/validators]
+[2026-12-03T14:17:13.016Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:13.016Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:13.016Z] 5e739003c334: Waiting
+[2026-12-03T14:17:13.016Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:13.267Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:13.267Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:13.267Z] 5e739003c334: Waiting
+[2026-12-03T14:17:13.267Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:13.267Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:13.267Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:13.267Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:13.267Z] 5e739003c334: Waiting
+[2026-12-03T14:17:13.528Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:13.528Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:13.528Z] 5e739003c334: Waiting
+[2026-12-03T14:17:13.528Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:13.528Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:13.528Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:13.528Z] 5e739003c334: Waiting
+[2026-12-03T14:17:13.528Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:13.787Z] 5e739003c334: Waiting
+[2026-12-03T14:17:13.787Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:13.787Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:13.787Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:13.787Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:13.787Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:13.787Z] 5e739003c334: Waiting
+[2026-12-03T14:17:13.787Z] 5f86e0092844: Layer already exists
+[2026-12-03T14:17:13.787Z] 5035240b3083: Layer already exists
+[2026-12-03T14:17:13.787Z] f9a73a035530: Layer already exists
+[2026-12-03T14:17:13.787Z] 98249a019d95: Layer already exists
+[2026-12-03T14:17:13.787Z] 46271edb89ae: Layer already exists
+[2026-12-03T14:17:13.787Z] bc0965b23a04: Layer already exists
+[2026-12-03T14:17:13.787Z] 5e739003c334: Layer already exists
+[2026-12-03T14:17:13.787Z] 09acc78d29d5: Layer already exists
+[2026-12-03T14:17:13.787Z] 60a20ae4b06b: Layer already exists
+[2026-12-03T14:17:13.787Z] a63e61d76df3: Layer already exists
+[2026-12-03T14:17:14.707Z] 1d80171: digest: sha256:dccf9e099f137bd33e367d12fd72e24c2f39c2cf6f4e1434d349d7ce96bffd9c size: 2502
+[2026-12-03T14:17:14.958Z] The push refers to repository [localhost:5000/verdict]
+[2026-12-03T14:17:14.958Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:14.958Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:14.959Z] 5e739003c334: Waiting
+[2026-12-03T14:17:14.959Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:15.209Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:15.209Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:15.209Z] 5e739003c334: Waiting
+[2026-12-03T14:17:15.209Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:15.209Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:15.209Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:15.209Z] 5e739003c334: Waiting
+[2026-12-03T14:17:15.209Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:15.209Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:15.209Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:15.209Z] 5e739003c334: Waiting
+[2026-12-03T14:17:15.209Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:15.460Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:15.460Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:15.460Z] 5e739003c334: Waiting
+[2026-12-03T14:17:15.460Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:15.460Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:15.460Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:15.460Z] 5e739003c334: Waiting
+[2026-12-03T14:17:15.460Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:15.711Z] 46271edb89ae: Waiting
+[2026-12-03T14:17:15.711Z] bc0965b23a04: Waiting
+[2026-12-03T14:17:15.711Z] 5e739003c334: Layer already exists
+[2026-12-03T14:17:15.711Z] 5f86e0092844: Waiting
+[2026-12-03T14:17:15.711Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:17:15.711Z] 5035240b3083: Waiting
+[2026-12-03T14:17:15.711Z] 8c0378e59274: Layer already exists
+[2026-12-03T14:17:15.711Z] 5f86e0092844: Layer already exists
+[2026-12-03T14:17:15.711Z] 60a20ae4b06b: Layer already exists
+[2026-12-03T14:17:15.711Z] 5035240b3083: Layer already exists
+[2026-12-03T14:17:15.711Z] 75f2dbbfdf82: Layer already exists
+[2026-12-03T14:17:15.711Z] 519613de8665: Layer already exists
+[2026-12-03T14:17:15.711Z] 46271edb89ae: Layer already exists
+[2026-12-03T14:17:15.711Z] bc0965b23a04: Layer already exists
+[2026-12-03T14:17:15.971Z] 1d80171: digest: sha256:d613d6dbd5856bcffcd5034baca9035a4e11ec1647f1bf6cb23424e99abaf262 size: 2281
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] withCredentials
+[2026-12-03T14:17:17.569Z] Masking supported pattern matches of $KUBECONFIG
+[Pipeline] {
+[Pipeline] sh
+[2026-12-03T14:17:18.213Z] + kubectl apply -f k8s/namespace.yaml
+[2026-12-03T14:17:19.131Z] namespace/idea-validator unchanged
+[2026-12-03T14:17:19.131Z] + kubectl apply -f k8s/_shared/
+[2026-12-03T14:17:20.469Z] configmap/budgets-config unchanged
+[2026-12-03T14:17:20.469Z] ingress.networking.k8s.io/idea-validator unchanged
+[2026-12-03T14:17:20.469Z] ingress.networking.k8s.io/idea-validator-ui unchanged
+[2026-12-03T14:17:20.469Z] horizontalpodautoscaler.autoscaling/gateway unchanged
+[2026-12-03T14:17:20.469Z] networkpolicy.networking.k8s.io/default-deny-egress unchanged
+[2026-12-03T14:17:20.469Z] networkpolicy.networking.k8s.io/allow-dns unchanged
+[2026-12-03T14:17:20.469Z] networkpolicy.networking.k8s.io/allow-intra-namespace unchanged
+[2026-12-03T14:17:20.469Z] networkpolicy.networking.k8s.io/ui-to-gateway-only unchanged
+[2026-12-03T14:17:20.720Z] networkpolicy.networking.k8s.io/allow-internet-m5-only unchanged
+[2026-12-03T14:17:20.720Z] statefulset.apps/postgres configured
+[2026-12-03T14:17:20.971Z] service/postgres unchanged
+[2026-12-03T14:17:21.224Z] statefulset.apps/redis configured
+[2026-12-03T14:17:21.224Z] service/redis unchanged
+[2026-12-03T14:17:21.475Z] statefulset.apps/qdrant configured
+[2026-12-03T14:17:21.726Z] service/qdrant unchanged
+[2026-12-03T14:17:21.726Z] + kubectl apply -f -
+[2026-12-03T14:17:21.726Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:1d80171# k8s/analyst.yaml
+[2026-12-03T14:17:22.278Z] deployment.apps/analyst configured
+[2026-12-03T14:17:22.528Z] service/analyst unchanged
+[2026-12-03T14:17:22.529Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:1d80171# k8s/configmap-verdict.yaml
+[2026-12-03T14:17:22.529Z] + kubectl apply -f -
+[2026-12-03T14:17:23.447Z] configmap/verdict-config unchanged
+[2026-12-03T14:17:23.447Z] + continue
+[2026-12-03T14:17:23.447Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:1d80171# k8s/gateway.yaml
+[2026-12-03T14:17:23.447Z] + kubectl apply -f -
+[2026-12-03T14:17:24.001Z] deployment.apps/gateway configured
+[2026-12-03T14:17:24.251Z] service/gateway unchanged
+[2026-12-03T14:17:24.502Z] + continue
+[2026-12-03T14:17:24.502Z] + continue
+[2026-12-03T14:17:24.502Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:1d80171# k8s/kb.yaml
+[2026-12-03T14:17:24.502Z] + kubectl apply -f -
+[2026-12-03T14:17:25.054Z] deployment.apps/kb configured
+[2026-12-03T14:17:25.610Z] service/kb unchanged
+[2026-12-03T14:17:25.610Z] + continue
+[2026-12-03T14:17:25.610Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:1d80171# k8s/orchestrator.yaml
+[2026-12-03T14:17:25.610Z] + kubectl apply -f -
+[2026-12-03T14:17:26.523Z] deployment.apps/orchestrator configured
+[2026-12-03T14:17:27.075Z] service/orchestrator unchanged
+[2026-12-03T14:17:27.075Z] + kubectl apply -f -
+[2026-12-03T14:17:27.075Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:1d80171# k8s/scorer.yaml
+[2026-12-03T14:17:28.031Z] deployment.apps/scorer configured
+[2026-12-03T14:17:28.586Z] service/scorer unchanged
+[2026-12-03T14:17:28.586Z] + kubectl apply -f -
+[2026-12-03T14:17:28.586Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:1d80171# k8s/tools.yaml
+[2026-12-03T14:17:29.499Z] deployment.apps/tools configured
+[2026-12-03T14:17:30.063Z] service/tools unchanged
+[2026-12-03T14:17:30.063Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:1d80171# k8s/validators.yaml
+[2026-12-03T14:17:30.063Z] + kubectl apply -f -
+[2026-12-03T14:17:30.975Z] deployment.apps/validators configured
+[2026-12-03T14:17:31.226Z] service/validators unchanged
+[2026-12-03T14:17:31.226Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:1d80171# k8s/verdict.yaml
+[2026-12-03T14:17:31.226Z] + kubectl apply -f -
+[2026-12-03T14:17:32.141Z] deployment.apps/verdict configured
+[2026-12-03T14:17:32.693Z] service/verdict unchanged
+[2026-12-03T14:17:32.693Z] + kubectl -n idea-validator get deploy -o name
+[2026-12-03T14:17:33.246Z] + kubectl -n idea-validator rollout status deployment.apps/analyst --timeout=180s
+[2026-12-03T14:17:33.498Z] Waiting for deployment "analyst" rollout to finish: 1 old replicas are pending termination...
+[2026-12-03T14:18:20.041Z] Waiting for deployment "analyst" rollout to finish: 1 old replicas are pending termination...
+[2026-12-03T14:18:20.042Z] deployment "analyst" successfully rolled out
+[2026-12-03T14:18:20.042Z] + kubectl -n idea-validator rollout status deployment.apps/gateway --timeout=180s
+[2026-12-03T14:18:20.042Z] Waiting for deployment "gateway" rollout to finish: 3 out of 5 new replicas have been updated...
+[2026-12-03T14:18:20.042Z] Waiting for deployment "gateway" rollout to finish: 3 out of 5 new replicas have been updated...
+[2026-12-03T14:18:20.296Z] Waiting for deployment "gateway" rollout to finish: 3 out of 5 new replicas have been updated...
+[2026-12-03T14:18:20.551Z] Waiting for deployment "gateway" rollout to finish: 4 out of 5 new replicas have been updated...
+[2026-12-03T14:18:35.327Z] Waiting for deployment "gateway" rollout to finish: 4 out of 5 new replicas have been updated...
+[2026-12-03T14:18:39.453Z] Waiting for deployment "gateway" rollout to finish: 4 out of 5 new replicas have been updated...
+[2026-12-03T14:18:39.453Z] Waiting for deployment "gateway" rollout to finish: 4 out of 5 new replicas have been updated...
+[2026-12-03T14:18:39.453Z] Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+[2026-12-03T14:18:51.577Z] Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+[2026-12-03T14:18:59.606Z] Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+[2026-12-03T14:18:59.606Z] deployment "gateway" successfully rolled out
+[2026-12-03T14:18:59.606Z] + kubectl -n idea-validator rollout status deployment.apps/kb --timeout=180s
+[2026-12-03T14:18:59.606Z] deployment "kb" successfully rolled out
+[2026-12-03T14:18:59.606Z] + kubectl -n idea-validator rollout status deployment.apps/orchestrator --timeout=180s
+[2026-12-03T14:18:59.606Z] deployment "orchestrator" successfully rolled out
+[2026-12-03T14:18:59.606Z] + kubectl -n idea-validator rollout status deployment.apps/scorer --timeout=180s
+[2026-12-03T14:18:59.606Z] deployment "scorer" successfully rolled out
+[2026-12-03T14:18:59.606Z] + kubectl -n idea-validator rollout status deployment.apps/tools --timeout=180s
+[2026-12-03T14:18:59.606Z] deployment "tools" successfully rolled out
+[2026-12-03T14:18:59.606Z] + kubectl -n idea-validator rollout status deployment.apps/validators --timeout=180s
+[2026-12-03T14:18:59.606Z] deployment "validators" successfully rolled out
+[2026-12-03T14:18:59.606Z] + kubectl -n idea-validator rollout status deployment.apps/verdict --timeout=180s
+[2026-12-03T14:18:59.857Z] deployment "verdict" successfully rolled out
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke)
+[Pipeline] withCredentials
+[2026-12-03T14:19:00.330Z] Masking supported pattern matches of $KUBECONFIG
+[Pipeline] {
+[Pipeline] sh
+[2026-12-03T14:19:00.663Z] + ./scripts/smoke_test.sh
+[2026-12-03T14:19:00.664Z] deployment "gateway" successfully rolled out
+[2026-12-03T14:19:05.868Z] Traceback (most recent call last):
+[2026-12-03T14:19:05.868Z]   File "<string>", line 7, in <module>
+[2026-12-03T14:19:05.868Z]     assert v['verdict'] == 'GO' and abs(v['score'] - 99.9) < 0.05, v
+[2026-12-03T14:19:05.868Z]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-03T14:19:05.868Z] AssertionError: {'confidence': 0.79, 'gate_detail': {}, 'gates': {'duplicate': 'pass', 'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass'}, 'idea_id': 'idea_thin_slice', 'run_id': 'run_thin_slice', 'score': 70.5, 'scores': [{'abstained': False, 'confidence': 0.7, 'dimension': 'demand_pain', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'demand_pain@v1', 'score': 3.5}, {'abstained': False, 'confidence': 0.7, 'dimension': 'competition', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'competition@v1', 'score': 2.0}, {'abstained': False, 'confidence': 0.7, 'dimension': 'differentiation', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'differentiation@v1', 'score': 3.0}, {'abstained': False, 'confidence': 0.7, 'dimension': 'feasibility', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'feasibility@v1', 'score': 4.0}, {'abstained': False, 'confidence': 0.7, 'dimension': 'risk', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'risk@v1', 'score': 3.5}, {'abstained': False, 'confidence': 0.7, 'dimension': 'learning', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'learning@v1', 'score': 4.5}], 'sensitivity': {'flipped': 4, 'flips': [{'change': '+20%', 'dimension': 'competition', 'kind': 'weight', 'score': 69.42, 'verdict': 'PIVOT'}, {'change': '-20%', 'dimension': 'feasibility', 'kind': 'weight', 'score': 69.87, 'verdict': 'PIVOT'}, {'change': '-20%', 'dimension': 'learning', 'kind': 'weight', 'score': 69.53, 'verdict': 'PIVOT'}, {'change': '-1', 'dimension': 'demand_pain', 'kind': 'score', 'score': 67.5, 'verdict': 'PIVOT'}], 'runs': 14}, 'stability': 'BORDERLINE', 'thresholds': {'T_go': 70.0, 'T_no': 50.0, 'floor': 1.5}, 'verdict': 'GO', 'version': 1, 'versions': {'engine': 'm11@v1', 'profile_weights': 'w1', 'rubrics': 'r1'}, 'weakest_dimension': 'competition', 'weights': {'competition': 15.0, 'demand_pain': 15.0, 'differentiation': 15.0, 'feasibility': 25.0, 'learning': 20.0, 'risk': 10.0}, 'what_would_make_go': [{'change': 'Raise competition from 2.0 to 3.0', 'new_score': 73.5, 'new_verdict': 'GO'}, {'change': 'Raise differentiation from 3.0 to 4.0', 'new_score': 73.5, 'new_verdict': 'GO'}, {'change': 'Raise demand_pain from 3.5 to 4.5', 'new_score': 73.5, 'new_verdict': 'GO'}]}
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Eval)
+Stage "Eval" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+[2026-12-03T14:19:06.447Z] Pipeline failed, nothing promoted
+[Pipeline] script
+[Pipeline] {
+[Pipeline] withCredentials
+[2026-12-03T14:19:06.551Z] Masking supported pattern matches of $KUBECONFIG
+[Pipeline] {
+[Pipeline] sh
+[2026-12-03T14:19:06.879Z] + kubectl -n idea-validator get deploy -o name
+[2026-12-03T14:19:06.879Z] + kubectl -n idea-validator rollout undo deployment.apps/analyst
+[2026-12-03T14:19:07.131Z] deployment.apps/analyst rolled back
+[2026-12-03T14:19:07.131Z] + kubectl -n idea-validator rollout undo deployment.apps/gateway
+[2026-12-03T14:19:07.382Z] deployment.apps/gateway rolled back
+[2026-12-03T14:19:07.382Z] + kubectl -n idea-validator rollout undo deployment.apps/kb
+[2026-12-03T14:19:07.633Z] deployment.apps/kb rolled back
+[2026-12-03T14:19:07.889Z] + kubectl -n idea-validator rollout undo deployment.apps/orchestrator
+[2026-12-03T14:19:08.441Z] deployment.apps/orchestrator rolled back
+[2026-12-03T14:19:08.441Z] + kubectl -n idea-validator rollout undo deployment.apps/scorer
+[2026-12-03T14:19:08.993Z] deployment.apps/scorer rolled back
+[2026-12-03T14:19:09.244Z] + kubectl -n idea-validator rollout undo deployment.apps/tools
+[2026-12-03T14:19:09.802Z] deployment.apps/tools rolled back
+[2026-12-03T14:19:09.802Z] + kubectl -n idea-validator rollout undo deployment.apps/validators
+[2026-12-03T14:19:11.187Z] deployment.apps/validators rolled back
+[2026-12-03T14:19:11.187Z] + kubectl -n idea-validator rollout undo deployment.apps/verdict
+[2026-12-03T14:19:11.742Z] deployment.apps/verdict rolled back
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

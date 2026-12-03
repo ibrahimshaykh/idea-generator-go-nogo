@@ -1,0 +1,1542 @@
+Started by user unknown or anonymous
+Checking out git file:///var/jenkins_home/failrepo into /var/jenkins_home/workspace/idea-validator-fixed@script/cdaf62f57bc4c8daef519d37eaea6bd50da3c77186d785e8d91bda31c72f2e01 to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository file:///var/jenkins_home/failrepo
+ > git init /var/jenkins_home/workspace/idea-validator-fixed@script/cdaf62f57bc4c8daef519d37eaea6bd50da3c77186d785e8d91bda31c72f2e01 # timeout=10
+Fetching upstream changes from file:///var/jenkins_home/failrepo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///var/jenkins_home/failrepo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url file:///var/jenkins_home/failrepo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/fixed^{commit} # timeout=10
+Checking out Revision efa1acfe081031f4ee448a4d4a48134c1890f340 (refs/remotes/origin/fixed)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f efa1acfe081031f4ee448a4d4a48134c1890f340 # timeout=10
+Commit message: "fix(ci): make pipeline scripts executable"
+First time build. Skipping changelog.
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/idea-validator-fixed
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository file:///var/jenkins_home/failrepo
+ > git init /var/jenkins_home/workspace/idea-validator-fixed # timeout=10
+Fetching upstream changes from file:///var/jenkins_home/failrepo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///var/jenkins_home/failrepo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url file:///var/jenkins_home/failrepo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/fixed^{commit} # timeout=10
+Checking out Revision efa1acfe081031f4ee448a4d4a48134c1890f340 (refs/remotes/origin/fixed)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f efa1acfe081031f4ee448a4d4a48134c1890f340 # timeout=10
+Commit message: "fix(ci): make pipeline scripts executable"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-03T14:07:54.036Z] Timeout set to expire in 45 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-03T14:07:54.487Z] The recommended git tool is: NONE
+[2026-12-03T14:07:54.487Z] No credentials specified
+[2026-12-03T14:07:54.496Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/idea-validator-fixed/.git # timeout=10
+[2026-12-03T14:07:54.605Z] Fetching changes from the remote Git repository
+[2026-12-03T14:07:54.643Z]  > git config remote.origin.url file:///var/jenkins_home/failrepo # timeout=10
+[2026-12-03T14:07:54.748Z] Fetching upstream changes from file:///var/jenkins_home/failrepo
+[2026-12-03T14:07:54.749Z]  > git --version # timeout=10
+[2026-12-03T14:07:54.785Z]  > git --version # 'git version 2.47.3'
+[2026-12-03T14:07:54.786Z]  > git fetch --tags --force --progress -- file:///var/jenkins_home/failrepo +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-03T14:07:54.871Z]  > git rev-parse refs/remotes/origin/fixed^{commit} # timeout=10
+[2026-12-03T14:07:54.892Z] Checking out Revision efa1acfe081031f4ee448a4d4a48134c1890f340 (refs/remotes/origin/fixed)
+[2026-12-03T14:07:54.892Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-03T14:07:54.909Z]  > git checkout -f efa1acfe081031f4ee448a4d4a48134c1890f340 # timeout=10
+[2026-12-03T14:07:55.255Z] Commit message: "fix(ci): make pipeline scripts executable"
+[Pipeline] sh
+[2026-12-03T14:07:55.604Z] + git log -1 --oneline
+[2026-12-03T14:07:55.604Z] efa1acf fix(ci): make pipeline scripts executable
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] sh
+[2026-12-03T14:07:56.198Z] + basename services/agentops/
+[2026-12-03T14:07:56.199Z] + s=agentops
+[2026-12-03T14:07:56.199Z] + [ -f services/agentops//Dockerfile ]
+[2026-12-03T14:07:56.199Z] + basename services/analyst/
+[2026-12-03T14:07:56.199Z] + s=analyst
+[2026-12-03T14:07:56.199Z] + [ -f services/analyst//Dockerfile ]
+[2026-12-03T14:07:56.199Z] + docker build -f services/analyst//Dockerfile -t analyst:efa1acf .
+[2026-12-03T14:07:56.199Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:07:56.199Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:07:56.199Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:07:56.199Z] 
+[2026-12-03T14:08:01.470Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:08:01.470Z] 
+[2026-12-03T14:08:01.470Z] Step 1/13 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:08:03.386Z]  ---> 60d9996b6a8a
+[2026-12-03T14:08:03.386Z] Step 2/13 : WORKDIR /app
+[2026-12-03T14:08:05.277Z]  ---> Using cache
+[2026-12-03T14:08:05.277Z]  ---> fb3fe348662d
+[2026-12-03T14:08:05.277Z] Step 3/13 : COPY services/analyst/requirements.txt .
+[2026-12-03T14:08:05.921Z]  ---> Using cache
+[2026-12-03T14:08:05.921Z]  ---> c908e4fdbf70
+[2026-12-03T14:08:05.921Z] Step 4/13 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:08:06.173Z]  ---> Using cache
+[2026-12-03T14:08:06.173Z]  ---> 6869ca17afd2
+[2026-12-03T14:08:06.173Z] Step 5/13 : FROM python:3.12.7-slim
+[2026-12-03T14:08:06.173Z]  ---> 60d9996b6a8a
+[2026-12-03T14:08:06.173Z] Step 6/13 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:08:06.435Z]  ---> Using cache
+[2026-12-03T14:08:06.436Z]  ---> b1c7aa36c00a
+[2026-12-03T14:08:06.436Z] Step 7/13 : WORKDIR /app
+[2026-12-03T14:08:06.436Z]  ---> Using cache
+[2026-12-03T14:08:06.436Z]  ---> 4b7a3691f567
+[2026-12-03T14:08:06.436Z] Step 8/13 : COPY --from=build /install /usr/local
+[2026-12-03T14:08:07.005Z]  ---> Using cache
+[2026-12-03T14:08:07.005Z]  ---> 7c1dc8e2da9f
+[2026-12-03T14:08:07.005Z] Step 9/13 : COPY services/analyst/src/ ./src/
+[2026-12-03T14:08:07.005Z]  ---> Using cache
+[2026-12-03T14:08:07.005Z]  ---> b191a00c4b90
+[2026-12-03T14:08:07.005Z] Step 10/13 : USER 10001
+[2026-12-03T14:08:07.005Z]  ---> Using cache
+[2026-12-03T14:08:07.005Z]  ---> 3c01bb72b17c
+[2026-12-03T14:08:07.005Z] Step 11/13 : EXPOSE 8021
+[2026-12-03T14:08:07.005Z]  ---> Using cache
+[2026-12-03T14:08:07.005Z]  ---> def44d54c5ac
+[2026-12-03T14:08:07.005Z] Step 12/13 : ENV PORT=8021
+[2026-12-03T14:08:07.262Z]  ---> Using cache
+[2026-12-03T14:08:07.262Z]  ---> 201cf02ea900
+[2026-12-03T14:08:07.262Z] Step 13/13 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:08:07.547Z]  ---> Using cache
+[2026-12-03T14:08:07.547Z]  ---> a5b2537f468c
+[2026-12-03T14:08:07.798Z] Successfully built a5b2537f468c
+[2026-12-03T14:08:07.798Z] Successfully tagged analyst:efa1acf
+[2026-12-03T14:08:07.798Z] + basename services/critic/
+[2026-12-03T14:08:07.798Z] + s=critic
+[2026-12-03T14:08:07.798Z] + [ -f services/critic//Dockerfile ]
+[2026-12-03T14:08:07.798Z] + basename services/gateway/
+[2026-12-03T14:08:07.798Z] + s=gateway
+[2026-12-03T14:08:07.798Z] + [ -f services/gateway//Dockerfile ]
+[2026-12-03T14:08:07.798Z] + docker build -f services/gateway//Dockerfile -t gateway:efa1acf .
+[2026-12-03T14:08:07.798Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:08:07.798Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:08:07.798Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:08:07.798Z] 
+[2026-12-03T14:08:22.870Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:08:22.870Z] 
+[2026-12-03T14:08:22.870Z] Step 1/13 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:08:22.870Z]  ---> 60d9996b6a8a
+[2026-12-03T14:08:22.870Z] Step 2/13 : WORKDIR /app
+[2026-12-03T14:08:22.870Z]  ---> Using cache
+[2026-12-03T14:08:22.870Z]  ---> fb3fe348662d
+[2026-12-03T14:08:22.870Z] Step 3/13 : COPY services/gateway/requirements.txt .
+[2026-12-03T14:08:22.870Z]  ---> Using cache
+[2026-12-03T14:08:22.870Z]  ---> 80b2f60b1efd
+[2026-12-03T14:08:22.870Z] Step 4/13 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:08:22.870Z]  ---> Using cache
+[2026-12-03T14:08:22.870Z]  ---> 432aba73074f
+[2026-12-03T14:08:22.870Z] Step 5/13 : FROM python:3.12.7-slim
+[2026-12-03T14:08:22.870Z]  ---> 60d9996b6a8a
+[2026-12-03T14:08:22.870Z] Step 6/13 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:08:23.121Z]  ---> Using cache
+[2026-12-03T14:08:23.121Z]  ---> b1c7aa36c00a
+[2026-12-03T14:08:23.121Z] Step 7/13 : WORKDIR /app
+[2026-12-03T14:08:23.121Z]  ---> Using cache
+[2026-12-03T14:08:23.121Z]  ---> 4b7a3691f567
+[2026-12-03T14:08:23.121Z] Step 8/13 : COPY --from=build /install /usr/local
+[2026-12-03T14:08:24.050Z]  ---> Using cache
+[2026-12-03T14:08:24.632Z]  ---> 736b9b870d13
+[2026-12-03T14:08:24.632Z] Step 9/13 : COPY services/gateway/src/ ./src/
+[2026-12-03T14:08:24.632Z]  ---> Using cache
+[2026-12-03T14:08:24.632Z]  ---> e7de9ac0ce83
+[2026-12-03T14:08:24.632Z] Step 10/13 : USER 10001
+[2026-12-03T14:08:24.885Z]  ---> Using cache
+[2026-12-03T14:08:24.885Z]  ---> 3ffd131fd0ea
+[2026-12-03T14:08:24.885Z] Step 11/13 : EXPOSE 8001
+[2026-12-03T14:08:24.885Z]  ---> Using cache
+[2026-12-03T14:08:24.885Z]  ---> d033fcf78d68
+[2026-12-03T14:08:24.885Z] Step 12/13 : ENV PORT=8001
+[2026-12-03T14:08:25.140Z]  ---> Using cache
+[2026-12-03T14:08:25.140Z]  ---> 42534e7c24bc
+[2026-12-03T14:08:25.140Z] Step 13/13 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:08:25.140Z]  ---> Using cache
+[2026-12-03T14:08:25.140Z]  ---> 94d3f92f5aab
+[2026-12-03T14:08:25.723Z] Successfully built 94d3f92f5aab
+[2026-12-03T14:08:25.988Z] Successfully tagged gateway:efa1acf
+[2026-12-03T14:08:25.988Z] + basename services/ideation/
+[2026-12-03T14:08:25.988Z] + s=ideation
+[2026-12-03T14:08:25.988Z] + [ -f services/ideation//Dockerfile ]
+[2026-12-03T14:08:25.988Z] + basename services/kb/
+[2026-12-03T14:08:25.988Z] + s=kb
+[2026-12-03T14:08:25.988Z] + [ -f services/kb//Dockerfile ]
+[2026-12-03T14:08:25.988Z] + docker build -f services/kb//Dockerfile -t kb:efa1acf .
+[2026-12-03T14:08:26.553Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:08:26.553Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:08:26.553Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:08:26.553Z] 
+[2026-12-03T14:08:41.491Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:08:41.491Z] 
+[2026-12-03T14:08:42.961Z] Step 1/18 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:08:43.219Z]  ---> 60d9996b6a8a
+[2026-12-03T14:08:43.219Z] Step 2/18 : WORKDIR /app
+[2026-12-03T14:08:43.477Z]  ---> Using cache
+[2026-12-03T14:08:43.491Z]  ---> fb3fe348662d
+[2026-12-03T14:08:43.491Z] Step 3/18 : COPY services/kb/requirements.txt .
+[2026-12-03T14:08:45.023Z]  ---> Using cache
+[2026-12-03T14:08:45.023Z]  ---> 42502e8b1146
+[2026-12-03T14:08:45.023Z] Step 4/18 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:08:45.753Z]  ---> Using cache
+[2026-12-03T14:08:45.753Z]  ---> 4f6b128074c6
+[2026-12-03T14:08:45.753Z] Step 5/18 : RUN PYTHONPATH=/install/lib/python3.12/site-packages FASTEMBED_CACHE_PATH=/models python -c "from fastembed import TextEmbedding; from fastembed.rerank.cross_encoder import TextCrossEncoder; TextEmbedding('BAAI/bge-small-en-v1.5'); TextCrossEncoder('Xenova/ms-marco-MiniLM-L-6-v2')" && chmod -R a+rX /models
+[2026-12-03T14:08:45.753Z]  ---> Using cache
+[2026-12-03T14:08:45.753Z]  ---> a55189f6503b
+[2026-12-03T14:08:45.753Z] Step 6/18 : FROM python:3.12.7-slim
+[2026-12-03T14:08:46.016Z]  ---> 60d9996b6a8a
+[2026-12-03T14:08:46.016Z] Step 7/18 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:08:46.267Z]  ---> Using cache
+[2026-12-03T14:08:46.267Z]  ---> b1c7aa36c00a
+[2026-12-03T14:08:46.267Z] Step 8/18 : WORKDIR /app
+[2026-12-03T14:08:46.518Z]  ---> Using cache
+[2026-12-03T14:08:46.518Z]  ---> 4b7a3691f567
+[2026-12-03T14:08:46.518Z] Step 9/18 : COPY --from=build /install /usr/local
+[2026-12-03T14:08:47.112Z]  ---> Using cache
+[2026-12-03T14:08:48.038Z]  ---> d47ba21a0a98
+[2026-12-03T14:08:48.038Z] Step 10/18 : COPY --from=build /models /models
+[2026-12-03T14:08:48.613Z]  ---> Using cache
+[2026-12-03T14:08:50.540Z]  ---> 578c2669e776
+[2026-12-03T14:08:50.540Z] Step 11/18 : ENV FASTEMBED_CACHE_PATH=/models HF_HUB_OFFLINE=1
+[2026-12-03T14:08:50.798Z]  ---> Using cache
+[2026-12-03T14:08:50.798Z]  ---> 041eca1b99e7
+[2026-12-03T14:08:50.798Z] Step 12/18 : COPY services/kb/src/ ./src/
+[2026-12-03T14:08:51.050Z]  ---> Using cache
+[2026-12-03T14:08:51.050Z]  ---> 99b685547787
+[2026-12-03T14:08:51.050Z] Step 13/18 : COPY schemas/ ./schemas/
+[2026-12-03T14:08:51.050Z]  ---> Using cache
+[2026-12-03T14:08:51.050Z]  ---> 404dcfd6a37f
+[2026-12-03T14:08:51.050Z] Step 14/18 : COPY data/snapshot/ ./data/snapshot/
+[2026-12-03T14:08:51.302Z]  ---> Using cache
+[2026-12-03T14:08:51.302Z]  ---> e5d555c8fa89
+[2026-12-03T14:08:51.302Z] Step 15/18 : USER 10001
+[2026-12-03T14:08:51.560Z]  ---> Using cache
+[2026-12-03T14:08:51.561Z]  ---> 69664030a74b
+[2026-12-03T14:08:51.561Z] Step 16/18 : EXPOSE 8020
+[2026-12-03T14:08:51.813Z]  ---> Using cache
+[2026-12-03T14:08:51.813Z]  ---> d04993c4b18a
+[2026-12-03T14:08:51.813Z] Step 17/18 : ENV PORT=8020
+[2026-12-03T14:08:51.813Z]  ---> Using cache
+[2026-12-03T14:08:51.813Z]  ---> a5cabec85078
+[2026-12-03T14:08:51.813Z] Step 18/18 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:08:52.064Z]  ---> Using cache
+[2026-12-03T14:08:52.064Z]  ---> a9c4ee456250
+[2026-12-03T14:08:52.621Z] Successfully built a9c4ee456250
+[2026-12-03T14:08:52.878Z] Successfully tagged kb:efa1acf
+[2026-12-03T14:08:52.878Z] + basename services/orchestrator/
+[2026-12-03T14:08:52.878Z] + s=orchestrator
+[2026-12-03T14:08:52.878Z] + [ -f services/orchestrator//Dockerfile ]
+[2026-12-03T14:08:52.879Z] + docker build -f services/orchestrator//Dockerfile -t orchestrator:efa1acf .
+[2026-12-03T14:08:52.879Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:08:52.879Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:08:52.879Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:08:52.879Z] 
+[2026-12-03T14:09:02.838Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:09:02.838Z] 
+[2026-12-03T14:09:03.389Z] Step 1/13 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:09:03.644Z]  ---> 60d9996b6a8a
+[2026-12-03T14:09:03.644Z] Step 2/13 : WORKDIR /app
+[2026-12-03T14:09:03.898Z]  ---> Using cache
+[2026-12-03T14:09:03.898Z]  ---> fb3fe348662d
+[2026-12-03T14:09:03.898Z] Step 3/13 : COPY services/orchestrator/requirements.txt .
+[2026-12-03T14:09:04.836Z]  ---> Using cache
+[2026-12-03T14:09:04.836Z]  ---> 4f7469b88da2
+[2026-12-03T14:09:04.836Z] Step 4/13 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:09:05.093Z]  ---> Using cache
+[2026-12-03T14:09:05.093Z]  ---> cf2540f65429
+[2026-12-03T14:09:05.093Z] Step 5/13 : FROM python:3.12.7-slim
+[2026-12-03T14:09:05.093Z]  ---> 60d9996b6a8a
+[2026-12-03T14:09:05.093Z] Step 6/13 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:09:05.350Z]  ---> Using cache
+[2026-12-03T14:09:05.350Z]  ---> b1c7aa36c00a
+[2026-12-03T14:09:05.350Z] Step 7/13 : WORKDIR /app
+[2026-12-03T14:09:05.350Z]  ---> Using cache
+[2026-12-03T14:09:05.350Z]  ---> 4b7a3691f567
+[2026-12-03T14:09:05.350Z] Step 8/13 : COPY --from=build /install /usr/local
+[2026-12-03T14:09:06.329Z]  ---> Using cache
+[2026-12-03T14:09:06.890Z]  ---> 49235b239236
+[2026-12-03T14:09:06.890Z] Step 9/13 : COPY services/orchestrator/src/ ./src/
+[2026-12-03T14:09:07.144Z]  ---> Using cache
+[2026-12-03T14:09:07.144Z]  ---> 8ba73c03f247
+[2026-12-03T14:09:07.144Z] Step 10/13 : USER 10001
+[2026-12-03T14:09:07.144Z]  ---> Using cache
+[2026-12-03T14:09:07.144Z]  ---> 256dfc24882d
+[2026-12-03T14:09:07.144Z] Step 11/13 : EXPOSE 8002
+[2026-12-03T14:09:07.417Z]  ---> Using cache
+[2026-12-03T14:09:07.417Z]  ---> 0b153cfdb47e
+[2026-12-03T14:09:07.417Z] Step 12/13 : ENV PORT=8002
+[2026-12-03T14:09:07.417Z]  ---> Using cache
+[2026-12-03T14:09:07.417Z]  ---> 900cfb113305
+[2026-12-03T14:09:07.417Z] Step 13/13 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:09:07.670Z]  ---> Using cache
+[2026-12-03T14:09:07.671Z]  ---> 1fd297243aed
+[2026-12-03T14:09:07.973Z] Successfully built 1fd297243aed
+[2026-12-03T14:09:08.224Z] Successfully tagged orchestrator:efa1acf
+[2026-12-03T14:09:08.224Z] + basename services/persistence/
+[2026-12-03T14:09:08.224Z] + s=persistence
+[2026-12-03T14:09:08.224Z] + [ -f services/persistence//Dockerfile ]
+[2026-12-03T14:09:08.224Z] + basename services/scorer/
+[2026-12-03T14:09:08.224Z] + s=scorer
+[2026-12-03T14:09:08.224Z] + [ -f services/scorer//Dockerfile ]
+[2026-12-03T14:09:08.224Z] + docker build -f services/scorer//Dockerfile -t scorer:efa1acf .
+[2026-12-03T14:09:08.789Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:09:08.789Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:09:08.789Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:09:08.789Z] 
+[2026-12-03T14:09:23.910Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:09:23.910Z] 
+[2026-12-03T14:09:28.182Z] Step 1/13 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:09:28.182Z]  ---> 60d9996b6a8a
+[2026-12-03T14:09:28.182Z] Step 2/13 : WORKDIR /app
+[2026-12-03T14:09:28.182Z]  ---> Using cache
+[2026-12-03T14:09:28.182Z]  ---> fb3fe348662d
+[2026-12-03T14:09:28.182Z] Step 3/13 : COPY services/scorer/requirements.txt .
+[2026-12-03T14:09:28.752Z]  ---> Using cache
+[2026-12-03T14:09:28.752Z]  ---> 90a75ced8854
+[2026-12-03T14:09:28.752Z] Step 4/13 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:09:29.008Z]  ---> Using cache
+[2026-12-03T14:09:29.008Z]  ---> 3050149d3130
+[2026-12-03T14:09:29.008Z] Step 5/13 : FROM python:3.12.7-slim
+[2026-12-03T14:09:29.267Z]  ---> 60d9996b6a8a
+[2026-12-03T14:09:29.268Z] Step 6/13 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:09:29.528Z]  ---> Using cache
+[2026-12-03T14:09:29.528Z]  ---> b1c7aa36c00a
+[2026-12-03T14:09:29.528Z] Step 7/13 : WORKDIR /app
+[2026-12-03T14:09:29.528Z]  ---> Using cache
+[2026-12-03T14:09:29.528Z]  ---> 4b7a3691f567
+[2026-12-03T14:09:29.528Z] Step 8/13 : COPY --from=build /install /usr/local
+[2026-12-03T14:09:31.421Z]  ---> Using cache
+[2026-12-03T14:09:31.678Z]  ---> 902ec667c510
+[2026-12-03T14:09:31.678Z] Step 9/13 : COPY services/scorer/src/ ./src/
+[2026-12-03T14:09:31.958Z]  ---> Using cache
+[2026-12-03T14:09:31.958Z]  ---> 82d613008ee8
+[2026-12-03T14:09:31.958Z] Step 10/13 : USER 10001
+[2026-12-03T14:09:32.216Z]  ---> Using cache
+[2026-12-03T14:09:32.216Z]  ---> 92032f3f827a
+[2026-12-03T14:09:32.216Z] Step 11/13 : EXPOSE 8023
+[2026-12-03T14:09:32.468Z]  ---> Using cache
+[2026-12-03T14:09:32.468Z]  ---> 1fbb9af54a02
+[2026-12-03T14:09:32.468Z] Step 12/13 : ENV PORT=8023
+[2026-12-03T14:09:32.719Z]  ---> Using cache
+[2026-12-03T14:09:32.719Z]  ---> c9c2b02dac9e
+[2026-12-03T14:09:32.719Z] Step 13/13 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:09:32.719Z]  ---> Using cache
+[2026-12-03T14:09:32.719Z]  ---> 393621221bab
+[2026-12-03T14:09:33.275Z] Successfully built 393621221bab
+[2026-12-03T14:09:33.527Z] Successfully tagged scorer:efa1acf
+[2026-12-03T14:09:33.527Z] + basename services/scouts/
+[2026-12-03T14:09:33.527Z] + s=scouts
+[2026-12-03T14:09:33.527Z] + [ -f services/scouts//Dockerfile ]
+[2026-12-03T14:09:33.527Z] + basename services/tools/
+[2026-12-03T14:09:33.527Z] + s=tools
+[2026-12-03T14:09:33.527Z] + [ -f services/tools//Dockerfile ]
+[2026-12-03T14:09:33.527Z] + docker build -f services/tools//Dockerfile -t tools:efa1acf .
+[2026-12-03T14:09:34.168Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:09:34.168Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:09:34.168Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:09:34.168Z] 
+[2026-12-03T14:09:56.170Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:09:56.170Z] 
+[2026-12-03T14:09:56.436Z] Step 1/13 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:09:57.353Z]  ---> 60d9996b6a8a
+[2026-12-03T14:09:57.353Z] Step 2/13 : WORKDIR /app
+[2026-12-03T14:09:57.353Z]  ---> Using cache
+[2026-12-03T14:09:57.353Z]  ---> fb3fe348662d
+[2026-12-03T14:09:57.353Z] Step 3/13 : COPY services/tools/requirements.txt .
+[2026-12-03T14:09:58.281Z]  ---> Using cache
+[2026-12-03T14:09:58.281Z]  ---> 88ce20be68da
+[2026-12-03T14:09:58.281Z] Step 4/13 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:09:58.538Z]  ---> Using cache
+[2026-12-03T14:09:58.538Z]  ---> 0d89e32f266d
+[2026-12-03T14:09:58.538Z] Step 5/13 : FROM python:3.12.7-slim
+[2026-12-03T14:09:58.793Z]  ---> 60d9996b6a8a
+[2026-12-03T14:09:58.794Z] Step 6/13 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:09:59.050Z]  ---> Using cache
+[2026-12-03T14:09:59.050Z]  ---> b1c7aa36c00a
+[2026-12-03T14:09:59.050Z] Step 7/13 : WORKDIR /app
+[2026-12-03T14:09:59.301Z]  ---> Using cache
+[2026-12-03T14:09:59.301Z]  ---> 4b7a3691f567
+[2026-12-03T14:09:59.301Z] Step 8/13 : COPY --from=build /install /usr/local
+[2026-12-03T14:10:01.829Z]  ---> Using cache
+[2026-12-03T14:10:03.224Z]  ---> 43b6d4dcf95b
+[2026-12-03T14:10:03.224Z] Step 9/13 : COPY services/tools/src/ ./src/
+[2026-12-03T14:10:03.224Z]  ---> Using cache
+[2026-12-03T14:10:03.224Z]  ---> 4606057ddfa2
+[2026-12-03T14:10:03.224Z] Step 10/13 : USER 10001
+[2026-12-03T14:10:03.224Z]  ---> Using cache
+[2026-12-03T14:10:03.224Z]  ---> 4ab1d7df3f29
+[2026-12-03T14:10:03.224Z] Step 11/13 : EXPOSE 8004
+[2026-12-03T14:10:03.224Z]  ---> Using cache
+[2026-12-03T14:10:03.224Z]  ---> 8e9341320027
+[2026-12-03T14:10:03.224Z] Step 12/13 : ENV PORT=8004
+[2026-12-03T14:10:03.520Z]  ---> Using cache
+[2026-12-03T14:10:03.520Z]  ---> 0fd0542802d6
+[2026-12-03T14:10:03.521Z] Step 13/13 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:10:03.521Z]  ---> Using cache
+[2026-12-03T14:10:03.521Z]  ---> be0ac0c919fe
+[2026-12-03T14:10:04.874Z] Successfully built be0ac0c919fe
+[2026-12-03T14:10:05.150Z] Successfully tagged tools:efa1acf
+[2026-12-03T14:10:05.150Z] + basename services/ui/
+[2026-12-03T14:10:05.150Z] + s=ui
+[2026-12-03T14:10:05.150Z] + [ -f services/ui//Dockerfile ]
+[2026-12-03T14:10:05.151Z] + basename services/validators/
+[2026-12-03T14:10:05.151Z] + s=validators
+[2026-12-03T14:10:05.151Z] + [ -f services/validators//Dockerfile ]
+[2026-12-03T14:10:05.151Z] + docker build -f services/validators//Dockerfile -t validators:efa1acf .
+[2026-12-03T14:10:05.151Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:10:05.151Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:10:05.151Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:10:05.151Z] 
+[2026-12-03T14:10:11.660Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:10:11.660Z] 
+[2026-12-03T14:10:12.221Z] Step 1/15 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:10:13.576Z]  ---> 60d9996b6a8a
+[2026-12-03T14:10:13.576Z] Step 2/15 : WORKDIR /app
+[2026-12-03T14:10:13.576Z]  ---> Using cache
+[2026-12-03T14:10:13.576Z]  ---> fb3fe348662d
+[2026-12-03T14:10:13.576Z] Step 3/15 : COPY services/validators/requirements.txt .
+[2026-12-03T14:10:14.128Z]  ---> Using cache
+[2026-12-03T14:10:14.128Z]  ---> 9721e9cb0528
+[2026-12-03T14:10:14.128Z] Step 4/15 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:10:14.128Z]  ---> Using cache
+[2026-12-03T14:10:14.128Z]  ---> b619ba572fc2
+[2026-12-03T14:10:14.128Z] Step 5/15 : FROM python:3.12.7-slim
+[2026-12-03T14:10:15.051Z]  ---> 60d9996b6a8a
+[2026-12-03T14:10:15.051Z] Step 6/15 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:10:15.051Z]  ---> Using cache
+[2026-12-03T14:10:15.051Z]  ---> b1c7aa36c00a
+[2026-12-03T14:10:15.051Z] Step 7/15 : WORKDIR /app
+[2026-12-03T14:10:15.051Z]  ---> Using cache
+[2026-12-03T14:10:15.051Z]  ---> 4b7a3691f567
+[2026-12-03T14:10:15.051Z] Step 8/15 : COPY --from=build /install /usr/local
+[2026-12-03T14:10:17.582Z]  ---> Using cache
+[2026-12-03T14:10:18.134Z]  ---> 416ae25ec7fb
+[2026-12-03T14:10:18.134Z] Step 9/15 : COPY services/validators/src/ ./src/
+[2026-12-03T14:10:18.134Z]  ---> Using cache
+[2026-12-03T14:10:18.134Z]  ---> b79bd7f3bc72
+[2026-12-03T14:10:18.134Z] Step 10/15 : COPY schemas/ ./schemas/
+[2026-12-03T14:10:18.135Z]  ---> Using cache
+[2026-12-03T14:10:18.135Z]  ---> ffe44b746bb6
+[2026-12-03T14:10:18.135Z] Step 11/15 : COPY config/rubric_versions.yaml ./config/rubric_versions.yaml
+[2026-12-03T14:10:18.135Z]  ---> Using cache
+[2026-12-03T14:10:18.135Z]  ---> 5cd58a238aa6
+[2026-12-03T14:10:18.135Z] Step 12/15 : USER 10001
+[2026-12-03T14:10:18.397Z]  ---> Using cache
+[2026-12-03T14:10:18.397Z]  ---> 4a85c66ed4ca
+[2026-12-03T14:10:18.397Z] Step 13/15 : EXPOSE 8022
+[2026-12-03T14:10:18.397Z]  ---> Using cache
+[2026-12-03T14:10:18.397Z]  ---> cabc7caab62b
+[2026-12-03T14:10:18.397Z] Step 14/15 : ENV PORT=8022
+[2026-12-03T14:10:18.397Z]  ---> Using cache
+[2026-12-03T14:10:18.397Z]  ---> 7f40e374a307
+[2026-12-03T14:10:18.397Z] Step 15/15 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:10:18.648Z]  ---> Using cache
+[2026-12-03T14:10:18.648Z]  ---> dccf9e099f13
+[2026-12-03T14:10:18.899Z] Successfully built dccf9e099f13
+[2026-12-03T14:10:19.152Z] Successfully tagged validators:efa1acf
+[2026-12-03T14:10:19.152Z] + basename services/verdict/
+[2026-12-03T14:10:19.152Z] + s=verdict
+[2026-12-03T14:10:19.152Z] + [ -f services/verdict//Dockerfile ]
+[2026-12-03T14:10:19.152Z] + docker build -f services/verdict//Dockerfile -t verdict:efa1acf .
+[2026-12-03T14:10:19.428Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-03T14:10:19.428Z]             Install the buildx component to build images with BuildKit:
+[2026-12-03T14:10:19.428Z]             https://docs.docker.com/go/buildx/
+[2026-12-03T14:10:19.428Z] 
+[2026-12-03T14:10:25.978Z] Sending build context to Docker daemon  11.47MB[2026-12-03T14:10:25.978Z] 
+[2026-12-03T14:10:26.901Z] Step 1/14 : FROM python:3.12.7-slim AS build
+[2026-12-03T14:10:27.167Z]  ---> 60d9996b6a8a
+[2026-12-03T14:10:27.167Z] Step 2/14 : WORKDIR /app
+[2026-12-03T14:10:27.418Z]  ---> Using cache
+[2026-12-03T14:10:27.418Z]  ---> fb3fe348662d
+[2026-12-03T14:10:27.418Z] Step 3/14 : COPY services/verdict/requirements.txt .
+[2026-12-03T14:10:27.671Z]  ---> Using cache
+[2026-12-03T14:10:27.671Z]  ---> de551b0b56d1
+[2026-12-03T14:10:27.671Z] Step 4/14 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[2026-12-03T14:10:27.671Z]  ---> Using cache
+[2026-12-03T14:10:27.671Z]  ---> 47b2f0db470a
+[2026-12-03T14:10:27.671Z] Step 5/14 : FROM python:3.12.7-slim
+[2026-12-03T14:10:28.223Z]  ---> 60d9996b6a8a
+[2026-12-03T14:10:28.223Z] Step 6/14 : RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 --create-home app
+[2026-12-03T14:10:28.223Z]  ---> Using cache
+[2026-12-03T14:10:28.223Z]  ---> b1c7aa36c00a
+[2026-12-03T14:10:28.223Z] Step 7/14 : WORKDIR /app
+[2026-12-03T14:10:28.223Z]  ---> Using cache
+[2026-12-03T14:10:28.223Z]  ---> 4b7a3691f567
+[2026-12-03T14:10:28.223Z] Step 8/14 : COPY --from=build /install /usr/local
+[2026-12-03T14:10:30.110Z]  ---> Using cache
+[2026-12-03T14:10:30.110Z]  ---> b07eb324dd04
+[2026-12-03T14:10:30.110Z] Step 9/14 : COPY services/verdict/src/ ./src/
+[2026-12-03T14:10:30.361Z]  ---> Using cache
+[2026-12-03T14:10:30.362Z]  ---> eb8f5eb595cd
+[2026-12-03T14:10:30.363Z] Step 10/14 : COPY schemas/ ./schemas/
+[2026-12-03T14:10:30.363Z]  ---> Using cache
+[2026-12-03T14:10:30.363Z]  ---> 4c66b8f78cde
+[2026-12-03T14:10:30.363Z] Step 11/14 : USER 10001
+[2026-12-03T14:10:30.363Z]  ---> Using cache
+[2026-12-03T14:10:30.363Z]  ---> f224ab543ed1
+[2026-12-03T14:10:30.363Z] Step 12/14 : EXPOSE 8024
+[2026-12-03T14:10:30.363Z]  ---> Using cache
+[2026-12-03T14:10:30.363Z]  ---> f5cfdfd3b64a
+[2026-12-03T14:10:30.363Z] Step 13/14 : ENV PORT=8024
+[2026-12-03T14:10:30.363Z]  ---> Using cache
+[2026-12-03T14:10:30.363Z]  ---> ab5ee7ab227f
+[2026-12-03T14:10:30.363Z] Step 14/14 : CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
+[2026-12-03T14:10:30.615Z]  ---> Using cache
+[2026-12-03T14:10:30.615Z]  ---> d613d6dbd585
+[2026-12-03T14:10:30.615Z] Successfully built d613d6dbd585
+[2026-12-03T14:10:30.615Z] Successfully tagged verdict:efa1acf
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push)
+[Pipeline] sh
+[2026-12-03T14:10:33.503Z] + ./scripts/push_images.sh efa1acf
+[2026-12-03T14:10:34.860Z] The push refers to repository [localhost:5000/analyst]
+[2026-12-03T14:10:36.817Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:36.817Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:36.817Z] 5e739003c334: Waiting
+[2026-12-03T14:10:36.817Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:36.817Z] 5e739003c334: Waiting
+[2026-12-03T14:10:36.817Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:36.817Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:36.817Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:36.817Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:36.817Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:36.817Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:36.817Z] 5e739003c334: Waiting
+[2026-12-03T14:10:36.817Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:36.817Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:36.817Z] 5e739003c334: Waiting
+[2026-12-03T14:10:36.817Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:36.817Z] 5e739003c334: Waiting
+[2026-12-03T14:10:36.817Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:36.817Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:36.817Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:36.817Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:36.817Z] 5e739003c334: Waiting
+[2026-12-03T14:10:36.817Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:36.817Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:37.392Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:37.392Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:37.392Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:37.392Z] 5e739003c334: Waiting
+[2026-12-03T14:10:37.392Z] 5e739003c334: Waiting
+[2026-12-03T14:10:37.392Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:37.392Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:37.392Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:37.392Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:37.392Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:37.392Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:37.392Z] 5e739003c334: Waiting
+[2026-12-03T14:10:37.392Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:37.392Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:37.392Z] 5e739003c334: Waiting
+[2026-12-03T14:10:37.392Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:37.673Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:37.673Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:37.673Z] 5e739003c334: Waiting
+[2026-12-03T14:10:37.673Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:37.673Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:37.673Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:37.673Z] 5e739003c334: Waiting
+[2026-12-03T14:10:37.673Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:37.673Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:37.673Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:37.673Z] 5e739003c334: Waiting
+[2026-12-03T14:10:37.673Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:37.934Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:37.939Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:37.939Z] 5e739003c334: Waiting
+[2026-12-03T14:10:37.940Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:37.940Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:37.940Z] 5e739003c334: Waiting
+[2026-12-03T14:10:37.940Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:37.940Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:38.265Z] 5e739003c334: Waiting
+[2026-12-03T14:10:38.265Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:38.265Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:38.265Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:38.265Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:38.265Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:38.265Z] 5e739003c334: Waiting
+[2026-12-03T14:10:38.265Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:38.265Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:38.265Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:38.265Z] 5e739003c334: Waiting
+[2026-12-03T14:10:38.265Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:38.534Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:38.534Z] 5e739003c334: Waiting
+[2026-12-03T14:10:38.534Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:38.534Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.160Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.160Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.160Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.160Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.160Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.160Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.160Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.160Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.160Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.160Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.160Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.160Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.160Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.160Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.160Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.160Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.160Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.160Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.160Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.160Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.160Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.160Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.161Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.161Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.161Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.161Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.161Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.161Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.161Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.161Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.161Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.161Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.411Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.412Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.412Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.412Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.412Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.412Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.412Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.412Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.412Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.412Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.412Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.412Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.663Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.663Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.663Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.663Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.663Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.663Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.663Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.663Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.663Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.663Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.663Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.663Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.914Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.914Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.914Z] 5e739003c334: Waiting
+[2026-12-03T14:10:39.914Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.914Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:39.915Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:39.915Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:39.915Z] 5e739003c334: Waiting
+[2026-12-03T14:10:40.167Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:40.168Z] 5e739003c334: Waiting
+[2026-12-03T14:10:40.168Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:40.168Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:40.168Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:40.168Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:40.168Z] 5e739003c334: Waiting
+[2026-12-03T14:10:40.168Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:40.168Z] 5e739003c334: Waiting
+[2026-12-03T14:10:40.168Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:40.168Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:40.168Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:40.424Z] 46271edb89ae: Waiting
+[2026-12-03T14:10:40.424Z] bc0965b23a04: Waiting
+[2026-12-03T14:10:40.424Z] 5e739003c334: Waiting
+[2026-12-03T14:10:40.426Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:40.426Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:40.426Z] 5f86e0092844: Waiting
+[2026-12-03T14:10:41.814Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:41.815Z] 46271edb89ae: Pushed
+[2026-12-03T14:10:41.815Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:42.066Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:42.066Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:42.066Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:42.624Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:42.624Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:42.900Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:42.900Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:42.900Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:42.900Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:43.156Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:43.156Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:43.156Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:43.156Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:43.156Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:43.441Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:43.441Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:43.692Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:43.692Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:10:44.249Z] 5035240b3083: Waiting
+[2026-12-03T14:10:44.249Z] 5035240b3083: Waiting
+[2026-12-03T14:10:44.249Z] 5035240b3083: Waiting
+[2026-12-03T14:10:44.501Z] 5035240b3083: Waiting
+[2026-12-03T14:10:44.501Z] 5035240b3083: Waiting
+[2026-12-03T14:10:44.752Z] 5035240b3083: Waiting
+[2026-12-03T14:10:44.752Z] 5035240b3083: Waiting
+[2026-12-03T14:10:44.752Z] 5035240b3083: Waiting
+[2026-12-03T14:10:45.009Z] 5035240b3083: Waiting
+[2026-12-03T14:10:45.009Z] 5035240b3083: Waiting
+[2026-12-03T14:10:45.263Z] 5035240b3083: Waiting
+[2026-12-03T14:10:45.263Z] 5e739003c334: Pushed
+[2026-12-03T14:10:45.263Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:45.263Z] 5035240b3083: Waiting
+[2026-12-03T14:10:45.263Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:45.263Z] 5035240b3083: Waiting
+[2026-12-03T14:10:45.516Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:45.516Z] 5035240b3083: Waiting
+[2026-12-03T14:10:45.516Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:45.516Z] 5035240b3083: Waiting
+[2026-12-03T14:10:45.771Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:45.771Z] 5035240b3083: Waiting
+[2026-12-03T14:10:45.771Z] 5035240b3083: Waiting
+[2026-12-03T14:10:45.771Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:45.771Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:45.771Z] 5035240b3083: Waiting
+[2026-12-03T14:10:46.023Z] 5035240b3083: Waiting
+[2026-12-03T14:10:46.023Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:46.023Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:46.023Z] 5035240b3083: Waiting
+[2026-12-03T14:10:46.023Z] 5035240b3083: Waiting
+[2026-12-03T14:10:46.023Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:46.274Z] 5035240b3083: Waiting
+[2026-12-03T14:10:46.274Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:46.274Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:46.525Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:46.525Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:46.525Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:46.777Z] f5ef6460525c: Waiting
+[2026-12-03T14:10:48.152Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:48.152Z] 5035240b3083: Pushed
+[2026-12-03T14:10:48.152Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:48.152Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:48.407Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:48.407Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:48.661Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:48.662Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:48.662Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:48.921Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:48.921Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:49.327Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:49.577Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:49.577Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:49.577Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:49.577Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:49.577Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:49.577Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:49.829Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:49.829Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:49.829Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:50.080Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:50.080Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:50.332Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:50.332Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:50.332Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:50.627Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:50.627Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:50.887Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:50.887Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:50.887Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:51.139Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:51.139Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:51.139Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:51.395Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:51.395Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:51.646Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:51.646Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:51.646Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:51.897Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:51.898Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:52.148Z] eebb21b75d94: Waiting
+[2026-12-03T14:10:55.399Z] eebb21b75d94: Pushed
+[2026-12-03T14:10:56.330Z] 5f86e0092844: Pushed
+[2026-12-03T14:10:58.221Z] f5ef6460525c: Pushed
+[2026-12-03T14:11:00.099Z] bc0965b23a04: Pushed
+[2026-12-03T14:11:00.099Z] 60a20ae4b06b: Pushed
+[2026-12-03T14:11:00.354Z] efa1acf: digest: sha256:a5b2537f468c3db985277cf4186951794e51540caec83c5032ee65c5e84a73cd size: 2061
+[2026-12-03T14:11:00.907Z] The push refers to repository [localhost:5000/gateway]
+[2026-12-03T14:11:00.907Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:00.907Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:00.907Z] 5e739003c334: Waiting
+[2026-12-03T14:11:00.907Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:01.167Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:01.167Z] 5e739003c334: Waiting
+[2026-12-03T14:11:01.167Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:01.167Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:01.167Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:01.167Z] 5e739003c334: Waiting
+[2026-12-03T14:11:01.167Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:01.167Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:01.430Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:01.430Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:01.430Z] 5e739003c334: Waiting
+[2026-12-03T14:11:01.430Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:01.430Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:01.430Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:01.430Z] 5e739003c334: Waiting
+[2026-12-03T14:11:01.430Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:01.682Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:01.682Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:01.682Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:01.682Z] 5e739003c334: Waiting
+[2026-12-03T14:11:01.682Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:01.682Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:01.682Z] 5e739003c334: Waiting
+[2026-12-03T14:11:01.682Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:01.682Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:01.682Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:01.682Z] 5e739003c334: Waiting
+[2026-12-03T14:11:01.682Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:01.935Z] 5e739003c334: Waiting
+[2026-12-03T14:11:01.935Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:01.935Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:01.935Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:01.935Z] 5e739003c334: Waiting
+[2026-12-03T14:11:01.935Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:01.935Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:01.935Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:01.935Z] 5e739003c334: Waiting
+[2026-12-03T14:11:01.935Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:01.935Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:01.935Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:02.188Z] 5e739003c334: Waiting
+[2026-12-03T14:11:02.188Z] 5f86e0092844: Mounted from analyst
+[2026-12-03T14:11:02.188Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:02.188Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:02.188Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:02.188Z] 46271edb89ae: Mounted from analyst
+[2026-12-03T14:11:02.188Z] bc0965b23a04: Mounted from analyst
+[2026-12-03T14:11:02.188Z] 5e739003c334: Waiting
+[2026-12-03T14:11:02.188Z] 5035240b3083: Waiting
+[2026-12-03T14:11:02.188Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:02.188Z] 600847384bfb: Waiting
+[2026-12-03T14:11:02.439Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:02.439Z] 5e739003c334: Waiting
+[2026-12-03T14:11:02.439Z] 5035240b3083: Waiting
+[2026-12-03T14:11:02.439Z] 60a20ae4b06b: Mounted from analyst
+[2026-12-03T14:11:02.439Z] 600847384bfb: Waiting
+[2026-12-03T14:11:02.439Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:02.439Z] 5e739003c334: Waiting
+[2026-12-03T14:11:02.439Z] 5035240b3083: Waiting
+[2026-12-03T14:11:02.439Z] 600847384bfb: Waiting
+[2026-12-03T14:11:02.439Z] 600847384bfb: Waiting
+[2026-12-03T14:11:02.439Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:02.439Z] 5e739003c334: Waiting
+[2026-12-03T14:11:02.439Z] 5035240b3083: Waiting
+[2026-12-03T14:11:02.692Z] 5035240b3083: Waiting
+[2026-12-03T14:11:02.692Z] 600847384bfb: Waiting
+[2026-12-03T14:11:02.692Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:02.692Z] 5e739003c334: Waiting
+[2026-12-03T14:11:02.692Z] 600847384bfb: Waiting
+[2026-12-03T14:11:02.692Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:02.692Z] 5e739003c334: Waiting
+[2026-12-03T14:11:02.692Z] 5035240b3083: Waiting
+[2026-12-03T14:11:02.952Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:02.952Z] 5e739003c334: Waiting
+[2026-12-03T14:11:02.952Z] 5035240b3083: Waiting
+[2026-12-03T14:11:02.952Z] 600847384bfb: Waiting
+[2026-12-03T14:11:02.952Z] 5035240b3083: Waiting
+[2026-12-03T14:11:02.952Z] 600847384bfb: Waiting
+[2026-12-03T14:11:02.952Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:02.952Z] 5e739003c334: Waiting
+[2026-12-03T14:11:02.952Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:02.952Z] 5e739003c334: Waiting
+[2026-12-03T14:11:02.952Z] 5035240b3083: Waiting
+[2026-12-03T14:11:02.952Z] 600847384bfb: Waiting
+[2026-12-03T14:11:03.207Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:03.207Z] 5e739003c334: Waiting
+[2026-12-03T14:11:03.207Z] 5035240b3083: Mounted from analyst
+[2026-12-03T14:11:03.207Z] 600847384bfb: Waiting
+[2026-12-03T14:11:03.207Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:03.207Z] 5e739003c334: Waiting
+[2026-12-03T14:11:03.207Z] 600847384bfb: Waiting
+[2026-12-03T14:11:03.207Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:03.207Z] 5e739003c334: Waiting
+[2026-12-03T14:11:03.207Z] 600847384bfb: Waiting
+[2026-12-03T14:11:03.458Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:03.458Z] 5e739003c334: Waiting
+[2026-12-03T14:11:03.458Z] 600847384bfb: Waiting
+[2026-12-03T14:11:03.458Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:03.458Z] 5e739003c334: Waiting
+[2026-12-03T14:11:03.458Z] 600847384bfb: Waiting
+[2026-12-03T14:11:03.714Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:03.714Z] 5e739003c334: Mounted from analyst
+[2026-12-03T14:11:03.714Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:03.969Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:03.969Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:03.969Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:04.226Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:04.226Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:04.477Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:04.477Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:04.477Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:04.729Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:04.729Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:04.729Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:04.980Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:04.980Z] 8de401e76cde: Waiting
+[2026-12-03T14:11:05.537Z] 8de401e76cde: Pushed
+[2026-12-03T14:11:06.093Z] 600847384bfb: Pushed
+[2026-12-03T14:11:08.010Z] efa1acf: digest: sha256:94d3f92f5aab2cae4418d65ded0c0f407c9fb060a2246d470efd902f33895321 size: 2059
+[2026-12-03T14:11:08.262Z] The push refers to repository [localhost:5000/kb]
+[2026-12-03T14:11:08.521Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:08.522Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:08.522Z] 5e739003c334: Waiting
+[2026-12-03T14:11:08.522Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:08.522Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:08.522Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:08.522Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:08.522Z] 5e739003c334: Waiting
+[2026-12-03T14:11:08.773Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:08.773Z] 5e739003c334: Waiting
+[2026-12-03T14:11:08.773Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:08.773Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:08.773Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:08.773Z] 5e739003c334: Waiting
+[2026-12-03T14:11:08.773Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:08.773Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.025Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:09.025Z] 5e739003c334: Waiting
+[2026-12-03T14:11:09.025Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:09.025Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.025Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:09.025Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.025Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:09.025Z] 5e739003c334: Waiting
+[2026-12-03T14:11:09.025Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:09.025Z] 5e739003c334: Waiting
+[2026-12-03T14:11:09.025Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:09.025Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.302Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:09.303Z] 5e739003c334: Waiting
+[2026-12-03T14:11:09.303Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:09.303Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.303Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:09.303Z] 5e739003c334: Waiting
+[2026-12-03T14:11:09.303Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:09.303Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.585Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:09.585Z] 5e739003c334: Waiting
+[2026-12-03T14:11:09.585Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:09.585Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.585Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:09.585Z] 5e739003c334: Waiting
+[2026-12-03T14:11:09.585Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:09.585Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.837Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.837Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:09.853Z] 5e739003c334: Waiting
+[2026-12-03T14:11:09.853Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:09.853Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:09.853Z] 5e739003c334: Waiting
+[2026-12-03T14:11:09.853Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:09.853Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.853Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:09.853Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.853Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:09.853Z] 5e739003c334: Waiting
+[2026-12-03T14:11:09.853Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:09.853Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:09.853Z] 5e739003c334: Waiting
+[2026-12-03T14:11:09.853Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:10.105Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:10.105Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:10.105Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:10.105Z] 5e739003c334: Waiting
+[2026-12-03T14:11:10.105Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:10.105Z] 5035240b3083: Waiting
+[2026-12-03T14:11:10.105Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:10.105Z] 5e739003c334: Mounted from gateway
+[2026-12-03T14:11:10.105Z] 5f86e0092844: Mounted from gateway
+[2026-12-03T14:11:10.105Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:10.105Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:10.105Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:10.105Z] 5035240b3083: Waiting
+[2026-12-03T14:11:10.105Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:10.357Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:10.357Z] 5035240b3083: Waiting
+[2026-12-03T14:11:10.357Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:10.357Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:10.357Z] bc0965b23a04: Mounted from gateway
+[2026-12-03T14:11:10.357Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:10.357Z] 5035240b3083: Waiting
+[2026-12-03T14:11:10.357Z] 46271edb89ae: Mounted from gateway
+[2026-12-03T14:11:10.357Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:10.357Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:10.654Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:10.655Z] 5035240b3083: Waiting
+[2026-12-03T14:11:10.655Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:10.655Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:10.655Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:10.655Z] 5035240b3083: Waiting
+[2026-12-03T14:11:10.655Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:10.655Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:10.906Z] 5035240b3083: Waiting
+[2026-12-03T14:11:10.906Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:10.906Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:10.906Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:10.906Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:10.906Z] 5035240b3083: Waiting
+[2026-12-03T14:11:10.906Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:10.906Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:10.906Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:10.906Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:10.906Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:10.906Z] 5035240b3083: Waiting
+[2026-12-03T14:11:10.906Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:10.906Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:10.906Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:10.906Z] 5035240b3083: Waiting
+[2026-12-03T14:11:11.157Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:11.157Z] 5035240b3083: Waiting
+[2026-12-03T14:11:11.157Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:11.157Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:11.157Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:11.157Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:11.157Z] 5035240b3083: Waiting
+[2026-12-03T14:11:11.157Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:11.409Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:11.409Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:11.409Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:11.409Z] 5035240b3083: Waiting
+[2026-12-03T14:11:11.409Z] 5035240b3083: Waiting
+[2026-12-03T14:11:11.409Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:11.409Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:11.409Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:11.409Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:11.409Z] 5035240b3083: Waiting
+[2026-12-03T14:11:11.409Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:11.409Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:11.661Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:11.661Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:11.661Z] 5035240b3083: Waiting
+[2026-12-03T14:11:11.661Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:11.661Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:11.661Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:11.661Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:11.661Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:11.661Z] 60a20ae4b06b: Mounted from gateway
+[2026-12-03T14:11:11.661Z] 5035240b3083: Mounted from gateway
+[2026-12-03T14:11:11.912Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:11.912Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:11.912Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:11.912Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:11.912Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:11.912Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:11.912Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:11.912Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:11.912Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:11.912Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:11.912Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:11.912Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:12.164Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:12.164Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:12.164Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:12.164Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:12.164Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:12.164Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:12.164Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:12.164Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:12.415Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:12.415Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:12.415Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:12.415Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:12.415Z] 08f98adb8f81: Waiting
+[2026-12-03T14:11:12.415Z] cfbaf493b448: Waiting
+[2026-12-03T14:11:12.415Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:12.415Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:12.672Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:12.672Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:12.672Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:12.672Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:12.672Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:12.672Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:12.938Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:12.938Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:12.938Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:12.938Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:12.938Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:12.938Z] e5e5ee3ab937: Waiting
+[2026-12-03T14:11:13.190Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:13.190Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:13.445Z] 28ebe178a76a: Waiting
+[2026-12-03T14:11:13.445Z] 9e35f407657f: Waiting
+[2026-12-03T14:11:13.445Z] 9e35f407657f: Waiting
+[2026-12-03T14:11:13.696Z] 28ebe178a76a: Pushed
+[2026-12-03T14:11:14.260Z] e5e5ee3ab937: Pushed
+[2026-12-03T14:11:15.179Z] 9e35f407657f: Pushed
+[2026-12-03T14:11:29.974Z] 08f98adb8f81: Pushed
+[2026-12-03T14:11:35.212Z] cfbaf493b448: Pushed
+[2026-12-03T14:11:35.212Z] efa1acf: digest: sha256:a9c4ee456250444e0c7eff67095bca67fd67f65bdab628e82cd8d880defc0349 size: 2733
+[2026-12-03T14:11:35.212Z] The push refers to repository [localhost:5000/orchestrator]
+[2026-12-03T14:11:35.212Z] 5e739003c334: Waiting
+[2026-12-03T14:11:35.212Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:35.212Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:35.212Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:35.212Z] 5e739003c334: Waiting
+[2026-12-03T14:11:35.212Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:35.212Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:35.212Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:35.212Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:35.212Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:35.212Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:35.212Z] 5e739003c334: Waiting
+[2026-12-03T14:11:35.462Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:35.462Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:35.462Z] 5e739003c334: Waiting
+[2026-12-03T14:11:35.462Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:35.462Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:35.462Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:35.462Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:35.462Z] 5e739003c334: Waiting
+[2026-12-03T14:11:35.713Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:35.713Z] 5e739003c334: Waiting
+[2026-12-03T14:11:35.713Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:35.713Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:35.713Z] 5e739003c334: Waiting
+[2026-12-03T14:11:35.713Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:35.713Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:35.713Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:35.713Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:35.713Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:35.713Z] 5e739003c334: Waiting
+[2026-12-03T14:11:35.713Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:35.968Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:35.968Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:35.968Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:35.968Z] 5e739003c334: Waiting
+[2026-12-03T14:11:35.968Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:35.968Z] 5f86e0092844: Mounted from kb
+[2026-12-03T14:11:35.968Z] 5e739003c334: Mounted from kb
+[2026-12-03T14:11:35.968Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:35.968Z] 5035240b3083: Waiting
+[2026-12-03T14:11:35.968Z] b62a133fae00: Waiting
+[2026-12-03T14:11:35.968Z] 46271edb89ae: Mounted from kb
+[2026-12-03T14:11:36.228Z] 60a20ae4b06b: Mounted from kb
+[2026-12-03T14:11:36.228Z] 5035240b3083: Mounted from kb
+[2026-12-03T14:11:36.228Z] b62a133fae00: Waiting
+[2026-12-03T14:11:36.228Z] 9e5887e35a64: Waiting
+[2026-12-03T14:11:36.228Z] bc0965b23a04: Mounted from kb
+[2026-12-03T14:11:36.228Z] 9e5887e35a64: Waiting
+[2026-12-03T14:11:37.144Z] 9e5887e35a64: Pushed
+[2026-12-03T14:11:37.696Z] b62a133fae00: Pushed
+[2026-12-03T14:11:38.248Z] efa1acf: digest: sha256:1fd297243aed7c4ac902dbe11b808eb2f326da2f7007be6026eed7386fa7cccc size: 2059
+[2026-12-03T14:11:38.499Z] The push refers to repository [localhost:5000/scorer]
+[2026-12-03T14:11:39.062Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:39.062Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:39.062Z] 5e739003c334: Waiting
+[2026-12-03T14:11:39.062Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:39.062Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:39.062Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:39.062Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:39.062Z] 5e739003c334: Waiting
+[2026-12-03T14:11:39.313Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:39.313Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:39.313Z] 5e739003c334: Waiting
+[2026-12-03T14:11:39.313Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:39.313Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:39.313Z] 5e739003c334: Waiting
+[2026-12-03T14:11:39.313Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:39.313Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:39.313Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:39.313Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:39.313Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:39.313Z] 5e739003c334: Waiting
+[2026-12-03T14:11:39.313Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:39.313Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:39.313Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:39.313Z] 5e739003c334: Waiting
+[2026-12-03T14:11:39.564Z] 5e739003c334: Waiting
+[2026-12-03T14:11:39.564Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:39.564Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:39.564Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:39.564Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:39.564Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:39.564Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:39.564Z] 5e739003c334: Waiting
+[2026-12-03T14:11:39.842Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:39.842Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:39.842Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:39.842Z] 5e739003c334: Waiting
+[2026-12-03T14:11:39.842Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:39.842Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:39.842Z] 5e739003c334: Waiting
+[2026-12-03T14:11:39.842Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:39.842Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:39.842Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:39.842Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:39.842Z] 5e739003c334: Waiting
+[2026-12-03T14:11:40.093Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:40.093Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:40.093Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:40.093Z] 5e739003c334: Waiting
+[2026-12-03T14:11:40.093Z] 5f86e0092844: Mounted from orchestrator
+[2026-12-03T14:11:40.093Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:40.093Z] 5e739003c334: Waiting
+[2026-12-03T14:11:40.093Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:40.093Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:40.344Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:40.344Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:40.344Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:40.344Z] 5e739003c334: Waiting
+[2026-12-03T14:11:40.344Z] 46271edb89ae: Mounted from orchestrator
+[2026-12-03T14:11:40.344Z] 5035240b3083: Waiting
+[2026-12-03T14:11:40.344Z] bc0965b23a04: Mounted from orchestrator
+[2026-12-03T14:11:40.344Z] 5e739003c334: Waiting
+[2026-12-03T14:11:40.344Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:40.344Z] 7fcb9c954b62: Waiting
+[2026-12-03T14:11:40.344Z] 60a20ae4b06b: Mounted from orchestrator
+[2026-12-03T14:11:40.344Z] 7fcb9c954b62: Waiting
+[2026-12-03T14:11:40.344Z] f00d5f7c75b5: Waiting
+[2026-12-03T14:11:40.344Z] 5035240b3083: Waiting
+[2026-12-03T14:11:40.344Z] 5e739003c334: Mounted from orchestrator
+[2026-12-03T14:11:40.596Z] f00d5f7c75b5: Waiting
+[2026-12-03T14:11:40.596Z] 5035240b3083: Mounted from orchestrator
+[2026-12-03T14:11:40.848Z] f00d5f7c75b5: Pushed
+[2026-12-03T14:11:41.401Z] 7fcb9c954b62: Pushed
+[2026-12-03T14:11:42.329Z] efa1acf: digest: sha256:393621221bab509d766e09ce5f976b6bfe26362fed3a4ea4efc69428f590db1f size: 2060
+[2026-12-03T14:11:42.884Z] The push refers to repository [localhost:5000/tools]
+[2026-12-03T14:11:43.136Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:43.136Z] 5e739003c334: Waiting
+[2026-12-03T14:11:43.136Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:43.136Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:43.136Z] 5e739003c334: Waiting
+[2026-12-03T14:11:43.136Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:43.136Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:43.136Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:43.136Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:43.136Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:43.136Z] 5e739003c334: Waiting
+[2026-12-03T14:11:43.136Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:43.392Z] 5e739003c334: Waiting
+[2026-12-03T14:11:43.393Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:43.393Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:43.393Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:43.974Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:43.974Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:43.974Z] 5e739003c334: Waiting
+[2026-12-03T14:11:43.974Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:43.974Z] 5e739003c334: Waiting
+[2026-12-03T14:11:43.975Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:43.975Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:43.975Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:43.975Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:43.975Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:43.975Z] 5e739003c334: Waiting
+[2026-12-03T14:11:43.975Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:43.975Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:43.975Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:43.975Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:43.975Z] 5e739003c334: Waiting
+[2026-12-03T14:11:43.975Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:43.975Z] 5e739003c334: Waiting
+[2026-12-03T14:11:43.975Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:43.975Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:43.975Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:43.975Z] 5e739003c334: Waiting
+[2026-12-03T14:11:43.975Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:43.975Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:43.975Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:43.975Z] 5e739003c334: Waiting
+[2026-12-03T14:11:43.975Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:43.975Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:44.228Z] 46271edb89ae: Mounted from scorer
+[2026-12-03T14:11:44.228Z] bc0965b23a04: Mounted from scorer
+[2026-12-03T14:11:44.228Z] 5e739003c334: Waiting
+[2026-12-03T14:11:44.228Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:44.228Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:44.228Z] 5035240b3083: Waiting
+[2026-12-03T14:11:44.228Z] 0095c42f4887: Waiting
+[2026-12-03T14:11:44.228Z] 6010a7959049: Waiting
+[2026-12-03T14:11:44.228Z] 5e739003c334: Mounted from scorer
+[2026-12-03T14:11:44.228Z] 5f86e0092844: Mounted from scorer
+[2026-12-03T14:11:44.228Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:44.228Z] 5035240b3083: Waiting
+[2026-12-03T14:11:44.480Z] 0095c42f4887: Waiting
+[2026-12-03T14:11:44.480Z] 6010a7959049: Waiting
+[2026-12-03T14:11:44.480Z] 60a20ae4b06b: Mounted from scorer
+[2026-12-03T14:11:44.480Z] 5035240b3083: Mounted from scorer
+[2026-12-03T14:11:44.480Z] 6010a7959049: Waiting
+[2026-12-03T14:11:45.031Z] 6010a7959049: Pushed
+[2026-12-03T14:11:45.583Z] 0095c42f4887: Pushed
+[2026-12-03T14:11:46.500Z] efa1acf: digest: sha256:be0ac0c919fe8b85a173b9810056c64e5b8dc2db8bc71c79936c88b0ed8a145b size: 2059
+[2026-12-03T14:11:47.063Z] The push refers to repository [localhost:5000/validators]
+[2026-12-03T14:11:47.063Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:47.325Z] 5e739003c334: Waiting
+[2026-12-03T14:11:47.325Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:47.325Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:47.325Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:47.325Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:47.325Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:47.325Z] 5e739003c334: Waiting
+[2026-12-03T14:11:47.325Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:47.325Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:47.325Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:47.325Z] 5e739003c334: Waiting
+[2026-12-03T14:11:47.575Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:47.575Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:47.575Z] 5e739003c334: Waiting
+[2026-12-03T14:11:47.575Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:47.575Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:47.575Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:47.575Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:47.575Z] 5e739003c334: Waiting
+[2026-12-03T14:11:47.575Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:47.575Z] 5e739003c334: Waiting
+[2026-12-03T14:11:47.575Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:47.575Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:47.831Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:47.831Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:47.831Z] 5e739003c334: Waiting
+[2026-12-03T14:11:47.831Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:47.831Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:47.831Z] 5e739003c334: Waiting
+[2026-12-03T14:11:47.831Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:47.831Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:48.085Z] 5035240b3083: Waiting
+[2026-12-03T14:11:48.085Z] a63e61d76df3: Waiting
+[2026-12-03T14:11:48.085Z] f9a73a035530: Waiting
+[2026-12-03T14:11:48.085Z] 46271edb89ae: Mounted from tools
+[2026-12-03T14:11:48.085Z] bc0965b23a04: Mounted from tools
+[2026-12-03T14:11:48.085Z] 5e739003c334: Mounted from tools
+[2026-12-03T14:11:48.085Z] 5f86e0092844: Mounted from tools
+[2026-12-03T14:11:48.085Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:48.085Z] f9a73a035530: Waiting
+[2026-12-03T14:11:48.085Z] 98249a019d95: Waiting
+[2026-12-03T14:11:48.085Z] 09acc78d29d5: Waiting
+[2026-12-03T14:11:48.085Z] 60a20ae4b06b: Mounted from tools
+[2026-12-03T14:11:48.085Z] 5035240b3083: Mounted from tools
+[2026-12-03T14:11:48.085Z] a63e61d76df3: Waiting
+[2026-12-03T14:11:48.085Z] a63e61d76df3: Waiting
+[2026-12-03T14:11:48.085Z] f9a73a035530: Waiting
+[2026-12-03T14:11:48.085Z] 98249a019d95: Waiting
+[2026-12-03T14:11:48.085Z] 09acc78d29d5: Waiting
+[2026-12-03T14:11:48.338Z] f9a73a035530: Waiting
+[2026-12-03T14:11:48.338Z] 98249a019d95: Waiting
+[2026-12-03T14:11:48.338Z] 09acc78d29d5: Waiting
+[2026-12-03T14:11:48.338Z] 98249a019d95: Waiting
+[2026-12-03T14:11:49.273Z] 98249a019d95: Pushed
+[2026-12-03T14:11:49.273Z] f9a73a035530: Pushed
+[2026-12-03T14:11:49.273Z] 09acc78d29d5: Pushed
+[2026-12-03T14:11:49.828Z] a63e61d76df3: Pushed
+[2026-12-03T14:11:50.750Z] efa1acf: digest: sha256:dccf9e099f137bd33e367d12fd72e24c2f39c2cf6f4e1434d349d7ce96bffd9c size: 2502
+[2026-12-03T14:11:51.346Z] The push refers to repository [localhost:5000/verdict]
+[2026-12-03T14:11:51.599Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:51.599Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:51.599Z] 5e739003c334: Waiting
+[2026-12-03T14:11:51.599Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:51.852Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:51.852Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:51.852Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:51.852Z] 5e739003c334: Waiting
+[2026-12-03T14:11:51.852Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:51.852Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:51.852Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:51.852Z] 5e739003c334: Waiting
+[2026-12-03T14:11:51.852Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:51.852Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:51.852Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:51.852Z] 5e739003c334: Waiting
+[2026-12-03T14:11:52.104Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:52.104Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:52.105Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:52.105Z] 5e739003c334: Waiting
+[2026-12-03T14:11:52.105Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:52.105Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:52.105Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:52.105Z] 5e739003c334: Waiting
+[2026-12-03T14:11:52.357Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:52.357Z] 5e739003c334: Waiting
+[2026-12-03T14:11:52.357Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:52.357Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:52.357Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:52.357Z] 5e739003c334: Waiting
+[2026-12-03T14:11:52.357Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:52.357Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:52.357Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:52.357Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:52.357Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:52.357Z] 5e739003c334: Waiting
+[2026-12-03T14:11:52.610Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:52.610Z] 5e739003c334: Waiting
+[2026-12-03T14:11:52.610Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:52.610Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:52.610Z] 46271edb89ae: Waiting
+[2026-12-03T14:11:52.610Z] bc0965b23a04: Waiting
+[2026-12-03T14:11:52.610Z] 5f86e0092844: Waiting
+[2026-12-03T14:11:52.610Z] 5e739003c334: Waiting
+[2026-12-03T14:11:52.861Z] 8c0378e59274: Waiting
+[2026-12-03T14:11:52.861Z] 75f2dbbfdf82: Waiting
+[2026-12-03T14:11:52.861Z] 46271edb89ae: Mounted from validators
+[2026-12-03T14:11:52.861Z] bc0965b23a04: Mounted from validators
+[2026-12-03T14:11:52.861Z] 5f86e0092844: Mounted from validators
+[2026-12-03T14:11:52.861Z] 5e739003c334: Mounted from validators
+[2026-12-03T14:11:52.861Z] 60a20ae4b06b: Waiting
+[2026-12-03T14:11:52.861Z] 5035240b3083: Waiting
+[2026-12-03T14:11:52.861Z] 5035240b3083: Mounted from validators
+[2026-12-03T14:11:52.861Z] 519613de8665: Waiting
+[2026-12-03T14:11:52.861Z] 60a20ae4b06b: Mounted from validators
+[2026-12-03T14:11:52.861Z] 519613de8665: Waiting
+[2026-12-03T14:11:53.117Z] 519613de8665: Waiting
+[2026-12-03T14:11:53.117Z] 519613de8665: Waiting
+[2026-12-03T14:11:53.371Z] 519613de8665: Waiting
+[2026-12-03T14:11:53.371Z] 519613de8665: Waiting
+[2026-12-03T14:11:53.371Z] 75f2dbbfdf82: Pushed
+[2026-12-03T14:11:53.625Z] 519613de8665: Pushed
+[2026-12-03T14:11:53.888Z] 8c0378e59274: Pushed
+[2026-12-03T14:11:54.139Z] efa1acf: digest: sha256:d613d6dbd5856bcffcd5034baca9035a4e11ec1647f1bf6cb23424e99abaf262 size: 2281
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+[Pipeline] withCredentials
+[2026-12-03T14:11:54.766Z] Masking supported pattern matches of $KUBECONFIG
+[Pipeline] {
+[Pipeline] sh
+[2026-12-03T14:11:55.150Z] + kubectl apply -f k8s/namespace.yaml
+[2026-12-03T14:11:55.703Z] namespace/idea-validator unchanged
+[2026-12-03T14:11:55.703Z] + kubectl apply -f k8s/_shared/
+[2026-12-03T14:11:57.578Z] configmap/budgets-config unchanged
+[2026-12-03T14:11:57.578Z] ingress.networking.k8s.io/idea-validator unchanged
+[2026-12-03T14:11:57.578Z] ingress.networking.k8s.io/idea-validator-ui unchanged
+[2026-12-03T14:11:57.578Z] horizontalpodautoscaler.autoscaling/gateway unchanged
+[2026-12-03T14:11:57.578Z] networkpolicy.networking.k8s.io/default-deny-egress unchanged
+[2026-12-03T14:11:57.578Z] networkpolicy.networking.k8s.io/allow-dns unchanged
+[2026-12-03T14:11:57.829Z] networkpolicy.networking.k8s.io/allow-intra-namespace unchanged
+[2026-12-03T14:11:57.829Z] networkpolicy.networking.k8s.io/ui-to-gateway-only unchanged
+[2026-12-03T14:11:57.829Z] networkpolicy.networking.k8s.io/allow-internet-m5-only unchanged
+[2026-12-03T14:11:58.108Z] statefulset.apps/postgres configured
+[2026-12-03T14:11:58.359Z] service/postgres unchanged
+[2026-12-03T14:11:58.610Z] statefulset.apps/redis configured
+[2026-12-03T14:11:58.868Z] service/redis unchanged
+[2026-12-03T14:11:58.868Z] statefulset.apps/qdrant configured
+[2026-12-03T14:11:59.122Z] service/qdrant unchanged
+[2026-12-03T14:11:59.123Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:efa1acf# k8s/analyst.yaml
+[2026-12-03T14:11:59.123Z] + kubectl apply -f -
+[2026-12-03T14:11:59.676Z] deployment.apps/analyst configured
+[2026-12-03T14:11:59.927Z] service/analyst unchanged
+[2026-12-03T14:11:59.927Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:efa1acf# k8s/configmap-verdict.yaml
+[2026-12-03T14:11:59.927Z] + kubectl apply -f -
+[2026-12-03T14:12:00.847Z] configmap/verdict-config unchanged
+[2026-12-03T14:12:00.847Z] + continue
+[2026-12-03T14:12:00.848Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:efa1acf# k8s/gateway.yaml
+[2026-12-03T14:12:00.848Z] + kubectl apply -f -
+[2026-12-03T14:12:01.778Z] deployment.apps/gateway configured
+[2026-12-03T14:12:02.031Z] service/gateway unchanged
+[2026-12-03T14:12:02.031Z] + continue
+[2026-12-03T14:12:02.031Z] + continue
+[2026-12-03T14:12:02.031Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:efa1acf# k8s/kb.yaml
+[2026-12-03T14:12:02.031Z] + kubectl apply -f -
+[2026-12-03T14:12:03.380Z] deployment.apps/kb configured
+[2026-12-03T14:12:03.932Z] service/kb unchanged
+[2026-12-03T14:12:03.932Z] + continue
+[2026-12-03T14:12:03.932Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:efa1acf# k8s/orchestrator.yaml
+[2026-12-03T14:12:03.932Z] + kubectl apply -f -
+[2026-12-03T14:12:04.484Z] deployment.apps/orchestrator configured
+[2026-12-03T14:12:05.043Z] service/orchestrator unchanged
+[2026-12-03T14:12:05.043Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:efa1acf# k8s/scorer.yaml
+[2026-12-03T14:12:05.043Z] + kubectl apply -f -
+[2026-12-03T14:12:05.958Z] deployment.apps/scorer configured
+[2026-12-03T14:12:06.510Z] service/scorer unchanged
+[2026-12-03T14:12:06.510Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:efa1acf# k8s/tools.yaml
+[2026-12-03T14:12:06.510Z] + kubectl apply -f -
+[2026-12-03T14:12:07.431Z] deployment.apps/tools configured
+[2026-12-03T14:12:07.988Z] service/tools unchanged
+[2026-12-03T14:12:07.988Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:efa1acf# k8s/validators.yaml
+[2026-12-03T14:12:07.988Z] + kubectl apply -f -
+[2026-12-03T14:12:08.901Z] deployment.apps/validators configured
+[2026-12-03T14:12:09.452Z] service/validators unchanged
+[2026-12-03T14:12:09.452Z] + sed s#image: \([a-z0-9-]*\):IMAGE_TAG#image: localhost:5000/\1:efa1acf# k8s/verdict.yaml
+[2026-12-03T14:12:09.452Z] + kubectl apply -f -
+[2026-12-03T14:12:10.810Z] deployment.apps/verdict configured
+[2026-12-03T14:12:11.061Z] service/verdict unchanged
+[2026-12-03T14:12:11.061Z] + kubectl -n idea-validator get deploy -o name
+[2026-12-03T14:12:11.315Z] + kubectl -n idea-validator rollout status deployment.apps/analyst --timeout=180s
+[2026-12-03T14:12:11.870Z] Waiting for deployment "analyst" rollout to finish: 1 old replicas are pending termination...
+[2026-12-03T14:13:33.120Z] Waiting for deployment "analyst" rollout to finish: 1 old replicas are pending termination...
+[2026-12-03T14:13:33.120Z] deployment "analyst" successfully rolled out
+[2026-12-03T14:13:33.120Z] + kubectl -n idea-validator rollout status deployment.apps/gateway --timeout=180s
+[2026-12-03T14:13:33.120Z] Waiting for deployment "gateway" rollout to finish: 2 out of 5 new replicas have been updated...
+[2026-12-03T14:13:33.120Z] Waiting for deployment "gateway" rollout to finish: 2 out of 5 new replicas have been updated...
+[2026-12-03T14:13:33.120Z] Waiting for deployment "gateway" rollout to finish: 2 out of 5 new replicas have been updated...
+[2026-12-03T14:13:33.120Z] Waiting for deployment "gateway" rollout to finish: 3 out of 5 new replicas have been updated...
+[2026-12-03T14:13:59.573Z] Waiting for deployment "gateway" rollout to finish: 3 out of 5 new replicas have been updated...
+[2026-12-03T14:13:59.573Z] Waiting for deployment "gateway" rollout to finish: 3 out of 5 new replicas have been updated...
+[2026-12-03T14:13:59.573Z] Waiting for deployment "gateway" rollout to finish: 4 out of 5 new replicas have been updated...
+[2026-12-03T14:14:06.059Z] Waiting for deployment "gateway" rollout to finish: 4 out of 5 new replicas have been updated...
+[2026-12-03T14:14:15.939Z] Waiting for deployment "gateway" rollout to finish: 4 out of 5 new replicas have been updated...
+[2026-12-03T14:14:16.190Z] Waiting for deployment "gateway" rollout to finish: 4 out of 5 new replicas have been updated...
+[2026-12-03T14:14:17.102Z] Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+[2026-12-03T14:14:31.878Z] Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+[2026-12-03T14:14:41.759Z] Waiting for deployment "gateway" rollout to finish: 1 old replicas are pending termination...
+[2026-12-03T14:14:41.759Z] deployment "gateway" successfully rolled out
+[2026-12-03T14:14:41.759Z] + kubectl -n idea-validator rollout status deployment.apps/kb --timeout=180s
+[2026-12-03T14:14:41.759Z] deployment "kb" successfully rolled out
+[2026-12-03T14:14:41.759Z] + kubectl -n idea-validator rollout status deployment.apps/orchestrator --timeout=180s
+[2026-12-03T14:14:41.759Z] deployment "orchestrator" successfully rolled out
+[2026-12-03T14:14:41.759Z] + kubectl -n idea-validator rollout status deployment.apps/scorer --timeout=180s
+[2026-12-03T14:14:41.759Z] deployment "scorer" successfully rolled out
+[2026-12-03T14:14:42.011Z] + kubectl -n idea-validator rollout status deployment.apps/tools --timeout=180s
+[2026-12-03T14:14:42.261Z] deployment "tools" successfully rolled out
+[2026-12-03T14:14:42.261Z] + kubectl -n idea-validator rollout status deployment.apps/validators --timeout=180s
+[2026-12-03T14:14:42.513Z] deployment "validators" successfully rolled out
+[2026-12-03T14:14:42.513Z] + kubectl -n idea-validator rollout status deployment.apps/verdict --timeout=180s
+[2026-12-03T14:14:42.770Z] deployment "verdict" successfully rolled out
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke)
+[Pipeline] withCredentials
+[2026-12-03T14:14:51.841Z] Masking supported pattern matches of $KUBECONFIG
+[Pipeline] {
+[Pipeline] sh
+[2026-12-03T14:14:52.603Z] + ./scripts/smoke_test.sh
+[2026-12-03T14:14:52.603Z] deployment "gateway" successfully rolled out
+[2026-12-03T14:14:59.172Z] SMOKE OK {'confidence': 0.79, 'gate_detail': {}, 'gates': {'duplicate': 'pass', 'evidence': 'pass', 'feasibility': 'pass', 'risk': 'pass'}, 'idea_id': 'idea_thin_slice', 'run_id': 'run_thin_slice', 'score': 70.5, 'scores': [{'abstained': False, 'confidence': 0.7, 'dimension': 'demand_pain', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'demand_pain@v1', 'score': 3.5}, {'abstained': False, 'confidence': 0.7, 'dimension': 'competition', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'competition@v1', 'score': 2.0}, {'abstained': False, 'confidence': 0.7, 'dimension': 'differentiation', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'differentiation@v1', 'score': 3.0}, {'abstained': False, 'confidence': 0.7, 'dimension': 'feasibility', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'feasibility@v1', 'score': 4.0}, {'abstained': False, 'confidence': 0.7, 'dimension': 'risk', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'risk@v1', 'score': 3.5}, {'abstained': False, 'confidence': 0.7, 'dimension': 'learning', 'evidence_ids': ['card_0001#c1'], 'features': {}, 'model': 'stub@thin-slice', 'reason': 'thin-slice stub input', 'rubric_version': 'learning@v1', 'score': 4.5}], 'sensitivity': {'flipped': 4, 'flips': [{'change': '+20%', 'dimension': 'competition', 'kind': 'weight', 'score': 69.42, 'verdict': 'PIVOT'}, {'change': '-20%', 'dimension': 'feasibility', 'kind': 'weight', 'score': 69.87, 'verdict': 'PIVOT'}, {'change': '-20%', 'dimension': 'learning', 'kind': 'weight', 'score': 69.53, 'verdict': 'PIVOT'}, {'change': '-1', 'dimension': 'demand_pain', 'kind': 'score', 'score': 67.5, 'verdict': 'PIVOT'}], 'runs': 14}, 'stability': 'BORDERLINE', 'thresholds': {'T_go': 70.0, 'T_no': 50.0, 'floor': 1.5}, 'verdict': 'GO', 'version': 1, 'versions': {'engine': 'm11@v1', 'profile_weights': 'w1', 'rubrics': 'r1'}, 'weakest_dimension': 'competition', 'weights': {'competition': 15.0, 'demand_pain': 15.0, 'differentiation': 15.0, 'feasibility': 25.0, 'learning': 20.0, 'risk': 10.0}, 'what_would_make_go': [{'change': 'Raise competition from 2.0 to 3.0', 'new_score': 73.5, 'new_verdict': 'GO'}, {'change': 'Raise differentiation from 3.0 to 4.0', 'new_score': 73.5, 'new_verdict': 'GO'}, {'change': 'Raise demand_pain from 3.5 to 4.5', 'new_score': 73.5, 'new_verdict': 'GO'}]}
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Eval)
+Stage "Eval" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
