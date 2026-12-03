@@ -6,7 +6,6 @@ services/validators/tests
 jobs/ingestion/tests
 services/kb/tests
 services/scorer/tests
-services/validators/tests
 eval/finetune
 jobs/finetune/tests
 services/analyst/tests
