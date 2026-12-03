@@ -1,5 +1,5 @@
 # OWNER: ibrahim. Deployment + Service for verdict (thin-slice stub; the owner replaces src/ with the real module).
-# requests/limits are PLACEHOLDERS until scripts/measure_resources.sh records `kubectl top` data (docs/report/resource_measurements.md).
+# requests/limits measured under load: docs/handover/ibrahim/resource_measurements.md
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -27,11 +27,12 @@ spec:
           ports: [{containerPort: 8024}]
           env:
             - {name: PORT, value: "8024"}
-          readinessProbe: {httpGet: {path: /ready, port: 8024}, initialDelaySeconds: 3, periodSeconds: 5, failureThreshold: 3}
-          livenessProbe:  {httpGet: {path: /health, port: 8024}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
+          startupProbe:   {httpGet: {path: /health, port: 8024}, periodSeconds: 5, timeoutSeconds: 5, failureThreshold: 36}
+          readinessProbe: {httpGet: {path: /ready, port: 8024}, initialDelaySeconds: 3, periodSeconds: 5, timeoutSeconds: 5, failureThreshold: 3}
+          livenessProbe:  {httpGet: {path: /health, port: 8024}, initialDelaySeconds: 10, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 3}
           resources:
             requests: {cpu: 50m, memory: 64Mi}
-            limits:   {cpu: 250m, memory: 160Mi}
+            limits:   {cpu: 500m, memory: 160Mi}
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
           volumeMounts: [{name: config, mountPath: /config, readOnly: true}]
       volumes:

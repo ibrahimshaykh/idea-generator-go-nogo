@@ -1,5 +1,5 @@
 # OWNER: ibrahim. M6 knowledge base: Postgres is authoritative, Qdrant holds the vectors (both StatefulSets in k8s/_shared/stateful.yaml).
-# requests/limits are PLACEHOLDERS until scripts/measure_resources.sh records `kubectl top` data (docs/report/resource_measurements.md).
+# requests/limits measured under load: docs/handover/ibrahim/resource_measurements.md
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -34,8 +34,9 @@ spec:
             - {name: RERANKER, value: lexical}
             - name: POSTGRES_PASSWORD
               valueFrom: {secretKeyRef: {name: app-secrets, key: POSTGRES_PASSWORD}}
-          readinessProbe: {httpGet: {path: /ready, port: 8020}, initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 6}
-          livenessProbe:  {httpGet: {path: /health, port: 8020}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
+          startupProbe:   {httpGet: {path: /health, port: 8020}, periodSeconds: 5, timeoutSeconds: 5, failureThreshold: 36}
+          readinessProbe: {httpGet: {path: /ready, port: 8020}, initialDelaySeconds: 5, periodSeconds: 5, timeoutSeconds: 5, failureThreshold: 6}
+          livenessProbe:  {httpGet: {path: /health, port: 8020}, initialDelaySeconds: 10, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 3}
           resources:
             requests: {cpu: 100m, memory: 128Mi}
             limits:   {cpu: 500m, memory: 256Mi}

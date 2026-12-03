@@ -17,7 +17,7 @@ Tick `[x]` only with evidence (PR number or command output). One checkbox per li
 - [x] A1.6 Sensitivity: exactly 14 runs, proportional redistribution, flips list  (evidence: PR #36; 14 runs, proportional vector for startup profile)
 - [x] A1.7 What-if search + `/whatif`  (evidence: PR #36; what-if example 2.0->3.0 = 73.5 stable GO; POST /whatif)
 - [x] A1.8 Golden tests (a)(b)(c) at 0.05; second-profile proportional test; determinism; AST no-LLM test  (evidence: PR #36; 77 tests, golden 70.5/69.87/73.5/73.07, AST no-LLM)
-- [ ] A1.9 Real `services/verdict/Dockerfile`, `k8s/verdict.yaml` measured requests/limits
+- [x] A1.9 Real `services/verdict/Dockerfile`, `k8s/verdict.yaml` measured requests/limits  (evidence: docs/handover/ibrahim/resource_measurements.md; 39/39 e2e runs under load, 0 restarts)
 
 ## Rubrics + registry content (harness/18)
 - [x] A2.1 Six rubric files in Guide 10 format (anchors 0-5, features, output_schema, >=1 example per level)  (evidence: PR #36; services/validators/tests/test_rubrics.py (27 tests))

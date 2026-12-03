@@ -1,6 +1,6 @@
 # OWNER: ibrahim. M10 scorer. SCORER_BACKEND=rules serves the deterministic rubric baseline; `model` serves the fine-tuned model from the `models` PVC
 # (retry once, hosted fallback). Switching is an env change + rollout, never a code change.
-# requests/limits are PLACEHOLDERS until scripts/measure_resources.sh records `kubectl top` data (docs/report/resource_measurements.md).
+# requests/limits measured under load: docs/handover/ibrahim/resource_measurements.md
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -29,11 +29,12 @@ spec:
           env:
             - {name: PORT, value: "8023"}
             - {name: SCORER_BACKEND, value: rules}
-          readinessProbe: {httpGet: {path: /ready, port: 8023}, initialDelaySeconds: 3, periodSeconds: 5, failureThreshold: 3}
-          livenessProbe:  {httpGet: {path: /health, port: 8023}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
+          startupProbe:   {httpGet: {path: /health, port: 8023}, periodSeconds: 5, timeoutSeconds: 5, failureThreshold: 36}
+          readinessProbe: {httpGet: {path: /ready, port: 8023}, initialDelaySeconds: 3, periodSeconds: 5, timeoutSeconds: 5, failureThreshold: 3}
+          livenessProbe:  {httpGet: {path: /health, port: 8023}, initialDelaySeconds: 10, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 3}
           resources:
             requests: {cpu: 50m, memory: 64Mi}
-            limits:   {cpu: 250m, memory: 160Mi}
+            limits:   {cpu: 500m, memory: 160Mi}
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
 ---
 apiVersion: v1
