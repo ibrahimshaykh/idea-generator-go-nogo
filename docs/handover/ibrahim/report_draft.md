@@ -9,8 +9,9 @@ The system takes a student's profile and an idea, collects evidence from a knowl
 dimensions, and returns GO, PIVOT, NO-GO or INSUFFICIENT_EVIDENCE. Language models may only produce scores that cite evidence. The verdict
 is plain deterministic code.
 
-At the time of this draft the knowledge base, analyst, validation scorers, rule-based scoring model and verdict engine run on a local
-Kubernetes cluster. The gateway, orchestrator and tool layer are thin stubs on `main`.
+All modules are on `main`. Run as local processes on 2026-12-04, Discover returned ranked ideas with verdicts through the gateway. Validate
+returned INSUFFICIENT_EVIDENCE for the tested idea because the orchestrator passes evidence from one platform only
+(`docs/handover/ibrahim/AUDIT_STREAM_B.md`). The cluster measurements below predate the merge of the Stream B modules.
 
 | Change from the given architecture | Reason |
 |---|---|
@@ -40,7 +41,7 @@ analyst (8021) -> kb                 persistence (8008), agentops (8007) -> Post
 | M9 validation agents | `validators` | Deployed |
 | M10, M10t scoring model and fine-tuning | `scorer`, `jobs/finetune` | Rule baseline deployed; training **[pending]** |
 | M11 verdict engine | `verdict` | Deployed |
-| M1 to M5, M8, M12, M13 | gateway, UI, persistence, orchestrator, scouts, tools, ideation, critic, agentops | **[pending]** |
+| M1 to M5, M8, M12, M13 | gateway, UI, persistence, orchestrator, scouts, tools, ideation, critic, agentops | On `main`; cluster run of the full set **[pending]** |
 | M14 platform | workflows, Jenkins, scripts, `k8s/_shared` | See section 7 |
 
 ## 3. Verdict design
@@ -109,9 +110,9 @@ case where fine-tuning did not help.
 ## 7. Platform
 
 **Pipelines.** GitHub Actions runs the pull request checks. In Jenkins, `main` failed at the Push stage because the pipeline scripts were not
-executable, and the failure handler then rolled back deployments that the run had not changed. With fixes applied in a local, unpublished copy,
+executable, and the failure handler then rolled back deployments that the run had not changed. Those runs were on 2026-12-03. With fixes applied in a local, unpublished copy,
 one run passed through the smoke test (GO 70.5) and one run with a deliberately wrong expected score failed and printed "nothing promoted"
-(`docs/handover/ibrahim/evidence/`). **[pending]** Merge the fixes and repeat both runs on `main`.
+(`docs/handover/ibrahim/evidence/`). `main` has since changed the pipeline. **[pending]** Repeat both runs on the current `main`.
 
 **Kubernetes.** One manifest per service, non-root containers, startup, readiness and liveness probes, and a horizontal autoscaler on the
 gateway (2 to 5 replicas). Default 1 s probe timeouts caused crash loops after cluster restarts; startup probes and 5 s timeouts fixed them.
