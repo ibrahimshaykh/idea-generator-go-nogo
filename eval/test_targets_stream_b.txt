@@ -3,3 +3,5 @@ scripts/tests
 services/persistence/tests
 services/gateway/tests
 services/orchestrator/tests
+services/tools/tests
+services/scouts/tests

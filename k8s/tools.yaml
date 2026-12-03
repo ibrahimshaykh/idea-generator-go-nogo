@@ -1,4 +1,4 @@
-# OWNER: salman. Deployment + Service for tools (thin-slice stub; the owner replaces src/ with the real module).
+# OWNER: salman. Deployment and Service for controlled external fetches.
 # requests/limits are PLACEHOLDERS until scripts/measure_resources.sh records `kubectl top` data (docs/report/resource_measurements.md).
 apiVersion: apps/v1
 kind: Deployment
@@ -27,12 +27,19 @@ spec:
           ports: [{containerPort: 8004}]
           env:
             - {name: PORT, value: "8004"}
+            - {name: REDIS_URL, value: "redis://redis:6379/0"}
+            - {name: ALLOWLIST_FILE, value: "/etc/project/allowlist.yaml"}
+            - {name: BUDGETS_FILE, value: "/etc/project/budgets.yaml"}
+            - name: REDDIT_ACCESS_TOKEN
+              valueFrom: {secretKeyRef: {name: app-secrets, key: REDDIT_ACCESS_TOKEN, optional: true}}
+          volumeMounts: [{name: budgets, mountPath: /etc/project, readOnly: true}]
           readinessProbe: {httpGet: {path: /ready, port: 8004}, initialDelaySeconds: 3, periodSeconds: 5, failureThreshold: 3}
           livenessProbe:  {httpGet: {path: /health, port: 8004}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
           resources:
             requests: {cpu: 50m, memory: 64Mi}
             limits:   {cpu: 250m, memory: 160Mi}
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+      volumes: [{name: budgets, configMap: {name: budgets-config}}]
 ---
 apiVersion: v1
 kind: Service
