@@ -2,6 +2,10 @@
 .PHONY: up down lint type test-a test-b test-guard own cluster deploy thin-slice migrate
 SHELL := bash
 
+hooks:         ## install the local ownership and force-push guard (run this first)
+	git config core.hooksPath .githooks
+	chmod +x .githooks/pre-commit .githooks/pre-push .githooks/verify_hooks.sh
+
 up:            ## whole stack via compose
 	docker compose up --build -d
 
