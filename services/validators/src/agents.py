@@ -67,9 +67,9 @@ def post_validate(dimension: str, answer: dict[str, Any], retrieved_ids: set[str
     if answer.get("abstained"):
         return None
     score, confidence, ids = answer.get("score"), answer.get("confidence"), answer.get("evidence_ids")
-    if isinstance(score, bool) or not isinstance(score, (int, float)) or not 0 <= score <= 5:
+    if isinstance(score, bool) or not isinstance(score, int | float) or not 0 <= score <= 5:
         return "score_out_of_range"
-    if isinstance(confidence, bool) or not isinstance(confidence, (int, float)) or not 0 <= confidence <= 1:
+    if isinstance(confidence, bool) or not isinstance(confidence, int | float) or not 0 <= confidence <= 1:
         return "confidence_out_of_range"
     if not isinstance(ids, list) or not ids:
         return "no_evidence_ids"
@@ -153,7 +153,7 @@ class Run:
             "rubric": rubric,
             "idea": {"title": self.idea.get("title", ""), "text": self.idea.get("text", "")},
             "evidence": evidence,
-            "features": {k: v for k, v in features.items() if isinstance(v, (int, float, str, bool)) or v is None},
+            "features": {k: v for k, v in features.items() if isinstance(v, int | float | str | bool) or v is None},
             "profile": self.profile,
             "run_id": self.run_id,
         }

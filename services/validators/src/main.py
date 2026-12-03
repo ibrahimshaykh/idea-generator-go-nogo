@@ -8,7 +8,7 @@ from __future__ import annotations
 import os
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import yaml
 from fastapi import FastAPI, Request
@@ -67,7 +67,7 @@ def create_app(deps: Deps | None = None) -> FastAPI:
     def get_deps() -> Deps:
         if state["deps"] is None:
             state["deps"] = build_deps()
-        return state["deps"]
+        return cast(Deps, state["deps"])
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request: Request, exc: RequestValidationError) -> JSONResponse:

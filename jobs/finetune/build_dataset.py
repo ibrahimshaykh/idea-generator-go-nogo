@@ -235,7 +235,7 @@ def build_examples(ideas: list[dict[str, Any]], cards_by_id: dict[str, dict[str,
                 else:
                     use_evidence, v_retrieved = evidence, retrieved
                 features = compute_features(fx, dimension, v_idea, v_retrieved, use_evidence, profile)
-                shown = {k: v for k, v in features.items() if isinstance(v, (int, float, str, bool)) and k not in ("required_skills",)}
+                shown = {k: v for k, v in features.items() if isinstance(v, int | float | str | bool) and k not in ("required_skills",)}
                 answer = rules.score(dimension, shown, [e["evidence_id"] for e in use_evidence])
                 if answer["abstained"]:
                     answer = {"score": None, "confidence": 0.0, "evidence_ids": [], "reason": answer["reason"], "abstained": True}

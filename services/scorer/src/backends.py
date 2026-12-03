@@ -53,6 +53,7 @@ class LocalBackend:
     def generate(self, messages: list[dict[str, str]]) -> str:
         if self._llm is None:
             self.load()
+        assert self._llm is not None  # load() sets it or raises
         out = self._llm.create_chat_completion(messages=messages, temperature=0, max_tokens=300)
         return str(out["choices"][0]["message"]["content"])
 
