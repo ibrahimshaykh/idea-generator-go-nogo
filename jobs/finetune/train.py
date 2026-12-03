@@ -99,18 +99,19 @@ def append_run(entry: dict[str, Any], status: str) -> None:
 def train(config: dict[str, Any], directory: Path = DATA) -> None:  # pragma: no cover - needs a GPU and the ML stack
     import torch
     from datasets import load_dataset
-    from peft import LoraConfig
+    from peft import LoraConfig, PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, EarlyStoppingCallback
     from trl import SFTConfig, SFTTrainer
 
     t, q, lora = config["train"], config["quantization"], config["lora"]
+    bf16 = torch.cuda.is_bf16_supported()  # a free-tier T4 has no bf16: fall back to fp16
     tokenizer = AutoTokenizer.from_pretrained(config["base_model"])
     model = AutoModelForCausalLM.from_pretrained(
         config["base_model"],
         quantization_config=BitsAndBytesConfig(
             load_in_4bit=q["load_in_4bit"],
             bnb_4bit_quant_type=q["bnb_4bit_quant_type"],
-            bnb_4bit_compute_dtype=getattr(torch, q["bnb_4bit_compute_dtype"]),
+            bnb_4bit_compute_dtype=getattr(torch, q["bnb_4bit_compute_dtype"]) if bf16 else torch.float16,
         ),
         device_map="auto",
     )
@@ -138,7 +139,8 @@ def train(config: dict[str, Any], directory: Path = DATA) -> None:  # pragma: no
         load_best_model_at_end=True,
         metric_for_best_model="eval_loss",
         seed=config["seed"],
-        bf16=True,
+        bf16=bf16,
+        fp16=not bf16,
         logging_steps=10,
     )
     trainer = SFTTrainer(
@@ -158,7 +160,9 @@ def train(config: dict[str, Any], directory: Path = DATA) -> None:  # pragma: no
     )
     trainer.train()
     trainer.save_model(str(out))
-    merged = trainer.model.merge_and_unload()
+    # merge into a fresh full-precision base: merging into the 4-bit weights would lose precision
+    base = AutoModelForCausalLM.from_pretrained(config["base_model"], torch_dtype=torch.float16, device_map="cpu")
+    merged = PeftModel.from_pretrained(base, str(out)).merge_and_unload()
     merged.save_pretrained(str(ROOT / config["output"]["merged_dir"]))
     tokenizer.save_pretrained(str(ROOT / config["output"]["merged_dir"]))
 
