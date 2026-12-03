@@ -14,6 +14,7 @@ import sys
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,10 @@ def http_json(url: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
         return json.loads(response.read())  # type: ignore[no-any-return]
 
 
+def _now() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+
+
 def staged_records(directory: Path, source: str) -> list[dict[str, Any]]:
     path = directory / f"{source}.jsonl"
     if not path.exists():
@@ -41,9 +46,21 @@ def staged_records(directory: Path, source: str) -> list[dict[str, Any]]:
 def run(kb_url: str, staged_dir: Path, snapshot_dir: Path, drift_url: str = "", http: Http = http_json) -> int:
     store: MemoryStore = read_snapshot(snapshot_dir)
     summary: dict[str, Any] = {"cards_before": len(store)}
+    runs = []
     for source in sorted(set(ALIASES.values())):
+        started = _now()
         result = ingest(staged_records(staged_dir, source), store)
         summary[source] = result.summary()
+        runs.append(
+            {
+                "run_id": f"{source}-{started}",
+                "source": source,
+                "added": result.added,
+                "dropped": result.dropped,
+                "started_at": started,
+                "finished_at": _now(),
+            }
+        )
     summary["cards_after"] = len(store)
     try:
         summary["pushed"] = push_to_kb(store, kb_url)
@@ -51,6 +68,11 @@ def run(kb_url: str, staged_dir: Path, snapshot_dir: Path, drift_url: str = "", 
         print(json.dumps({**summary, "error": f"kb push failed: {exc}"}), file=sys.stderr)
         return 1
 
+    for record in runs:
+        try:
+            http(f"{kb_url.rstrip('/')}/runs", record)
+        except (urllib.error.URLError, OSError) as exc:
+            summary["runs_not_recorded"] = str(exc)  # bookkeeping never fails an ingestion that already succeeded
     stats = http(f"{kb_url.rstrip('/')}/stats", None)
     summary["stale_sources"] = stats.get("stale_sources", [])
     summary["kb_index_version"] = stats.get("kb_index_version")

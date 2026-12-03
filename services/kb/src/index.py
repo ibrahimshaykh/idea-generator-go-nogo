@@ -66,6 +66,7 @@ class MemoryIndex:
         self.chunks: dict[str, dict[str, Any]] = {}
         self.vectors: dict[str, SparseVector] = {}
         self.bm25 = BM25()
+        self.runs: dict[str, dict[str, Any]] = {}
         self.version = 0  # kb_index_version: bumped on every change; part of the retrieval cache key
 
     # ------------------------------------------------------------------ writes
@@ -217,6 +218,10 @@ class MemoryIndex:
             for platform in sorted(self._platforms(card)):
                 per_source[platform] = per_source.get(platform, 0) + 1
         return {"niche_cards": len(cards), "sources": dict(sorted(per_source.items())), "n_platforms": len(per_source)}
+
+    def record_run(self, run: dict[str, Any]) -> None:
+        """One ingestion run (harness/10 step 5). Idempotent by run id."""
+        self.runs.setdefault(run["run_id"], run)
 
     def stats(self) -> dict[str, Any]:
         today = self.clock().date()

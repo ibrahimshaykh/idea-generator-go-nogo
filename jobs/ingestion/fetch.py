@@ -9,6 +9,7 @@ User-Agent and rate limiting. Raw responses stay in `output/raw/` (git-ignored);
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 import urllib.parse
@@ -23,6 +24,9 @@ def http_get(url: str, params: dict[str, Any] | None = None, *, retries: int = 4
     """GET with retries/backoff; honours GitHub's rate-limit headers. Returns None when the resource is gone or keeps failing."""
     if params:
         url = f"{url}?{urllib.parse.urlencode(params)}"
+    tools = os.environ.get("TOOLS_URL", "")
+    if tools:
+        return fetch_via_tools(tools, url, retries=retries, timeout=timeout)
     for attempt in range(retries):
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
         try:
@@ -41,6 +45,27 @@ def http_get(url: str, params: dict[str, Any] | None = None, *, retries: int = 4
             time.sleep(2**attempt)
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             time.sleep(2**attempt)
+    return None
+
+
+def fetch_via_tools(tools_url: str, url: str, *, retries: int = 4, timeout: int = 30) -> bytes | None:
+    """M5 `POST /fetch` (harness/04): the only internet path in the cluster. Returns the sanitised text, or None when M5 refuses
+    (domain or robots 403, page budget 402) or keeps failing. A rate limit (429) is retried."""
+    body = {"url": url, "source": urllib.parse.urlsplit(url).hostname or "", "run_id": os.environ.get("RUN_ID", "ingestion")}
+    request = urllib.request.Request(
+        f"{tools_url.rstrip('/')}/fetch", data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"}
+    )
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310 (in-cluster service URL from env)
+                text = json.loads(response.read()).get("text") or ""
+                return text.encode("utf-8") or None
+        except urllib.error.HTTPError as exc:
+            if exc.code in (402, 403, 404):
+                return None
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError):
+            pass
+        time.sleep(2**attempt)
     return None
 
 

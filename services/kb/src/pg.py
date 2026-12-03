@@ -205,6 +205,13 @@ class PgIndex(MemoryIndex):
             body = {"filter": {"must": [{"key": "card_id", "match": {"any": ids}}]}}
             self._qdrant.post(f"/collections/{COLLECTION}/points/delete?wait=true", json=body).raise_for_status()
 
+    def record_run(self, run: dict[str, Any]) -> None:
+        keys = ("run_id", "source", "added", "dropped", "started_at", "finished_at")
+        self._query(
+            f"INSERT INTO ingestion_runs ({', '.join(keys)}) VALUES (%s,%s,%s,%s,%s,%s) ON CONFLICT (run_id) DO NOTHING",
+            tuple(run[k] for k in keys),
+        )
+
     # ------------------------------------------------------------------ storage hooks
     def _dense_ranked(self, query: str, allowed_cards: set[str] | None) -> list[str]:
         body: dict[str, Any] = {

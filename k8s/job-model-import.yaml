@@ -1,0 +1,40 @@
+# OWNER: ibrahim. Downloads the merged scorer model (release asset `scorer-lora-v1`) into the `models` volume and verifies its checksum.
+# Run once per model version, after training: replace MODEL_URL and MODEL_SHA256 (jobs/finetune/MODEL_SHA256).
+# Needs from Stream B (docs/handover/ibrahim/REQUESTS.md): the `models` PVC and an egress rule for this Job.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: model-import
+  namespace: idea-validator
+  labels: {app: model-import, part-of: idea-validator}
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels: {app: model-import, part-of: idea-validator}
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: import
+          image: busybox:1.36.1
+          command: [sh, -ec]
+          args:
+            - |
+              cd /models
+              wget -q -O scorer-lora-v1.zip.part "$MODEL_URL"
+              echo "$MODEL_SHA256  scorer-lora-v1.zip.part" | sha256sum -c -
+              mv scorer-lora-v1.zip.part scorer-lora-v1.zip
+              unzip -o -q scorer-lora-v1.zip
+          env:
+            - {name: MODEL_URL, value: REPLACE_WITH_RELEASE_ASSET_URL}
+            - {name: MODEL_SHA256, value: REPLACE_WITH_SHA256}
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits:   {cpu: 500m, memory: 256Mi}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: models, mountPath: /models}]
+      volumes:
+        - {name: models, persistentVolumeClaim: {claimName: models}}
