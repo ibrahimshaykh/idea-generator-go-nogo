@@ -24,6 +24,7 @@ class IdeaCreate(Strict):
 class IdeaVersionCreate(Strict):
     user_id: Identifier
     text: IdeaText
+    reuse_unchanged: bool = False
 
 
 class VerdictCard(Verdict):

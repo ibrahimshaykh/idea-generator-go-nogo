@@ -116,11 +116,18 @@ class Postgres:
             """), {"user_id": user_id, "after": after, "limit": limit}).mappings()
             return [dict(row) for row in rows]
 
-    def add_version(self, user_id: str, idea_id: str, idea_text: str) -> Row | None:
+    def add_version(self, user_id: str, idea_id: str, idea_text: str, *, reuse_unchanged: bool = False) -> Row | None:
         with self.engine.begin() as conn:
             parent = one(conn, "SELECT id FROM ideas WHERE id=:idea_id AND user_id=:user_id FOR UPDATE", idea_id=idea_id, user_id=user_id)
             if parent is None:
                 return None
+            if reuse_unchanged:
+                latest = one(conn, """
+                    SELECT idea_id, version, text, created_at FROM idea_versions
+                    WHERE idea_id=:idea_id ORDER BY version DESC LIMIT 1
+                """, idea_id=idea_id)
+                if latest is not None and latest["text"] == idea_text:
+                    return latest
             return one(conn, """
                 INSERT INTO idea_versions (idea_id, version, text)
                 SELECT :idea_id, COALESCE(MAX(version), 0)+1, :text FROM idea_versions WHERE idea_id=:idea_id

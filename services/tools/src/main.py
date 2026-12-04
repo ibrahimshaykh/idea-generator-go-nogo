@@ -19,7 +19,9 @@ from .storage import ToolStorage
 
 class FetchRequest(Strict):
     url: str = Field(min_length=1, max_length=4096)
-    source: Literal["hn", "hackernews", "github", "reddit", "web"]
+    source: Literal[
+        "hn", "hackernews", "github", "reddit", "web", "api.github.com", "dev.to", "hn.algolia.com", "raw.githubusercontent.com",
+    ]
     run_id: str = Field(pattern=r"^[A-Za-z0-9_-]{1,100}$")
 
 

@@ -16,10 +16,11 @@ return 0
 PAGE = """
 local used = tonumber(redis.call('GET', KEYS[1]) or '0')
 local cost = tonumber(redis.call('GET', KEYS[2]) or '0')
-if used >= tonumber(ARGV[1]) or cost >= tonumber(ARGV[2]) then return 0 end
+if used >= tonumber(ARGV[1]) then return 1 end
+if cost >= tonumber(ARGV[2]) then return 2 end
 redis.call('INCR', KEYS[1])
 redis.call('EXPIRE', KEYS[1], 86400)
-return 1
+return 0
 """
 
 
@@ -42,11 +43,12 @@ class ToolStorage:
     async def take(self, host: str, rate: int) -> int:
         return cast(int, await self.redis.eval(TOKEN_BUCKET, 1, f"v1:rl:fetch:{host}:0", rate))
 
-    async def page(self, run_id: str, policy: dict) -> bool:
+    async def page(self, run_id: str, policy: dict) -> str | None:
         kind = await self.redis.hget(f"v1:run:{run_id}", "kind")
         mode = "discover" if kind == "discover" else "validate"
         limits = policy[mode]
-        return bool(await self.redis.eval(
+        outcome = cast(int, await self.redis.eval(
             PAGE, 2, f"v1:budget:{run_id}:pages", f"v1:budget:{run_id}:cost_micro_usd",
             limits["max_pages"], round(limits["max_cost_usd"] * 1_000_000),
         ))
+        return (None, "pages", "cost")[outcome]

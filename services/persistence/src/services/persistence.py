@@ -78,8 +78,8 @@ class Persistence:
         rows = self.postgres.ideas(user_id, after, limit + 1)
         return {"items": rows[:limit], "next": rows[limit - 1]["idea_id"] if len(rows) > limit else None}
 
-    def add_version(self, user_id: str, idea_id: str, idea_text: str) -> Row:
-        return required(self.postgres.add_version(user_id, idea_id, idea_text), "Idea")
+    def add_version(self, user_id: str, idea_id: str, idea_text: str, *, reuse_unchanged: bool = False) -> Row:
+        return required(self.postgres.add_version(user_id, idea_id, idea_text, reuse_unchanged=reuse_unchanged), "Idea")
 
     def versions(self, user_id: str, idea_id: str) -> Row:
         return {"versions": required(self.postgres.versions(user_id, idea_id), "Idea")}
