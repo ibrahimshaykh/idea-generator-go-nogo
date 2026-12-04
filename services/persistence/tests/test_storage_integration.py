@@ -100,6 +100,11 @@ def test_postgres_and_redis_round_trip(storage):
         cache.delete(key)
 
     versions_path = f"/ideas/{idea}/versions"
+    same = {"user_id": uid, "text": "Export a CSV.", "reuse_unchanged": True}
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        reused = list(workers.map(lambda _: client.post(versions_path, json=same), range(2)))
+    assert all(result.status_code == 201 and result.json()["version"] == 1 for result in reused)
+    assert client.post(versions_path, json={**same, "user_id": "another_user"}).status_code == 404
     with ThreadPoolExecutor(max_workers=2) as workers:
         results = list(workers.map(lambda n: client.post(versions_path, json={"user_id": uid, "text": f"Version {n}"}), [2, 3]))
     assert all(result.status_code == 201 for result in results)

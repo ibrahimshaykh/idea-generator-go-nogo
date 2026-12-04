@@ -79,7 +79,7 @@ def ideas(user_id: Identifier, store: Store, limit: Annotated[int, Query(ge=1, l
 
 @router.post("/ideas/{idea_id}/versions", status_code=201)
 def add_version(idea_id: Identifier, body: IdeaVersionCreate, store: Store):
-    return store.add_version(body.user_id, idea_id, body.text)
+    return store.add_version(body.user_id, idea_id, body.text, reuse_unchanged=body.reuse_unchanged)
 
 
 @router.get("/ideas/{idea_id}/versions")

@@ -19,6 +19,7 @@ from .transport import BackendError, Backends
 
 LOG = logging.getLogger(__name__)
 CUSTOMER = re.compile(r"\bfor ([^.!?;\n]{2,120})", re.IGNORECASE)
+EVIDENCE_PLATFORMS = ("hackernews", "github", "devto")
 
 
 class BudgetExhausted(Exception):
@@ -171,7 +172,10 @@ class Workflow:
         if previous:
             result = await self.backends.call(
                 "persistence", "POST", f"/ideas/{previous}/versions", run_id=run.run_id,
-                body={"user_id": run.user_id, "text": run.context.get("original_text", run.context["idea"]["text"])},
+                body={
+                    "user_id": run.user_id, "text": run.context.get("original_text", run.context["idea"]["text"]),
+                    "reuse_unchanged": run.kind == "validate",
+                },
             )
         else:
             result = await self.backends.call("persistence", "POST", "/ideas", run_id=run.run_id, body={
@@ -210,6 +214,8 @@ class Workflow:
             await self.emit(run, "error", {"code": "BUDGET_EXCEEDED", "message": f"Run reached its {exc} cap"})
         except (BackendError, KeyError, ValidationError, ValueError, TypeError) as exc:
             over_budget = isinstance(exc, BackendError) and exc.status == 402
+            if over_budget:
+                run.spent, _ = await self.store.reserve(run.parent_id or run.run_id, self.limits(run), {})
             await self.move(run, "budget" if over_budget else "fail")
             code = exc.code if isinstance(exc, BackendError) else "INVALID_AGENT_RESULT"
             message = str(exc) if isinstance(exc, BackendError) else "A workflow input or result was invalid"
@@ -234,18 +240,25 @@ class Workflow:
             raise BackendError(422, "INPUT_BLOCKED", "Input did not pass the safety rail")
         return check.get("text", value)
 
-    async def evidence(self, run: Run) -> list[dict]:
+    async def search_evidence(self, run: Run, k: int, source: str | None = None) -> list[dict]:
+        body = {"query": run.context["idea"]["text"], "k": k, "run_id": run.parent_id or run.run_id}
+        if source is not None:
+            body["filters"] = {"source": [source]}
         try:
-            result = await self.tool(run, "kb", "POST", "/search", body={
-                "query": run.context["idea"]["text"], "k": 12, "run_id": run.parent_id or run.run_id,
-            }, retry=True)
+            result = await self.tool(run, "kb", "POST", "/search", body=body, retry=True)
         except BackendError as exc:
             if exc.status not in {502, 503, 504}:
                 raise
             return []
-        items = []
-        for raw in result["items"]:
+        return result["items"]
+
+    async def add_evidence(self, run: Run, rows: list[dict], items: dict[str, dict], seen: set[str]) -> None:
+        for raw in rows:
             item = evidence_item(raw)
+            evidence_id = item["evidence_id"]
+            if evidence_id in seen:
+                continue
+            seen.add(evidence_id)
             if "critic" in self.backends.urls:
                 rail = await self.tool(run, "critic", "POST", "/guard/content", body={
                     "text": item["quote"], "source_url": item["url"], "evidence_id": item["evidence_id"],
@@ -253,8 +266,19 @@ class Workflow:
                 if not rail["allowed"]:
                     await self.emit(run, "blocked_injection", {"source_url": item["url"], "rule": rail.get("rule", "content")})
                     continue
-            items.append(item)
-        return items
+            items[evidence_id] = item
+
+    async def evidence(self, run: Run) -> list[dict]:
+        rows = await self.search_evidence(run, 12)
+        items: dict[str, dict] = {}
+        seen: set[str] = set()
+        await self.add_evidence(run, rows, items, seen)
+        platforms = {item["source"] for item in items.values()}
+        if rows and (len(platforms) < 2 or len({item["card_id"] for item in items.values()}) < 3):
+            for source in EVIDENCE_PLATFORMS:
+                if source not in platforms:
+                    await self.add_evidence(run, await self.search_evidence(run, 4, source), items, seen)
+        return list(items.values())
 
     async def search_deep(self, run: Run) -> bool:
         if run.context["evidence"] or "scouts" not in self.backends.urls or run.parent_id:
@@ -308,6 +332,7 @@ class Workflow:
                 await self.move(run)
             run.result = await self.tool(run, "persistence", "POST", "/verdicts", body={"user_id": run.user_id, "card": run.result})
             run.context["cache_hit"] = True
+            await self.emit(run, "verdict_ready", {name: run.result[name] for name in ("idea_id", "version", "verdict", "stability")})
             await self.move(run)
             return
         if "evidence" not in run.context:
@@ -364,14 +389,12 @@ class Workflow:
                 return None
             raise
         value = cached["value"]
+        if not isinstance(value, dict) or value.get("idea") != run.context["idea"]:
+            return None
         step = await self.emit(run, "tool_result", {"step_id": len(run.events) + 1, "latency_ms": 0, "cache_hit": True})
         await self.trace(run, "persistence", "decision", "verdict_cache_hit", step=step, cache_hit=True)
-        original = await self.store.load(value["run_id"])
-        if original is not None:
-            for key in ("evaluation", "evidence", "objections"):
-                if key in original.context:
-                    run.context[key] = original.context[key]
-        return value
+        run.context.update(evaluation=value["evaluation"], evidence=value["card"]["evidence"])
+        return value["card"]
 
     def verdict_request(self, run: Run) -> dict:
         return {
@@ -392,10 +415,12 @@ class Workflow:
         card = {**Verdict.model_validate(result).model_dump(mode="json"), "evidence": run.context["evidence"]}
         await self.move(run)
         run.result = await self.tool(run, "persistence", "POST", "/verdicts", body={"user_id": run.user_id, "card": card})
-        versions = card["versions"]
-        key = self.cache_key(run, versions["rubrics"], versions["profile_weights"], versions["engine"])
-        with suppress(BackendError):
-            await self.backends.call("persistence", "PUT", f"/cache/{key}", run_id=run.run_id, body={"value": card, "ttl_s": 604800})
+        if run.kind == "validate":
+            versions = card["versions"]
+            key = self.cache_key(run, versions["rubrics"], versions["profile_weights"], versions["engine"])
+            cached = {"idea": run.context["idea"], "evaluation": run.context["evaluation"], "card": card}
+            with suppress(BackendError):
+                await self.backends.call("persistence", "PUT", f"/cache/{key}", run_id=run.run_id, body={"value": cached, "ttl_s": 604800})
         await self.emit(run, "verdict_ready", {name: card[name] for name in ("idea_id", "version", "verdict", "stability")})
         await self.move(run)
 

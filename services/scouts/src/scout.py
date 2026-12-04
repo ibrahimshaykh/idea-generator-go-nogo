@@ -16,6 +16,10 @@ SOURCES = ("hackernews", "github", "reddit")
 HN = "https://hacker-news.firebaseio.com/v0"
 
 
+class FetchBudgetExceeded(Exception):
+    pass
+
+
 class Circuit:
     def __init__(self, url: str):
         self.redis = Redis.from_url(url, socket_connect_timeout=2, socket_timeout=2)
@@ -58,6 +62,12 @@ class Scout:
         response = await self.client.post(
             f"{self.tools}/fetch", json={"url": url, "source": source, "run_id": run_id}, headers={"X-Run-Id": run_id},
         )
+        if response.status_code == 402:
+            try:
+                message = response.json()["error"]["message"]
+            except (KeyError, TypeError, ValueError):
+                message = "Run reached its fetch budget"
+            raise FetchBudgetExceeded(message)
         response.raise_for_status()
         document = response.json()
         return json.loads(document["text"]), int(document["sanitiser"]["removed"])

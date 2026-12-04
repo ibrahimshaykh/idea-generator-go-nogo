@@ -3,6 +3,9 @@ user_agent: "IdeaValidatorBot/1.0 (university course project; contact via reposi
 domains:
   hacker-news.firebaseio.com: {rate_per_min: 60, robots: not_applicable_official_api}
   api.github.com:             {rate_per_min: 30, robots: not_applicable_official_api}
+  hn.algolia.com:             {rate_per_min: 30, robots: not_applicable_official_api}
+  dev.to:                     {rate_per_min: 30, robots: not_applicable_official_api}
+  raw.githubusercontent.com:  {rate_per_min: 30, robots: enforce}
   api.producthunt.com:        {rate_per_min: 20, robots: not_applicable_official_api}
   oauth.reddit.com:           {rate_per_min: 30, robots: not_applicable_official_api}
   www.ycombinator.com:        {rate_per_min: 6,  robots: enforce}

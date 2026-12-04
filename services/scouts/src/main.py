@@ -14,7 +14,7 @@ from redis.exceptions import RedisError
 
 from schemas.models import Strict
 
-from .scout import SOURCES, Circuit, Scout
+from .scout import SOURCES, Circuit, FetchBudgetExceeded, Scout
 
 
 class ScoutRequest(Strict):
@@ -42,6 +42,14 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="scouts", lifespan=lifespan)
+
+
+@app.exception_handler(FetchBudgetExceeded)
+async def budget_error(request: Request, exc: FetchBudgetExceeded):
+    return JSONResponse({"error": {
+        "code": "BUDGET_EXCEEDED", "message": str(exc),
+        "request_id": request.headers.get("X-Request-Id", ""), "details": {},
+    }}, status_code=402)
 
 
 @app.get("/health")
@@ -76,7 +84,10 @@ async def scout_run(body: ScoutRequest, request: Request):
 
 async def scheduled(source: str) -> int:
     async with running() as scout:
-        result = await scout.run(source, None, f"run_scout_{uuid4().hex}")
+        try:
+            result = await scout.run(source, None, f"run_scout_{uuid4().hex}")
+        except FetchBudgetExceeded as exc:
+            result = {"status": "stopped_budget", "reason": str(exc)}
     print(json.dumps(result))
     return int(result["status"] != "ok")
 

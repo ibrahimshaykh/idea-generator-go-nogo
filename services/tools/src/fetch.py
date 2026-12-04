@@ -20,9 +20,13 @@ OFFICIAL = {
     "hackernews": "hacker-news.firebaseio.com", "hn": "hacker-news.firebaseio.com", "github": "api.github.com",
     "reddit": "oauth.reddit.com",
 }
+INGESTION_HOSTS = {"api.github.com", "dev.to", "hn.algolia.com", "raw.githubusercontent.com"}
 PATHS = {
     "hacker-news.firebaseio.com": r"/v0/(?:item/[0-9]+|topstories|showstories|askstories|newstories)\.json",
     "api.github.com": r"/search/(?:repositories|issues)",
+    "dev.to": r"/api/articles(?:/[0-9]+)?",
+    "hn.algolia.com": r"/api/v1/search",
+    "raw.githubusercontent.com": r"/[a-z0-9-]+/(?!\.{1,2}/)[a-z0-9_.-]+/HEAD/README\.md",
     "oauth.reddit.com": r"/r/(?:SideProject|startups|EntrepreneurRideAlong)/(?:search|new|hot)\.json",
 }
 
@@ -68,7 +72,8 @@ class ToolFetch:
             valid = parts.scheme == "https" and parts.port in (None, 443) and parts.username is None and parts.password is None
         except ValueError:
             valid, host = False, None
-        if not valid or not host or host not in self.domains or (source != "web" and OFFICIAL.get(source) != host):
+        matches_connector = source == "web" or OFFICIAL.get(source) == host or (source == host and host in INGESTION_HOSTS)
+        if not valid or not host or host not in self.domains or not matches_connector:
             raise FetchError(403, "DOMAIN_NOT_ALLOWED", "URL is outside the HTTPS connector allow-list")
         if host in PATHS and not re.fullmatch(PATHS[host], parts.path, re.I):
             raise FetchError(403, "DOMAIN_NOT_ALLOWED", "URL path is outside the public connector")
@@ -159,8 +164,8 @@ class ToolFetch:
         attempts = 1 + max(0, min(2, self.policy.get("retries", {}).get("max", 2)))
         for attempt in range(attempts):
             robots = await self.robots(url, host)
-            if not await self.store.page(run_id, self.policy):
-                raise FetchError(402, "BUDGET_EXCEEDED", "Run has reached its page cap")
+            if cap := await self.store.page(run_id, self.policy):
+                raise FetchError(402, "BUDGET_EXCEEDED", f"Run reached its {cap} cap")
             try:
                 response = await self.download(url, host)
             except FetchError as exc:
