@@ -327,12 +327,12 @@ class Workflow:
             await self.move(run)
         cached = await self.cached_verdict(run)
         if cached is not None:
-            run.result = {**cached, "run_id": run.run_id}
             while run.phase != "card":
                 await self.move(run)
-            run.result = await self.tool(run, "persistence", "POST", "/verdicts", body={"user_id": run.user_id, "card": run.result})
+            card = {**cached, "run_id": run.run_id}
+            run.result = await self.tool(run, "persistence", "POST", "/verdicts", body={"user_id": run.user_id, "card": card})
             run.context["cache_hit"] = True
-            await self.emit(run, "verdict_ready", {name: run.result[name] for name in ("idea_id", "version", "verdict", "stability")})
+            await self.emit(run, "verdict_ready", {name: card[name] for name in ("idea_id", "version", "verdict", "stability")})
             await self.move(run)
             return
         if "evidence" not in run.context:
