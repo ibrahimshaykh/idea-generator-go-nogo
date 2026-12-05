@@ -1,25 +1,17 @@
 # Training on a free Colab T4
 
-The repository is private, so upload a zip instead of cloning with a token.
+Open [colab_train.ipynb in Colab](https://colab.research.google.com/github/ibrahimshaykh/idea-generator-go-nogo/blob/ibrahim/colab-training/jobs/finetune/colab_train.ipynb).
+After this branch is merged, replace the branch name in the link and in the first cell with `main`.
 
-1. Locally: `git archive -o repo.zip HEAD`
-2. In Colab choose Runtime, Change runtime type, T4 GPU. Upload `repo.zip`.
-3. Run these cells:
+The notebook trains the model, compares it with the base model and the rule baseline, exports a q8_0 GGUF (the scorer loads GGUF
+through `llama-cpp-python`; q8_0 also fits the 2 GB limit of a release asset), and writes the SHA-256 of the zip.
 
-```
-!unzip -q repo.zip -d repo
-%cd repo
-!pip install -q -U transformers peft trl datasets bitsandbytes accelerate pyyaml pydantic
-!python jobs/finetune/train.py --dry-run
-!python jobs/finetune/train.py --config jobs/finetune/config/qlora.yaml
-!pip freeze | grep -iE "^(torch|transformers|peft|trl|datasets|bitsandbytes|accelerate)=="
-!MODEL_PATH=models/scorer-lora-v1/merged python eval/finetune/evaluate.py
-!cd models/scorer-lora-v1 && zip -qr ../../scorer-lora-v1.zip merged && sha256sum ../../scorer-lora-v1.zip
-```
+Afterwards:
 
-4. Download `scorer-lora-v1.zip`, `jobs/finetune/RUNS.md` and `eval/finetune/RESULTS.md`.
-5. Publish the zip as release asset `scorer-lora-v1`. Write the SHA-256 to `jobs/finetune/MODEL_SHA256`. Never commit the weights.
-6. Record the printed library versions in `RUNS.md`.
+1. Commit `jobs/finetune/MODEL_SHA256`, `jobs/finetune/RUNS.md` and `eval/finetune/RESULTS.md` from `results.zip`.
+2. Put the library versions from `versions.txt` into `RUNS.md`.
+3. Set `MODEL_URL` and `MODEL_SHA256` in `k8s/job-model-import.yaml`. Never commit the weights.
+
+The comparison uses the hand-checked labels only when at least 60 exist; otherwise it states that the labels are drafts.
 
 This procedure has not been run yet. Library versions are not pinned, so expect to adjust an argument name if `trl` has changed.
-Hand-check the labels first (`data/review_queue.md`), then add `--checked-only` to the evaluation.
