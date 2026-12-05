@@ -1,5 +1,5 @@
 # OWNER: ibrahim. Downloads the merged scorer model (release asset `scorer-lora-v1`) into the `models` volume and verifies its checksum.
-# Run once per model version, after training: replace MODEL_URL and MODEL_SHA256 (jobs/finetune/MODEL_SHA256).
+# Run once per model version. For a new model, update MODEL_URL and MODEL_SHA256 (jobs/finetune/MODEL_SHA256).
 # Needs from Stream B (docs/handover/ibrahim/REQUESTS.md): the `models` PVC and an egress rule for this Job.
 apiVersion: batch/v1
 kind: Job
@@ -29,8 +29,8 @@ spec:
               mv scorer-lora-v1.zip.part scorer-lora-v1.zip
               unzip -o -q scorer-lora-v1.zip
           env:
-            - {name: MODEL_URL, value: REPLACE_WITH_RELEASE_ASSET_URL}
-            - {name: MODEL_SHA256, value: REPLACE_WITH_SHA256}
+            - {name: MODEL_URL, value: "https://github.com/ibrahimshaykh/idea-generator-go-nogo/releases/download/scorer-lora-v1/scorer-lora-v1.zip"}
+            - {name: MODEL_SHA256, value: "6b14622b124040e0d6d11dc011e9e13b4f64d40a5023a00d28ef9fc820794ad6"}
           resources:
             requests: {cpu: 100m, memory: 64Mi}
             limits:   {cpu: 500m, memory: 256Mi}

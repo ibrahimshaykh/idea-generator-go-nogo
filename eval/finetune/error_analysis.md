@@ -1,6 +1,6 @@
 # Where fine-tuning did not help (harness/14)
 
-Run of 2026-12-05 (`jobs/finetune/RUNS.md`). Cases were collected by `eval/finetune/failures.py` on the held-out test split:
+First run of 2026-12-05 (`jobs/finetune/RUNS.md`); its weights were lost, so these are not outputs of the published model. Cases were collected by `eval/finetune/failures.py` on the held-out test split:
 the first three of each kind in file order, so they are examples and not a random sample. **The labels are drafts from
 `rules@v1`, not human judgements.** No invalid output turned up among the examples walked.
 
