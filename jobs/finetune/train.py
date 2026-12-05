@@ -104,7 +104,7 @@ def train(config: dict[str, Any], directory: Path = DATA) -> None:  # pragma: no
     from trl import SFTConfig, SFTTrainer
 
     t, q, lora = config["train"], config["quantization"], config["lora"]
-    bf16 = torch.cuda.is_bf16_supported()  # a free-tier T4 has no bf16: fall back to fp16
+    bf16 = torch.cuda.get_device_capability()[0] >= 8  # a T4 (7.5) claims bf16 support but cannot run it
     tokenizer = AutoTokenizer.from_pretrained(config["base_model"])
     model = AutoModelForCausalLM.from_pretrained(
         config["base_model"],
