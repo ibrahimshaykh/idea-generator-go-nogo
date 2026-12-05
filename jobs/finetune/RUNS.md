@@ -3,7 +3,7 @@
 Every real run appends an entry below (`train.py` does it): base model and seed, LoRA rank, alpha and dropout, learning rate, epochs, batch size and gradient
 accumulation, the example counts per split, and the SHA-256 of the dataset files. The report quotes these values, so they are recorded by the script and never typed by hand.
 
-One run exists (below). The hand-checked evaluation set is still missing, so its comparison uses draft labels. Status of the prerequisites:
+Two runs exist (below). The published model is the second one, and it has no comparison yet. The hand-checked evaluation set is still missing, so its comparison uses draft labels. Status of the prerequisites:
 
 | Prerequisite | Status |
 |---|---|
@@ -11,7 +11,8 @@ One run exists (below). The hand-checked evaluation set is still missing, so its
 | At least 60 examples checked by hand | **pending a human** (0 of 60; queue of 90 prepared) |
 | `python jobs/finetune/train.py --dry-run` plan | done (settings, token budget, dataset hashes) |
 | Training run, merged weights, SHA-256 of the exported zip (`MODEL_SHA256`) | done (Colab T4, 2026-12-05) |
-| Release asset `scorer-lora-v1` | not published yet |
+| Release asset `scorer-lora-v1` | published (second run), asset digest matches `MODEL_SHA256` |
+| Base vs fine-tuned comparison of the published model | **not done** |
 
 ## Run 2026-12-05 09:56 UTC: trained
 
@@ -24,3 +25,13 @@ One run exists (below). The hand-checked evaluation set is still missing, so its
 - early stopping ended the run at step 200 of 300; validation loss was 1.749 (step 50), 2.538 (step 100), 2.887 (step 150), 3.043 (step 200),
   so the saved model is the step-50 checkpoint (about half an epoch) and later steps overfitted
 - export: GGUF q8_0, zip of 1,646,572,892 bytes
+- the weights of this run were lost when the Colab runtime disconnected before they were saved; only its result files survive
+
+## Run 2026-12-05, exported 13:49 UTC: trained and published (entry typed from the notebook output)
+
+- same notebook settings, seed and dataset as the run above
+- library versions: accelerate==1.16.0, bitsandbytes==0.50.2, datasets==5.2.0, peft==0.22.0, torch==2.14.1+cu130, transformers==5.26.0, trl==1.19.0
+- early stopping ended the run at step 200; validation loss was 1.749 (step 50) and 2.56 (step 100), train loss 0.6189, so this run overfitted too
+- export: GGUF q8_0, zip of 1,646,572,892 bytes, SHA-256 in `MODEL_SHA256`
+- release asset: `scorer-lora-v1/scorer-lora-v1.zip`
+- comparison: **not recorded**. The runtime disconnected at about 14:59 UTC while the fine-tuned model was being evaluated
