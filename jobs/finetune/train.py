@@ -160,6 +160,10 @@ def train(config: dict[str, Any], directory: Path = DATA) -> None:  # pragma: no
         processing_class=tokenizer,
         callbacks=[EarlyStoppingCallback(early_stopping_patience=t["early_stopping_patience"])],
     )
+    if not bf16:  # trl casts the LoRA weights of a 4-bit model to bf16; the fp16 gradient scaler needs them in fp32
+        for p in trainer.model.parameters():
+            if p.requires_grad:
+                p.data = p.data.float()
     trainer.train()
     trainer.save_model(str(out))
     # merge into a fresh full-precision base: merging into the 4-bit weights would lose precision
