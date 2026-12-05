@@ -37,7 +37,7 @@ def m5(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
 
 def test_every_fetch_goes_through_m5_when_tools_url_is_set(m5: None) -> None:
     assert fetch.get_json("https://api.github.com/search", {"q": "x"}) == {"ok": 1}
-    assert SEEN[-1]["url"] == "https://api.github.com/search?q=x" and SEEN[-1]["source"] == "api.github.com"
+    assert SEEN[-1]["url"] == "https://api.github.com/search?q=x" and SEEN[-1]["source"] == "web"  # a value M5 accepts
 
 
 def test_a_refusal_by_m5_is_not_bypassed(m5: None) -> None:

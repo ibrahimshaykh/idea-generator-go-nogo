@@ -101,9 +101,13 @@ def _risk(f: dict[str, Any]) -> tuple[int, str] | None:
 
 def _learning(f: dict[str, Any]) -> tuple[int, str] | None:
     interest, skill, cv = _n(f, "interest_overlap_ratio"), _n(f, "skill_overlap_ratio"), _n(f, "cv_value")
-    if interest is None:
+    if interest is None and skill is None:  # rubric: abstain only when neither can be cited
         return None
     cv = cv if cv is not None else 0.5
+    if interest is None:
+        if skill is not None and skill >= 0.8 and cv < 0.8:
+            return 2, "mostly repeats skills the student already has (no interests stated)"
+        return 3, "a solid general skill with moderate or better CV value (no interests stated)"
     if interest >= 0.8 and cv >= 0.8:
         return 5, f"covers {interest:.0%} of the wanted skills and is strong CV material"
     if interest >= 0.6:

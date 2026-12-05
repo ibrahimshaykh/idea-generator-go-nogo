@@ -164,3 +164,10 @@ def test_abstention_must_carry_no_score_and_no_ids() -> None:
         json.dumps({"score": 3, "confidence": 0.0, "evidence_ids": [], "reason": "x", "abstained": True}), set(IDS)
     )
     assert bad is None and code == "abstained_with_content"
+
+
+def test_learning_without_interests_is_judged_from_skills() -> None:
+    repeats = run("learning", {"interest_overlap_ratio": None, "skill_overlap_ratio": 1.0, "cv_value": 0.6})
+    new_skill = run("learning", {"interest_overlap_ratio": None, "skill_overlap_ratio": 0.3, "cv_value": 0.7})
+    assert (repeats["score"], new_skill["score"]) == (2.0, 3.0)
+    assert run("learning", {"interest_overlap_ratio": None, "skill_overlap_ratio": None, "cv_value": 0.6})["abstained"]

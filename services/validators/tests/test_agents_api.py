@@ -179,7 +179,8 @@ def test_learning_reflects_the_students_interests() -> None:
     keen = by_dim(run())["learning"]
     bored = by_dim(run(profile={**PROFILE, "interests": ["quantum physics"]}))["learning"]
     assert keen["score"] > bored["score"]
-    assert by_dim(run(profile={**PROFILE, "interests": []}))["learning"]["abstained"] is True
+    # rubric learning@v1 abstains only when neither skills nor interests can be cited
+    assert by_dim(run(profile={**PROFILE, "interests": []}))["learning"]["abstained"] is False
 
 
 def test_preset_evidence_skips_the_kb_search() -> None:

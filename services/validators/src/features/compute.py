@@ -7,6 +7,7 @@ computed is `None`, and the scorer then abstains."""
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from statistics import median
 from typing import Any
@@ -151,9 +152,23 @@ def competition_features(idea: dict[str, Any], cards: list[dict[str, Any]]) -> d
     }
 
 
+def stated_features(idea: dict[str, Any]) -> list[str]:
+    """The listed core features, or, for an idea typed as prose, the clauses of its description (two to eight, two words or more).
+    A one-clause description states no separate features, so the gap stays unknown.
+
+    Used only for the gap measure. The effort estimate keeps its own default, so a long description does not inflate the hours.
+    """
+    listed = [str(f) for f in (idea.get("core_features") or [])]
+    if listed:
+        return listed
+    clauses = re.split(r"[.;,\n]|\band\b", str(idea.get("text") or ""))
+    found = [c.strip() for c in clauses if len(tokens(c)) >= 2][:8]
+    return found if len(found) >= 2 else []
+
+
 def differentiation_features(idea: dict[str, Any], cards: list[dict[str, Any]]) -> dict[str, Any]:
     found = competitors(idea, cards)
-    wanted = [tokens(f) for f in (idea.get("core_features") or []) if tokens(f)]
+    wanted = [tokens(f) for f in stated_features(idea) if tokens(f)]
     if not found or not wanted:
         # no comparable card means nothing to differentiate from (a wide-open gap); no stated features means we cannot judge the gap
         return {
@@ -213,7 +228,7 @@ def learning_features(idea: dict[str, Any], profile: dict[str, Any]) -> dict[str
     est = effort.estimate([str(f) for f in (idea.get("core_features") or [])])
     interests = [tokens(i) for i in profile.get("interests", []) if tokens(i)]
     idea_tokens = tokens(idea_text(idea))
-    required = list(est["skills"])  # type: ignore[call-overload]
+    required = list(est["skills"]) or effort.skills_in(idea_text(idea))  # type: ignore[call-overload]
     cv = 0.5 + sum(WANTED_SKILL_AREAS.get(s, 0.0) for s in required) + (0.1 if profile.get("goal") == "portfolio" else 0.0)
     return {
         "interest_overlap_ratio": round(sum(1 for i in interests if coverage(i, idea_tokens) >= 0.5) / len(interests), 4)
