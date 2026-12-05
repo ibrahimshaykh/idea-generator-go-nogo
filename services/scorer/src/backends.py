@@ -111,6 +111,10 @@ class Scorer:
             return {**base, **rules.score(dimension, {}, []), "model": "n/a"}
         if self.mode == "rules":
             return {**base, **rules.score(dimension, features or {}, ids)}
+        if features is not None:  # the fine-tuned model scores even without the needed features (eval/finetune/error_analysis.md)
+            gate = rules.score(dimension, features, ids)
+            if gate.get("abstained"):
+                return {**base, **gate, "model": "n/a"}
 
         supplied = set(ids)
         attempts: list[tuple[str, Backend | None, bool]] = [

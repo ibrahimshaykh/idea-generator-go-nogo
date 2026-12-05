@@ -192,3 +192,11 @@ def test_scorer_source_contains_no_verdict_vocabulary() -> None:
             if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docstrings and node.value in forbidden:
                 hits.append(f"{path.name}:{node.lineno} {node.value!r}")
     assert hits == []
+
+
+def test_model_is_not_asked_when_the_needed_features_are_missing() -> None:
+    local = Fake("scorer-lora@v1", GOOD)
+    out = Scorer("model", local).score(
+        "differentiation", "differentiation@v1", "idea", evidence("card_8f21#c2"), {"n_competitors_compared": 0}
+    )
+    assert out["abstained"] is True and out["score"] is None and local.calls == 0
