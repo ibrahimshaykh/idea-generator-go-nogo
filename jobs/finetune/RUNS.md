@@ -3,12 +3,24 @@
 Every real run appends an entry below (`train.py` does it): base model and seed, LoRA rank, alpha and dropout, learning rate, epochs, batch size and gradient
 accumulation, the example counts per split, and the SHA-256 of the dataset files. The report quotes these values, so they are recorded by the script and never typed by hand.
 
-**No run has been made yet.** Training needs a GPU session (a free Colab or Kaggle T4 is enough for a 1.5B model with QLoRA) and a hand-checked evaluation set (the
-review queue in `data/review_queue.md` needs at least 60 human-checked examples first). Status of the prerequisites:
+One run exists (below). The hand-checked evaluation set is still missing, so its comparison uses draft labels. Status of the prerequisites:
 
 | Prerequisite | Status |
 |---|---|
 | Dataset of at least 300 examples, split by idea, zero overlap with `eval/labelled` | done (`python jobs/finetune/audit_leakage.py`) |
 | At least 60 examples checked by hand | **pending a human** (0 of 60; queue of 90 prepared) |
 | `python jobs/finetune/train.py --dry-run` plan | done (settings, token budget, dataset hashes) |
-| Training run, merged weights, release asset `scorer-lora-v1` and its SHA-256 | not done (needs the GPU session) |
+| Training run, merged weights, SHA-256 of the exported zip (`MODEL_SHA256`) | done (Colab T4, 2026-12-05) |
+| Release asset `scorer-lora-v1` | not published yet |
+
+## Run 2026-12-05 09:56 UTC: trained
+
+- base model: `Qwen/Qwen2.5-1.5B-Instruct`, seed 42
+- LoRA rank 16, alpha 32, dropout 0.05
+- learning rate 0.0002, epochs 3, batch size 4 x grad-accum 4
+- examples: 1595 train / 233 validation (by idea) / 491 held-out test
+- dataset sha256: train `8adc0b1a2477f4ae...`, test `0e964b06d1a01eb4...`
+- library versions: accelerate==1.16.0, bitsandbytes==0.50.2, datasets==5.2.0, peft==0.22.0, torch==2.14.1+cu130, transformers==5.26.0, trl==1.19.0
+- early stopping ended the run at step 200 of 300; validation loss was 1.749 (step 50), 2.538 (step 100), 2.887 (step 150), 3.043 (step 200),
+  so the saved model is the step-50 checkpoint (about half an epoch) and later steps overfitted
+- export: GGUF q8_0, zip of 1,646,572,892 bytes
