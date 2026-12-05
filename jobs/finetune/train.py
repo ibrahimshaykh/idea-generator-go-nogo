@@ -132,7 +132,9 @@ def train(config: dict[str, Any], directory: Path = DATA) -> None:  # pragma: no
         learning_rate=t["learning_rate"],
         lr_scheduler_type=t["lr_scheduler"],
         # a step count, not warmup_ratio: transformers 5 removed the ratio argument
-        warmup_steps=int(t["warmup_ratio"] * t["epochs"] * len(train_rows) / (t["per_device_batch_size"] * t["gradient_accumulation_steps"])),
+        warmup_steps=int(
+            t["warmup_ratio"] * t["epochs"] * len(train_rows) / (t["per_device_batch_size"] * t["gradient_accumulation_steps"])
+        ),
         max_length=t["max_seq_length"],
         eval_strategy="steps",
         eval_steps=t["eval_steps"],
