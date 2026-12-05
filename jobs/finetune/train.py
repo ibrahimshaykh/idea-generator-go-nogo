@@ -113,6 +113,7 @@ def train(config: dict[str, Any], directory: Path = DATA) -> None:  # pragma: no
             bnb_4bit_quant_type=q["bnb_4bit_quant_type"],
             bnb_4bit_compute_dtype=getattr(torch, q["bnb_4bit_compute_dtype"]) if bf16 else torch.float16,
         ),
+        torch_dtype=torch.bfloat16 if bf16 else torch.float16,
         device_map="auto",
     )
     rows = [json.loads(x) for x in (directory / "train.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
