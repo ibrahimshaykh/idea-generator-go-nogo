@@ -159,13 +159,13 @@ def render(results: dict[str, dict[str, Any] | None], basis: str, checked: int) 
         "|---|" + "---|" * len(names),
     ]
     for label, key in rows:
-        lines.append(f"| {label} | " + " | ".join(fmt(results[n][key]) if results[n] else "not run" for n in names) + " |")
+        cells = ["not run" if not results[n] else "n/a" if results[n][key] is None else str(results[n][key]) for n in names]
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
     lines += [
         "",
-        "`rules@v1` is the deterministic baseline. The base and fine-tuned columns need the GPU training session",
-        "(see `jobs/finetune/RUNS.md`) and the hosted column needs `HOSTED_API_KEY` and `HOSTED_MODEL_NAME`.",
-        "**A case where fine-tuning did not help is required here once the fine-tuned model exists**",
-        "(`eval/finetune/error_analysis.md`); none can be claimed before that.",
+        "`rules@v1` is the deterministic baseline. **not run** means the backend was not available (base and fine-tuned need a GPU",
+        "session, see `jobs/finetune/RUNS.md`; hosted needs `HOSTED_API_KEY` and `HOSTED_MODEL_NAME`). **n/a** means the backend ran",
+        "but gave no answer the metric could use. Cases where fine-tuning did not help are in `eval/finetune/error_analysis.md`.",
         "",
     ]
     return chr(10).join(lines)
