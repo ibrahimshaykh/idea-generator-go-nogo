@@ -8,7 +8,7 @@ Two runs exist (below). The published model is the second one, and it has no com
 | Prerequisite | Status |
 |---|---|
 | Dataset of at least 300 examples, split by idea, zero overlap with `eval/labelled` | done (`python jobs/finetune/audit_leakage.py`) |
-| At least 60 examples checked by hand | **pending a human** (0 of 60; queue of 90 prepared) |
+| At least 60 examples checked by hand | done: 60 of 60 in the test split (`jobs/finetune/data/meta.jsonl`; `audit_leakage.py` reports `hand_check_done: true`) |
 | `python jobs/finetune/train.py --dry-run` plan | done (settings, token budget, dataset hashes) |
 | Training run, merged weights, SHA-256 of the exported zip (`MODEL_SHA256`) | done (Colab T4, 2026-12-05) |
 | Release asset `scorer-lora-v1` | published (second run), asset digest matches `MODEL_SHA256` |
@@ -25,6 +25,7 @@ Two runs exist (below). The published model is the second one, and it has no com
 - early stopping ended the run at step 200 of 300; validation loss was 1.749 (step 50), 2.538 (step 100), 2.887 (step 150), 3.043 (step 200),
   so the saved model is the step-50 checkpoint (about half an epoch) and later steps overfitted
 - export: GGUF q8_0, zip of 1,646,572,892 bytes
+- the test file was regenerated afterwards when the 60 hand-checked labels were merged (test sha256 now `42c643baf78ba750...`); the train file is unchanged (`8adc0b1a2477f4ae...`), so both runs trained on the same data. This run's numbers used the old draft-label test file
 - the weights of this run were lost when the Colab runtime disconnected before they were saved; only its result files survive
 
 ## Run 2026-12-05, exported 13:49 UTC: trained and published (entry typed from the notebook output)
