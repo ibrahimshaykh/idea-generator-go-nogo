@@ -59,7 +59,10 @@ def test_invalid_json_fabricated_ids_and_crashes_are_counted_not_fatal() -> None
 
 
 def test_the_rule_baseline_reproduces_its_own_draft_labels_on_the_committed_test_split() -> None:
-    examples = ev.load_examples(checked_only=False)
+    # Hand-checked rows carry human labels, which the rule baseline does not reproduce; only the draft-labelled rows qualify.
+    meta = [json.loads(x) for x in (ev.DATA / "meta.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    flags = [m["checked"] for m in meta if m["split"] == "test"]
+    examples = [row for row, checked in zip(ev.load_examples(checked_only=False), flags) if not checked]
     out = ev.evaluate(ev.rules_generator(), examples)
     assert len(examples) > 100 and out["valid_json_rate"] == 1.0 and out["real_evidence_id_share"] == 1.0
     assert out["mae"] == 0.0 and out["within_1"] == 1.0  # by construction: it generated these labels
