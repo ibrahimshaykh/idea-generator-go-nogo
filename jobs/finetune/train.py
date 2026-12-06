@@ -104,7 +104,7 @@ def train(config: dict[str, Any], directory: Path = DATA) -> None:  # pragma: no
     from trl import SFTConfig, SFTTrainer
 
     t, q, lora = config["train"], config["quantization"], config["lora"]
-    bf16 = torch.cuda.is_bf16_supported()  # a free-tier T4 has no bf16: fall back to fp16
+    bf16 = torch.cuda.get_device_capability()[0] >= 8  # a T4 (7.5) claims bf16 support but cannot run it
     tokenizer = AutoTokenizer.from_pretrained(config["base_model"])
     model = AutoModelForCausalLM.from_pretrained(
         config["base_model"],
@@ -113,6 +113,7 @@ def train(config: dict[str, Any], directory: Path = DATA) -> None:  # pragma: no
             bnb_4bit_quant_type=q["bnb_4bit_quant_type"],
             bnb_4bit_compute_dtype=getattr(torch, q["bnb_4bit_compute_dtype"]) if bf16 else torch.float16,
         ),
+        torch_dtype=torch.bfloat16 if bf16 else torch.float16,
         device_map="auto",
     )
     rows = [json.loads(x) for x in (directory / "train.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
@@ -130,7 +131,10 @@ def train(config: dict[str, Any], directory: Path = DATA) -> None:  # pragma: no
         gradient_accumulation_steps=t["gradient_accumulation_steps"],
         learning_rate=t["learning_rate"],
         lr_scheduler_type=t["lr_scheduler"],
-        warmup_ratio=t["warmup_ratio"],
+        # a step count, not warmup_ratio: transformers 5 removed the ratio argument
+        warmup_steps=int(
+            t["warmup_ratio"] * t["epochs"] * len(train_rows) / (t["per_device_batch_size"] * t["gradient_accumulation_steps"])
+        ),
         max_length=t["max_seq_length"],
         eval_strategy="steps",
         eval_steps=t["eval_steps"],
@@ -158,6 +162,10 @@ def train(config: dict[str, Any], directory: Path = DATA) -> None:  # pragma: no
         processing_class=tokenizer,
         callbacks=[EarlyStoppingCallback(early_stopping_patience=t["early_stopping_patience"])],
     )
+    if not bf16:  # trl casts the LoRA weights of a 4-bit model to bf16; the fp16 gradient scaler needs them in fp32
+        for p in trainer.model.parameters():
+            if p.requires_grad:
+                p.data = p.data.float()
     trainer.train()
     trainer.save_model(str(out))
     # merge into a fresh full-precision base: merging into the 4-bit weights would lose precision

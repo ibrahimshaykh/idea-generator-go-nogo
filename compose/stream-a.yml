@@ -5,6 +5,7 @@ services:
     build: {context: .., dockerfile: services/kb/Dockerfile}
     image: kb:dev
     ports: ["8020:8020"]
+    environment: {SNAPSHOT_DIR: "/app/data/snapshot"}
   scorer:
     build: {context: .., dockerfile: services/scorer/Dockerfile}
     image: scorer:dev
