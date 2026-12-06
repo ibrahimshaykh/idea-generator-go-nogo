@@ -7,7 +7,7 @@ Fill the empty cells at submission. It must match git history: run `bash scripts
 | Modules owned | M6, M6i, M7, M9, M10, M10t, M11, rubrics | M1, M2, M3, M4, M5, M8, M12, M13, M14 |
 | Commits on `main` (git, 2026-12-01 to 2026-12-05) | 40 (plus 2 by the second identity `ibrahimshaykh`) | 12 |
 | Distinct files touched (git) | 410 | 133 |
-| Pull requests authored / reviewed | authored: ___ / reviewed: ___ (fill from GitHub: `gh pr list --state merged`) | authored: ___ / reviewed: ___ |
+| Pull requests authored (merged) / reviewed on GitHub | authored: 10 (9 merged) / reviewed: 0 | authored: 16 (10 merged) / reviewed: 0 |
 | Approximate hours (own estimate) | ___ | ___ |
 | Signature | | |
 
@@ -18,3 +18,5 @@ Note: commit counts above were read from `git log origin/main` on 2026-12-06 and
 
 Declaration: we confirm this table matches the repository history and that each of us can explain the whole system.
 Signed: ____________________ (Ibrahim)   ____________________ (Salman)   Date: __________
+
+PR counts read from the GitHub API on 2026-12-06 (26 pull requests). No GitHub review is recorded for either member yet: each should review the other's open pull requests before the table is signed. Six of Salman's pull requests were opened on 2026-12-06 for the report, labelled-set and screenshot work.
