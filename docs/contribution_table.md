@@ -2,7 +2,7 @@
 
 Fill the empty cells at submission. It must match git history: run `bash scripts/contribution_report.sh` (prints `git shortlog -sne`, files touched per author, merged PRs and PR reviews per member). Hours are each member's honest estimate.
 
-| Area | Member 1: Ibrahim (roll no. ______) | Member 2: Salman (roll no. ______) |
+| Area | Member 1: Ibrahim (roll no. 24I-3093) | Member 2: Salman (roll no. 24I-3106) |
 |---|---|---|
 | Modules owned | M6, M6i, M7, M9, M10, M10t, M11, rubrics | M1, M2, M3, M4, M5, M8, M12, M13, M14 |
 | Commits on `main` (git, 2026-12-01 to 2026-12-05) | 40 (plus 2 by the second identity `ibrahimshaykh`) | 12 |
