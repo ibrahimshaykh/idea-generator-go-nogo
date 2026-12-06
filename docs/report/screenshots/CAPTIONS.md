@@ -4,10 +4,10 @@ Status: **[TBC]** = not captured yet. Existing evidence images are in `docs/hand
 
 | # | File | Caption | Status |
 |---|---|---|---|
-| 01 | 01_protected_main.png | Figure 1. Protected `main` settings and a pull request listing its required checks. | [TBC] |
+| 01 | 01_pr_with_required_checks.png | Figure 1. A pull request (#58) with its 9 CI checks and a requested review from the other member. | captured; the protected-`main` settings page needs admin rights (Ibrahim) [TBC] |
 | 02 | 02_merge_conflict.png | Figure 2. The merge-conflict pull request, conflict shown then resolved. | [TBC] |
-| 03 | 03_actions_green.png | Figure 3. A green GitHub Actions run. | [TBC] |
-| 04 | 04_actions_failing.png | Figure 4. A failing GitHub Actions run on a deliberate failing PR. | [TBC] |
+| 03 | 03_actions_green.png | Figure 3. A green GitHub Actions run: all 8 `pr-checks` jobs pass (PR #56). | captured |
+| 04 | 04_actions_failing.png | Figure 4. A failing GitHub Actions run on a deliberate demo PR (#59, closed unmerged): lint fails on an unused import. | captured |
 | 05 | 05_jenkins_green.png | Figure 5. A green Jenkins run through Build, Push, Deploy and Smoke. | exists (`evidence/05_jenkins_green.png`); repeat on current `main` |
 | 06 | 06_jenkins_failing.png | Figure 6. A failing Jenkins run printing "Pipeline failed, nothing promoted". | exists (`evidence/06_jenkins_failing.png`); repeat on current `main` |
 | 07 | 07_pods_running.png | Figure 7. All pods running in namespace `idea-validator`. | [TBC] |
