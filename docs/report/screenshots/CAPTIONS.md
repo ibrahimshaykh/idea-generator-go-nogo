@@ -23,5 +23,5 @@ Status: **[TBC]** = not captured yet. Existing evidence images are in `docs/hand
 | 17 | 17_trace.png | Figure 17. A run trace. | [TBC] |
 | 18 | 18_dashboard.png | Figure 18. The AgenticOps dashboard. | [TBC] |
 | 19 | 19_drift_report.png | Figure 19. A drift report. | [TBC] |
-| 20 | 20_retrieval.png | Figure 20. Retrieval result: recall@5 and MRR on 31 queries. | [TBC] (`pytest eval/retrieval` output) |
+| 20 | 20_retrieval.png | Figure 20. Retrieval result: recall@5 and MRR on 31 queries. | captured (4 tests pass; baseline recall@5 0.78, MRR 0.92) |
 | 21 | 21_finetune_comparison.png | Figure 21. Fine-tuning comparison of rules, base, fine-tuned and hosted models. | [TBC] (`eval/finetune/RESULTS.md`) |
