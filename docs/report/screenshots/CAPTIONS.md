@@ -8,12 +8,12 @@ Status: **[TBC]** = not captured yet. Existing evidence images are in `docs/hand
 | 02 | 02_merge_conflict.png | Figure 2. The merge-conflict pull request, conflict shown then resolved. | [TBC] |
 | 03 | 03_actions_green.png | Figure 3. A green GitHub Actions run: all 8 `pr-checks` jobs pass (PR #56). | captured |
 | 04 | 04_actions_failing.png | Figure 4. A failing GitHub Actions run on a deliberate demo PR (#59, closed unmerged): lint fails on an unused import. | captured |
-| 05 | 05_jenkins_green.png | Figure 5. A green Jenkins run through Build, Push, Deploy and Smoke. | exists (`evidence/05_jenkins_green.png`); repeat on current `main` |
-| 06 | 06_jenkins_failing.png | Figure 6. A failing Jenkins run printing "Pipeline failed, nothing promoted". | exists (`evidence/06_jenkins_failing.png`); repeat on current `main` |
-| 07 | 07_pods_running.png | Figure 7. All pods running in namespace `idea-validator`. | [TBC] |
-| 08 | 08_rollout.png | Figure 8. Rollout of the gateway deployment. | [TBC] |
-| 09 | 09_rollback.png | Figure 9. Rollback with `kubectl rollout undo` and the revision history. | [TBC] |
-| 10 | 10_networkpolicy.png | Figure 10. NetworkPolicy test: fails from a non-M5 pod, works from M5. | [TBC] |
+| 05 | 05_jenkins_green.png | Figure 5. A green Jenkins run through Build, Push, Deploy and Smoke. | captured (Ibrahim's Jenkins run, 2026-12-03, local container); repeat on current `main` if time allows |
+| 06 | 06_jenkins_failing.png | Figure 6. A failing Jenkins run printing "Pipeline failed, nothing promoted". | captured (same run set, deliberately failing smoke test); repeat on current `main` if time allows |
+| 07 | 07_pods_running.png | Figure 7. All pods running in namespace `idea-validator`. | captured: rendered from the saved `kubectl get pods` output in `docs/handover/ibrahim/evidence/N1_verify.txt` (2026-12-03) |
+| 08 | 08_rollout.png | Figure 8. Rollout of the gateway deployment. | captured: rendered from the saved output in `evidence/N3_rollout.txt` (2026-12-03) |
+| 09 | 09_rollback.png | Figure 9. Rollback with `kubectl rollout undo` and the revision history. | captured: rendered from the saved output in `evidence/N3_rollout.txt` (2026-12-03) |
+| 10 | 10_networkpolicy.png | Figure 10. NetworkPolicy test: fails from a non-M5 pod, works from M5. | captured: rendered from the saved output in `evidence/N2_netpol.txt` (2026-12-03, traceback frames trimmed) |
 | 11 | 11_ui_profile.png | Figure 11. Profile page. | [TBC] |
 | 12 | 12_ui_discover.png | Figure 12. Discover results with verdicts. | [TBC] |
 | 13 | 13_ui_verdict_card.png | Figure 13. Verdict card with gates, scores, evidence links, confidence and stability. | [TBC] |
