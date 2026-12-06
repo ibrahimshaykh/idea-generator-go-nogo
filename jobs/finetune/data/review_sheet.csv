@@ -1,91 +1,91 @@
-example_id,dimension,draft_score,draft_confidence,human_score,human_confidence,checked_by,notes
-idea_04fa2948bf1c:demand_pain:e1,demand_pain,1.0,0.52,,,,
-idea_04fa2948bf1c:demand_pain:e2,demand_pain,2.0,0.59,,,,
-idea_04fa2948bf1c:demand_pain:e3,demand_pain,3.0,0.66,,,,
-idea_04fa2948bf1c:demand_pain:e4,demand_pain,4.0,0.73,,,,
-idea_04fa2948bf1c:demand_pain:e6,demand_pain,5.0,0.87,,,,
-idea_14f4a56de961:demand_pain:none,demand_pain,abstain,0.0,,,,
-idea_1068096c388c:demand_pain:e1,demand_pain,1.0,0.52,,,,
-idea_1068096c388c:demand_pain:e2,demand_pain,2.0,0.59,,,,
-idea_1068096c388c:demand_pain:e6,demand_pain,3.0,0.87,,,,
-idea_14f4a56de961:demand_pain:e6,demand_pain,4.0,0.87,,,,
-idea_849e3c2e31e6:demand_pain:e4,demand_pain,5.0,0.73,,,,
-idea_2c482b63de0d:demand_pain:none,demand_pain,abstain,0.0,,,,
-idea_14f4a56de961:demand_pain:e1,demand_pain,1.0,0.52,,,,
-idea_343c8885b70f:demand_pain:e2,demand_pain,2.0,0.59,,,,
-idea_1068096c388c:demand_pain:e4,demand_pain,3.0,0.73,,,,
-idea_a5d406dab379:competition:e12,competition,2.0,0.87,,,,
-idea_a5d406dab379:competition:e6,competition,3.0,0.87,,,,
-idea_04fa2948bf1c:competition:e12,competition,4.0,0.87,,,,
-idea_04fa2948bf1c:competition:e6,competition,5.0,0.87,,,,
-idea_1068096c388c:competition:none,competition,abstain,0.0,,,,
-idea_a5d406dab379:competition:e3,competition,3.0,0.87,,,,
-idea_343c8885b70f:competition:e12,competition,4.0,0.87,,,,
-idea_04fa2948bf1c:competition:e3,competition,5.0,0.87,,,,
-idea_2c482b63de0d:competition:none,competition,abstain,0.0,,,,
-idea_ee23d69381fb:competition:e12,competition,3.0,0.87,,,,
-idea_343c8885b70f:competition:e6,competition,4.0,0.87,,,,
-idea_04fa2948bf1c:competition:e1,competition,5.0,0.87,,,,
-idea_343c8885b70f:competition:none,competition,abstain,0.0,,,,
-idea_343c8885b70f:competition:e3,competition,4.0,0.87,,,,
-idea_1068096c388c:competition:e12,competition,5.0,0.87,,,,
-idea_a5d406dab379:differentiation:e12,differentiation,0.0,0.87,,,,
-idea_fba238c663b3:differentiation:e12,differentiation,3.0,0.87,,,,
-idea_04fa2948bf1c:differentiation:e12,differentiation,5.0,0.87,,,,
-idea_04fa2948bf1c:differentiation:none,differentiation,abstain,0.0,,,,
-idea_a5d406dab379:differentiation:e6,differentiation,0.0,0.87,,,,
-idea_fba238c663b3:differentiation:e6,differentiation,3.0,0.87,,,,
-idea_04fa2948bf1c:differentiation:e6,differentiation,5.0,0.87,,,,
-idea_1068096c388c:differentiation:none,differentiation,abstain,0.0,,,,
-idea_a5d406dab379:differentiation:e2,differentiation,0.0,0.87,,,,
-idea_fba238c663b3:differentiation:e2,differentiation,3.0,0.87,,,,
-idea_04fa2948bf1c:differentiation:e2,differentiation,5.0,0.87,,,,
-idea_2c482b63de0d:differentiation:none,differentiation,abstain,0.0,,,,
-idea_ab3eea6d7541:differentiation:e12,differentiation,0.0,0.87,,,,
-idea_04fa2948bf1c:differentiation:e0,differentiation,5.0,0.87,,,,
-idea_343c8885b70f:differentiation:e12,differentiation,abstain,0.0,,,,
-idea_7d2450ad175c:feasibility:p5,feasibility,0.0,0.87,,,,
-idea_04fa2948bf1c:feasibility:p5,feasibility,1.0,0.87,,,,
-idea_1068096c388c:feasibility:p1,feasibility,2.0,0.87,,,,
-idea_7d2450ad175c:feasibility:p1,feasibility,3.0,0.87,,,,
-idea_1068096c388c:feasibility:p5,feasibility,4.0,0.87,,,,
-idea_04fa2948bf1c:feasibility:p0,feasibility,5.0,0.87,,,,
-idea_04fa2948bf1c:feasibility:none,feasibility,abstain,0.0,,,,
-idea_a5d406dab379:feasibility:p5,feasibility,0.0,0.87,,,,
-idea_343c8885b70f:feasibility:p5,feasibility,1.0,0.87,,,,
-idea_1068096c388c:feasibility:p2,feasibility,2.0,0.87,,,,
-idea_343c8885b70f:feasibility:p1,feasibility,4.0,0.87,,,,
-idea_04fa2948bf1c:feasibility:p1,feasibility,5.0,0.87,,,,
-idea_2c482b63de0d:feasibility:none,feasibility,abstain,0.0,,,,
-idea_79e5b3dcaadc:feasibility:p5,feasibility,1.0,0.87,,,,
-idea_1068096c388c:feasibility:p4,feasibility,2.0,0.87,,,,
-idea_04fa2948bf1c:risk:r3,risk,0.0,0.87,,,,
-idea_7d2450ad175c:risk:r2,risk,1.0,0.87,,,,
-idea_7d2450ad175c:risk:r0,risk,2.0,0.87,,,,
-idea_04fa2948bf1c:risk:r2,risk,3.0,0.87,,,,
-idea_04fa2948bf1c:risk:r1,risk,4.0,0.87,,,,
-idea_04fa2948bf1c:risk:r0,risk,5.0,0.87,,,,
-idea_14f4a56de961:risk:none,risk,abstain,0.0,,,,
-idea_1068096c388c:risk:r3,risk,0.0,0.87,,,,
-idea_7d2450ad175c:risk:r1,risk,2.0,0.87,,,,
-idea_1068096c388c:risk:r2,risk,3.0,0.87,,,,
-idea_1068096c388c:risk:r1,risk,4.0,0.87,,,,
-idea_1068096c388c:risk:r0,risk,5.0,0.87,,,,
-idea_343c8885b70f:risk:none,risk,abstain,0.0,,,,
-idea_14f4a56de961:risk:r3,risk,0.0,0.87,,,,
-idea_e071a5b47903:risk:r2,risk,2.0,0.87,,,,
-idea_04fa2948bf1c:learning:l-none-other,learning,1.0,0.87,,,,
-idea_04fa2948bf1c:learning:l-none-match,learning,2.0,0.87,,,,
-idea_04fa2948bf1c:learning:l-half-match,learning,3.0,0.87,,,,
-idea_04fa2948bf1c:learning:l-full-match,learning,4.0,0.87,,,,
-idea_04fa2948bf1c:learning:none,learning,abstain,0.0,,,,
-idea_1068096c388c:learning:l-none-other,learning,1.0,0.87,,,,
-idea_1068096c388c:learning:l-none-match,learning,2.0,0.87,,,,
-idea_04fa2948bf1c:learning:l-half-other,learning,3.0,0.87,,,,
-idea_04fa2948bf1c:learning:l-full-other,learning,4.0,0.87,,,,
-idea_1068096c388c:learning:none,learning,abstain,0.0,,,,
-idea_14f4a56de961:learning:l-none-match,learning,1.0,0.87,,,,
-idea_7d2450ad175c:learning:l-none-match,learning,2.0,0.87,,,,
-idea_1068096c388c:learning:l-half-match,learning,3.0,0.87,,,,
-idea_1068096c388c:learning:l-full-match,learning,4.0,0.87,,,,
-idea_14f4a56de961:learning:none,learning,abstain,0.0,,,,
+example_id,dimension,draft_score,draft_confidence,human_score,human_confidence,checked_by,notes,human_evidence_ids
+idea_04fa2948bf1c:demand_pain:e1,demand_pain,1.0,0.52,0,,salman,The knowledge-base chatbot card lists features and tags without describing a user problem. ,card_c695a7b5f300#c1
+idea_04fa2948bf1c:demand_pain:e2,demand_pain,2.0,0.59,,,,,
+idea_04fa2948bf1c:demand_pain:e3,demand_pain,3.0,0.66,0,,salman,"The chatbot, OCR tool, and scanner establish related activity but contain no report of difficulty querying documents.",card_c695a7b5f300#c1 card_058d1b0ea5be#c0 card_107b80bbf57f#c1
+idea_04fa2948bf1c:demand_pain:e4,demand_pain,4.0,0.73,0,,salman,The chatbot and interface directory show available tools. The excerpts contain no complaints about document Q&A.,card_c695a7b5f300#c1 card_77b4be38215d#c2
+idea_04fa2948bf1c:demand_pain:e6,demand_pain,5.0,0.87,,,,,
+idea_14f4a56de961:demand_pain:none,demand_pain,abstain,0.0,abstain,,salman,The prompt supplies no evidence about difficulty with interview practice.,
+idea_1068096c388c:demand_pain:e1,demand_pain,1.0,0.52,0,,salman,The CSS artwork demonstrates the medium but identifies no problem the proposed artwork would solve.,card_44a9cd688911#c0
+idea_1068096c388c:demand_pain:e2,demand_pain,2.0,0.59,0,,ibrahim,The two examples show challenge participation without identifying a user problem.,card_44a9cd688911#c0 card_9de457c8b0e9#c1
+idea_1068096c388c:demand_pain:e6,demand_pain,3.0,0.87,,,,,
+idea_14f4a56de961:demand_pain:e6,demand_pain,4.0,0.87,2,,ibrahim,One source describes beginners hitting a plateau and another describes difficulty practicing consistently. Dates and stronger recurrence are missing.,card_cd3bdbd23900#c2 card_cccaac3d41a1#c1
+idea_849e3c2e31e6:demand_pain:e4,demand_pain,5.0,0.73,0,,ibrahim,The visual builder and WebGL demo establish related capabilities. Neither excerpt describes a problem with building websites in WebGL.,card_3325c8fbb7cd#c1 card_485297ee6e16#c1
+idea_2c482b63de0d:demand_pain:none,demand_pain,abstain,0.0,abstain,,ibrahim,No cards document a user need for this game engine.,
+idea_14f4a56de961:demand_pain:e1,demand_pain,1.0,0.52,,,,,
+idea_343c8885b70f:demand_pain:e2,demand_pain,2.0,0.59,abstain,,ibrahim,The challenge excerpts provide no usable evidence about translation problems.,
+idea_1068096c388c:demand_pain:e4,demand_pain,3.0,0.73,,,,,
+idea_a5d406dab379:competition:e12,competition,2.0,0.87,3,,salman,Three products overlap the core agent engineering or observability work. The seven-rival feature appears to include broader tools.,card_71a3a1094437#c0 card_bc2d4a4c8da9#c0 card_569f39c39ba7#c1
+idea_a5d406dab379:competition:e6,competition,3.0,0.87,3,,salman,The visible agent engineering and observability alternatives fall in the three-to-four competitor band.,card_71a3a1094437#c0 card_bc2d4a4c8da9#c0 card_569f39c39ba7#c1
+idea_04fa2948bf1c:competition:e12,competition,4.0,0.87,4,,salman,"The knowledge-base chatbot and MaxKB are two close alternatives. The supplied funding feature is low, and neither card establishes a dominant incumbent.",card_c695a7b5f300#c1 card_00b020918db9#c1
+idea_04fa2948bf1c:competition:e6,competition,5.0,0.87,4,,salman,"Both close knowledge-base Q&A alternatives are visible, putting this in the two-competitor band despite the one-rival feature.",card_c695a7b5f300#c1 card_00b020918db9#c1
+idea_1068096c388c:competition:none,competition,abstain,0.0,abstain,,salman,The search returned no comparable product or niche cards.,
+idea_a5d406dab379:competition:e3,competition,3.0,0.87,,,,,
+idea_343c8885b70f:competition:e12,competition,4.0,0.87,abstain,,ibrahim,None of the challenge excerpts identifies a translation competitor.,
+idea_04fa2948bf1c:competition:e3,competition,5.0,0.87,,,,,
+idea_2c482b63de0d:competition:none,competition,abstain,0.0,abstain,,ibrahim,The search returned no game-engine cards from which to judge competition.,
+idea_ee23d69381fb:competition:e12,competition,3.0,0.87,5,,ibrahim,MetaGPT is the one clear direct alternative for AI-assisted programming. The other cards mainly cover broader agent tooling or learning. This score is limited to the supplied evidence.,card_bf60c7277184#c1
+idea_343c8885b70f:competition:e6,competition,4.0,0.87,abstain,,ibrahim,The shown cards do not substantiate the two-competitor feature for translation.,
+idea_04fa2948bf1c:competition:e1,competition,5.0,0.87,,,,,
+idea_343c8885b70f:competition:none,competition,abstain,0.0,,,,,
+idea_343c8885b70f:competition:e3,competition,4.0,0.87,,,,,
+idea_1068096c388c:competition:e12,competition,5.0,0.87,abstain,,ibrahim,"The nearby CSS artworks are challenge entries, and the evidence identifies no comparable product serving the same customer need.",
+idea_a5d406dab379:differentiation:e12,differentiation,0.0,0.87,2,,salman,"The cards already cover observability and evaluation. The gateway bundle is described, but the proposal identifies no specific unmet workflow.",card_bc2d4a4c8da9#c0 card_569f39c39ba7#c1
+idea_fba238c663b3:differentiation:e12,differentiation,3.0,0.87,2,,salman,A self-hosted control plane already runs Codex and Claude Code and lets users review runs. The proposal gives no concrete local workflow it improves.,card_c2fef5ebe44f#c1
+idea_04fa2948bf1c:differentiation:e12,differentiation,5.0,0.87,2,,salman,Both cards overlap the core document Q&A use case. The proposal gives no distinct audience or workflow.,card_c695a7b5f300#c1 card_00b020918db9#c1
+idea_04fa2948bf1c:differentiation:none,differentiation,abstain,0.0,,,,,
+idea_a5d406dab379:differentiation:e6,differentiation,0.0,0.87,2,,salman,The visible alternatives cover key parts of the bundle. The smaller comparison count leaves the proposed advantage equally vague.,card_bc2d4a4c8da9#c0 card_569f39c39ba7#c1
+idea_fba238c663b3:differentiation:e6,differentiation,3.0,0.87,2,,salman,The closest control plane already supports both runtimes and run review. The local-first label alone leaves the gap unclear.,card_c2fef5ebe44f#c1
+idea_04fa2948bf1c:differentiation:e6,differentiation,5.0,0.87,2,,ibrahim,"The chatbot and MaxKB overlap document Q&A, and the proposal gives no concrete gap that those tools leave open.",card_c695a7b5f300#c1 card_00b020918db9#c1
+idea_1068096c388c:differentiation:none,differentiation,abstain,0.0,abstain,,ibrahim,No competitor card was retrieved for a feature comparison.,
+idea_a5d406dab379:differentiation:e2,differentiation,0.0,0.87,,,,,
+idea_fba238c663b3:differentiation:e2,differentiation,3.0,0.87,,,,,
+idea_04fa2948bf1c:differentiation:e2,differentiation,5.0,0.87,,,,,
+idea_2c482b63de0d:differentiation:none,differentiation,abstain,0.0,abstain,,ibrahim,There is no engine comparison card to test whether the proposed combination is distinctive.,
+idea_ab3eea6d7541:differentiation:e12,differentiation,0.0,0.87,0,,ibrahim,"The cited course already offers free, interactive Python learning for beginners, matching the proposed job and audience.",card_5c7134ccd802#c0
+idea_04fa2948bf1c:differentiation:e0,differentiation,5.0,0.87,,,,,
+idea_343c8885b70f:differentiation:e12,differentiation,abstain,0.0,abstain,,ibrahim,The challenge excerpts contain no translator features to compare.,
+idea_7d2450ad175c:feasibility:p5,feasibility,0.0,0.87,0,,salman,"The terminal tracker supports the interface concept. The supplied plan allows 24 of 50.4 hours, a ratio of 0.48.",card_4692e16830db#c0
+idea_04fa2948bf1c:feasibility:p5,feasibility,1.0,0.87,1,,salman,"The reference shows the retrieval and chatbot work involved. The plan allows 24 of 36 estimated hours, a ratio of 0.67.",card_c695a7b5f300#c1
+idea_1068096c388c:feasibility:p1,feasibility,2.0,0.87,2,,salman,"The example illustrates the core CSS art skill, which the profile lacks despite having enough time and compute.",card_44a9cd688911#c0
+idea_7d2450ad175c:feasibility:p1,feasibility,3.0,0.87,3,,salman,"The terminal interface has a precedent. The plan has a 1.19 time ratio, a 0.50 skill match, and fitting compute. Live-feed access is unverified.",card_4692e16830db#c0
+idea_1068096c388c:feasibility:p5,feasibility,4.0,0.87,4,,salman,"The CSS-only example fits the proposed scope. The plan has a 1.43 time ratio, full skill match, and fitting compute.",card_be587a1cfd79#c0
+idea_04fa2948bf1c:feasibility:p0,feasibility,5.0,0.87,5,,ibrahim,"The card illustrates the RAG scope. The supplied plan gives 120 hours for 36 estimated, full skill match, and fitting compute.",card_c695a7b5f300#c1
+idea_04fa2948bf1c:feasibility:none,feasibility,abstain,0.0,,,,,
+idea_a5d406dab379:feasibility:p5,feasibility,0.0,0.87,0,,ibrahim,"The comparison illustrates the project's breadth. The plan gives 24 hours for 60 estimated, a ratio of 0.40, with only a third of the skills matched.",card_569f39c39ba7#c1
+idea_343c8885b70f:feasibility:p5,feasibility,1.0,0.87,,,,,
+idea_1068096c388c:feasibility:p2,feasibility,2.0,0.87,,,,,
+idea_343c8885b70f:feasibility:p1,feasibility,4.0,0.87,abstain,,ibrahim,The truncated proposal and unrelated challenge cards provide no basis for the 43.2-hour translation estimate.,
+idea_04fa2948bf1c:feasibility:p1,feasibility,5.0,0.87,,,,,
+idea_2c482b63de0d:feasibility:none,feasibility,abstain,0.0,abstain,,ibrahim,There is no scoped plan or comparable engine evidence to support the 28.8-hour estimate.,
+idea_79e5b3dcaadc:feasibility:p5,feasibility,1.0,0.87,1,,ibrahim,"The comparable card shows data orchestration work. The plan allows 24 of 43.2 estimated hours, a ratio of 0.56, despite full skill match.",card_6fd8d26853d3#c1
+idea_1068096c388c:feasibility:p4,feasibility,2.0,0.87,,,,,
+idea_04fa2948bf1c:risk:r3,risk,0.0,0.87,abstain,,salman,The proposal raises concerns about medical advice to children and storing their data. The supplied cards contain no evidence on safeguards or applicable rules.,
+idea_7d2450ad175c:risk:r2,risk,1.0,0.87,abstain,,salman,The terminal-app cards give no information about platform terms or privacy for the proposed profile scraping.,
+idea_7d2450ad175c:risk:r0,risk,2.0,0.87,abstain,,salman,The cards do not identify the timing-data source or the terms that apply to its use.,
+idea_04fa2948bf1c:risk:r2,risk,3.0,0.87,,,,,
+idea_04fa2948bf1c:risk:r1,risk,4.0,0.87,abstain,,salman,"The proposal stores location and health records, but the cards give no evidence about data handling or safeguards.",
+idea_04fa2948bf1c:risk:r0,risk,5.0,0.87,,,,,
+idea_14f4a56de961:risk:none,risk,abstain,0.0,abstain,,salman,No supplied card supports a judgment about the risks of the coding-practice resource.,
+idea_1068096c388c:risk:r3,risk,0.0,0.87,,,,,
+idea_7d2450ad175c:risk:r1,risk,2.0,0.87,,,,,
+idea_1068096c388c:risk:r2,risk,3.0,0.87,abstain,,ibrahim,The art cards provide no platform terms or data-handling evidence for the proposed profile scraping.,
+idea_1068096c388c:risk:r1,risk,4.0,0.87,,,,,
+idea_1068096c388c:risk:r0,risk,5.0,0.87,abstain,,ibrahim,The CSS examples show artwork but give no basis to verify the proposed project's lack of privacy or platform risks.,
+idea_343c8885b70f:risk:none,risk,abstain,0.0,abstain,,ibrahim,No provider terms or information on how submitted text is handled are supplied.,
+idea_14f4a56de961:risk:r3,risk,0.0,0.87,abstain,,ibrahim,The coding-practice cards provide no evidence about the medical-advice feature or storage of children's data.,
+idea_e071a5b47903:risk:r2,risk,2.0,0.87,abstain,,ibrahim,The developer-tool excerpts provide no evidence about permissions or privacy for the proposed profile scraping.,
+idea_04fa2948bf1c:learning:l-none-other,learning,1.0,0.87,3,,salman,"Embeddings and retrieval are transferable skills the profile does not yet cover, with moderate portfolio value.",card_c695a7b5f300#c1
+idea_04fa2948bf1c:learning:l-none-match,learning,2.0,0.87,,,,,
+idea_04fa2948bf1c:learning:l-half-match,learning,3.0,0.87,2,,salman,"The card identifies the relevant RAG techniques. The profile already covers the required skills, so this mostly reinforces familiar work.",card_c695a7b5f300#c1
+idea_04fa2948bf1c:learning:l-full-match,learning,4.0,0.87,2,,salman,The project fits the student's interests. Full existing skill overlap and no stated new challenge limit the learning value.,card_c695a7b5f300#c1
+idea_04fa2948bf1c:learning:none,learning,abstain,0.0,,,,,
+idea_1068096c388c:learning:l-none-other,learning,1.0,0.87,,,,,
+idea_1068096c388c:learning:l-none-match,learning,2.0,0.87,2,,salman,"The sample demonstrates CSS art the student can already do, with little new skill practice evident.",card_44a9cd688911#c0
+idea_04fa2948bf1c:learning:l-half-other,learning,3.0,0.87,3,,salman,Building retrieval and document Q&A would add technical skills the student lacks and partially match their interests.,card_c695a7b5f300#c1
+idea_04fa2948bf1c:learning:l-full-other,learning,4.0,0.87,,,,,
+idea_1068096c388c:learning:none,learning,abstain,0.0,abstain,,ibrahim,No card is available to support a score for the learning or portfolio claims.,
+idea_14f4a56de961:learning:l-none-match,learning,1.0,0.87,3,,ibrahim,A structured practice set can build general algorithm skills. The practice-log card supports repeated exposure to different problems.,card_cccaac3d41a1#c1
+idea_7d2450ad175c:learning:l-none-match,learning,2.0,0.87,2,,ibrahim,"The reference illustrates terminal interface work the student already knows, and the proposal gives little evidence of a new skill.",card_4692e16830db#c0
+idea_1068096c388c:learning:l-half-match,learning,3.0,0.87,,,,,
+idea_1068096c388c:learning:l-full-match,learning,4.0,0.87,2,,ibrahim,The CSS project matches the student's interests and uses skills they already have. The scope adds little new learning.,card_be587a1cfd79#c0
+idea_14f4a56de961:learning:none,learning,abstain,0.0,abstain,,ibrahim,No evidence card supports a judgment about skills gained or portfolio value.,

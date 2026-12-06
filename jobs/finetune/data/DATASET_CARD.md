@@ -2,8 +2,8 @@
 
 - **Examples:** 2319 (1828 train / 491 test) from 70 ideas (55 train / 15 test). Spec minimum: 300.
 - **Split by IDEA:** `sha256(idea_id) mod 100 < 80` -> train. Ideas in both splits: **0**.
-- **Hand-checked:** **0** examples (0 in the test split). Spec minimum: 60, evaluated exactly on those. See `review_queue.md`.
-- **Label source:** {"rules@v1 (draft)": 2319}. Draft labels come from the `rules@v1` rubric scorer because no hosted-model key is configured; a human corrects them on the review queue.
+- **Hand-checked:** **60** examples (60 in the test split). Spec minimum: 60, evaluated exactly on those. See `review_queue.md`.
+- **Label source:** {"rules@v1 (draft)": 2259, "human": 60}. Draft labels come from the `rules@v1` rubric scorer because no hosted-model key is configured; a human corrects them on the review queue.
 - **Abstention examples:** 305 (13.2%); the model learns to abstain without evidence.
 - **Leak audit:** {"labelled_ideas_known": 0, "labelled_texts_known": 0, "examples_matching_labelled_set": 0}
 - **Format:** Guide 6.1.4 chat JSONL (`system`, `user`, `assistant`); the assistant content is JSON only and cited ids always
@@ -13,11 +13,11 @@
 
 | dimension | 0 | 1 | 2 | 3 | 4 | 5 | total |
 |---|---|---|---|---|---|---|---|
-| demand_pain | 0 | 55 | 56 | 154 | 72 | 13 | 402 |
-| competition | 0 | 1 | 17 | 37 | 48 | 177 | 329 |
-| differentiation | 65 | 0 | 11 | 14 | 11 | 163 | 325 |
-| feasibility | 15 | 20 | 104 | 9 | 18 | 254 | 480 |
-| risk | 70 | 2 | 16 | 69 | 77 | 46 | 323 |
-| learning | 0 | 123 | 25 | 136 | 120 | 16 | 460 |
+| demand_pain | 6 | 53 | 55 | 153 | 70 | 12 | 402 |
+| competition | 0 | 1 | 16 | 37 | 47 | 176 | 329 |
+| differentiation | 63 | 0 | 17 | 12 | 11 | 161 | 325 |
+| feasibility | 15 | 20 | 104 | 9 | 17 | 254 | 480 |
+| risk | 68 | 1 | 14 | 68 | 76 | 45 | 323 |
+| learning | 0 | 113 | 36 | 137 | 114 | 20 | 460 |
 
-Levels with fewer than 5 examples (documented gaps, not hidden): demand_pain: levels [0]; competition: levels [0, 1]; differentiation: levels [1]; risk: levels [1]; learning: levels [0].
+Levels with fewer than 5 examples (documented gaps, not hidden): competition: levels [0, 1]; differentiation: levels [1]; risk: levels [1]; learning: levels [0].
