@@ -5,12 +5,16 @@ Fill the empty cells at submission. It must match git history: run `bash scripts
 | Area | Member 1: Ibrahim (roll no. ______) | Member 2: Salman (roll no. ______) |
 |---|---|---|
 | Modules owned | M6, M6i, M7, M9, M10, M10t, M11, rubrics | M1, M2, M3, M4, M5, M8, M12, M13, M14 |
-| Pull requests authored / reviewed | authored: ___ / reviewed: ___ | authored: ___ / reviewed: ___ |
-| Approximate hours | ___ | ___ |
+| Commits on `main` (git, 2026-12-01 to 2026-12-05) | 40 (plus 2 by the second identity `ibrahimshaykh`) | 12 |
+| Distinct files touched (git) | 410 | 133 |
+| Pull requests authored / reviewed | authored: ___ / reviewed: ___ (fill from GitHub: `gh pr list --state merged`) | authored: ___ / reviewed: ___ |
+| Approximate hours (own estimate) | ___ | ___ |
 | Signature | | |
 
 Joint work (both): frozen contracts, thin slice, merge-conflict exercise, labelled verdict set, threshold tuning, README, report, decision records, AI-usage log.
 Reviewer of each module (cross-review, from PR history): to be filled from `gh pr list --state merged`.
+
+Note: commit counts above were read from `git log origin/main` on 2026-12-06 and must be re-run (`bash scripts/contribution_report.sh`) just before signing. The Stream B commits are authored as `SalmanAsadDev` and were produced with Codex; both members review and can explain every module.
 
 Declaration: we confirm this table matches the repository history and that each of us can explain the whole system.
 Signed: ____________________ (Ibrahim)   ____________________ (Salman)   Date: __________
