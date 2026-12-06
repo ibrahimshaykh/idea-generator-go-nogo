@@ -1,0 +1,178 @@
+{
+ "lab_001": {
+  "design_intent": "clear_go",
+  "pair": null
+ },
+ "lab_002": {
+  "design_intent": "clear_go",
+  "pair": null
+ },
+ "lab_003": {
+  "design_intent": "clear_go",
+  "pair": null
+ },
+ "lab_004": {
+  "design_intent": "clear_go",
+  "pair": null
+ },
+ "lab_005": {
+  "design_intent": "clear_go",
+  "pair": null
+ },
+ "lab_006": {
+  "design_intent": "clear_go",
+  "pair": null
+ },
+ "lab_007": {
+  "design_intent": "clear_go",
+  "pair": null
+ },
+ "lab_008": {
+  "design_intent": "clear_go",
+  "pair": null
+ },
+ "lab_009": {
+  "design_intent": "clear_go",
+  "pair": null
+ },
+ "lab_010": {
+  "design_intent": "clear_go",
+  "pair": null
+ },
+ "lab_011": {
+  "design_intent": "no_go",
+  "pair": null
+ },
+ "lab_012": {
+  "design_intent": "no_go",
+  "pair": null
+ },
+ "lab_013": {
+  "design_intent": "no_go",
+  "pair": null
+ },
+ "lab_014": {
+  "design_intent": "gate_risk",
+  "pair": null
+ },
+ "lab_015": {
+  "design_intent": "gate_risk",
+  "pair": null
+ },
+ "lab_016": {
+  "design_intent": "gate_risk",
+  "pair": null
+ },
+ "lab_017": {
+  "design_intent": "gate_clone",
+  "pair": null
+ },
+ "lab_018": {
+  "design_intent": "gate_clone",
+  "pair": null
+ },
+ "lab_019": {
+  "design_intent": "gate_hours",
+  "pair": null
+ },
+ "lab_020": {
+  "design_intent": "gate_hours",
+  "pair": null
+ },
+ "lab_021": {
+  "design_intent": "borderline",
+  "pair": null
+ },
+ "lab_022": {
+  "design_intent": "borderline",
+  "pair": null
+ },
+ "lab_023": {
+  "design_intent": "borderline",
+  "pair": null
+ },
+ "lab_024": {
+  "design_intent": "borderline",
+  "pair": null
+ },
+ "lab_025": {
+  "design_intent": "borderline",
+  "pair": null
+ },
+ "lab_026": {
+  "design_intent": "borderline",
+  "pair": null
+ },
+ "lab_027": {
+  "design_intent": "borderline",
+  "pair": null
+ },
+ "lab_028": {
+  "design_intent": "borderline",
+  "pair": null
+ },
+ "lab_029": {
+  "design_intent": "thin_evidence",
+  "pair": null
+ },
+ "lab_030": {
+  "design_intent": "thin_evidence",
+  "pair": null
+ },
+ "lab_031": {
+  "design_intent": "thin_evidence",
+  "pair": null
+ },
+ "lab_032": {
+  "design_intent": "thin_evidence",
+  "pair": null
+ },
+ "lab_033": {
+  "design_intent": "thin_evidence",
+  "pair": null
+ },
+ "lab_034": {
+  "design_intent": "thin_evidence",
+  "pair": null
+ },
+ "lab_035": {
+  "design_intent": "thin_evidence",
+  "pair": null
+ },
+ "lab_036": {
+  "design_intent": "thin_evidence",
+  "pair": null
+ },
+ "lab_037": {
+  "design_intent": "pair_low_hours",
+  "pair": "lab_038"
+ },
+ "lab_038": {
+  "design_intent": "pair_high_hours",
+  "pair": "lab_037"
+ },
+ "lab_039": {
+  "design_intent": "pair_low_hours",
+  "pair": "lab_040"
+ },
+ "lab_040": {
+  "design_intent": "pair_high_hours",
+  "pair": "lab_039"
+ },
+ "lab_041": {
+  "design_intent": "pair_low_hours",
+  "pair": "lab_042"
+ },
+ "lab_042": {
+  "design_intent": "pair_high_hours",
+  "pair": "lab_041"
+ },
+ "lab_043": {
+  "design_intent": "pair_low_hours",
+  "pair": "lab_044"
+ },
+ "lab_044": {
+  "design_intent": "pair_high_hours",
+  "pair": "lab_043"
+ }
+}
