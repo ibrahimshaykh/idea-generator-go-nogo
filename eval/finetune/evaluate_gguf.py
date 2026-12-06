@@ -60,12 +60,16 @@ def main(model_path: str, cache: Path = Path("gguf_answers.jsonl"), on_save: Cal
         print(f"no model at {model_path}", file=sys.stderr)
         return 1
     local([{"role": "system", "content": "ok"}, {"role": "user", "content": "ok"}])  # fail now if the model cannot load
-    examples = ev.load_examples(False)
+    checked = sum(1 for x in (ev.DATA / "meta.jsonl").read_text(encoding="utf-8").splitlines() if x.strip() and json.loads(x)["checked"])
+    only_checked = checked >= 60  # the spec evaluates on the hand-checked rows when there are enough
+    examples = ev.load_examples(only_checked)
     result = run(local, examples, cache, on_save=on_save)
     results = {"rules@v1": ev.evaluate(ev.rules_generator(), examples), "fine-tuned (published GGUF)": result}
-    basis = f"{result['examples']} held-out test examples, labels = DRAFT labels from `rules@v1` (not human-checked)"
+    basis = f"{result['examples']} held-out test examples, labels = " + (
+        "human-checked" if only_checked else "DRAFT labels from `rules@v1` (not human-checked)"
+    )
     out = HERE / "RESULTS_gguf.md"
-    out.write_text(ev.render(results, basis, 0), encoding="utf-8", newline="\n")
+    out.write_text(ev.render(results, basis, checked), encoding="utf-8", newline="\n")
     print(out.read_text(encoding="utf-8"))
     return 0
 
