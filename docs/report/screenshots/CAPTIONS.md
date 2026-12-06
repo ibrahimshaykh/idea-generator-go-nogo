@@ -1,0 +1,27 @@
+# Screenshot captions (one line each; files named NN_name.png in this folder)
+
+Status: **[TBC]** = not captured yet. Existing evidence images are in `docs/handover/ibrahim/evidence/`.
+
+| # | File | Caption | Status |
+|---|---|---|---|
+| 01 | 01_protected_main.png | Figure 1. Protected `main` settings and a pull request listing its required checks. | [TBC] |
+| 02 | 02_merge_conflict.png | Figure 2. The merge-conflict pull request, conflict shown then resolved. | [TBC] |
+| 03 | 03_actions_green.png | Figure 3. A green GitHub Actions run. | [TBC] |
+| 04 | 04_actions_failing.png | Figure 4. A failing GitHub Actions run on a deliberate failing PR. | [TBC] |
+| 05 | 05_jenkins_green.png | Figure 5. A green Jenkins run through Build, Push, Deploy and Smoke. | exists (`evidence/05_jenkins_green.png`); repeat on current `main` |
+| 06 | 06_jenkins_failing.png | Figure 6. A failing Jenkins run printing "Pipeline failed, nothing promoted". | exists (`evidence/06_jenkins_failing.png`); repeat on current `main` |
+| 07 | 07_pods_running.png | Figure 7. All pods running in namespace `idea-validator`. | [TBC] |
+| 08 | 08_rollout.png | Figure 8. Rollout of the gateway deployment. | [TBC] |
+| 09 | 09_rollback.png | Figure 9. Rollback with `kubectl rollout undo` and the revision history. | [TBC] |
+| 10 | 10_networkpolicy.png | Figure 10. NetworkPolicy test: fails from a non-M5 pod, works from M5. | [TBC] |
+| 11 | 11_ui_profile.png | Figure 11. Profile page. | [TBC] |
+| 12 | 12_ui_discover.png | Figure 12. Discover results with verdicts. | [TBC] |
+| 13 | 13_ui_verdict_card.png | Figure 13. Verdict card with gates, scores, evidence links, confidence and stability. | [TBC] |
+| 14 | 14_ui_challenge.png | Figure 14. Challenge on a claim: defended or removed with evidence. | [TBC] |
+| 15 | 15_ui_whatif_v2.png | Figure 15. What-would-make-GO applied, giving version 2. | [TBC] |
+| 16 | 16_ui_insufficient.png | Figure 16. INSUFFICIENT EVIDENCE card stating what was missing. | [TBC] |
+| 17 | 17_trace.png | Figure 17. A run trace. | [TBC] |
+| 18 | 18_dashboard.png | Figure 18. The AgenticOps dashboard. | [TBC] |
+| 19 | 19_drift_report.png | Figure 19. A drift report. | [TBC] |
+| 20 | 20_retrieval.png | Figure 20. Retrieval result: recall@5 and MRR on 31 queries. | [TBC] (`pytest eval/retrieval` output) |
+| 21 | 21_finetune_comparison.png | Figure 21. Fine-tuning comparison of rules, base, fine-tuned and hosted models. | [TBC] (`eval/finetune/RESULTS.md`) |
