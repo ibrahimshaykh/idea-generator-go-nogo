@@ -1,6 +1,6 @@
 """Score every labelled idea through M9 (validators) and write the verdict request bodies that tune_thresholds.py replays.
 
-Needs validators (VALIDATORS_URL, default http://127.0.0.1:8022) running with kb and scorer behind it.
+Needs validators (set VALIDATORS_URL to its base URL) running with kb and scorer behind it.
 Run: python jobs/evaluation/score_labelled.py [--ideas eval/labelled/ideas.jsonl] [--out eval/results/tuning/scores.json]
 """
 
@@ -26,13 +26,18 @@ def main() -> int:
     parser.add_argument("--ideas", type=Path, default=ROOT / "eval" / "labelled" / "ideas.jsonl")
     parser.add_argument("--out", type=Path, default=ROOT / "eval" / "results" / "tuning" / "scores.json")
     args = parser.parse_args()
-    base = os.environ.get("VALIDATORS_URL", "http://127.0.0.1:8022").rstrip("/")
+    base = os.environ["VALIDATORS_URL"].rstrip("/")
     bodies = {}
     for line in args.ideas.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         row = json.loads(line)
-        validated = post(f"{base}/validate-idea", {"idea": {"title": row["idea"][:80], "text": row["idea"]}, "profile": row["profile"], "run_id": row["idea_id"]})
+        payload = {
+            "idea": {"title": row["idea"][:80], "text": row["idea"]},
+            "profile": row["profile"],
+            "run_id": row["idea_id"],
+        }
+        validated = post(f"{base}/validate-idea", payload)
         bodies[row["idea_id"]] = {
             "idea_id": row["idea_id"], "version": 1, "run_id": row["idea_id"], "profile": row["profile"],
             "scores": validated["scores"], "gate_inputs": validated["gate_inputs"], "objections": [],
