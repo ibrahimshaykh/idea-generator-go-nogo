@@ -1,7 +1,8 @@
 # Training on a free Colab T4
 
-Open [colab_train.ipynb in Colab](https://colab.research.google.com/github/ibrahimshaykh/idea-generator-go-nogo/blob/ibrahim/colab-training/jobs/finetune/colab_train.ipynb).
-After this branch is merged, replace the branch name in the link and in the first cell with `main`.
+Open [colab_train.ipynb in Colab](https://colab.research.google.com/github/ibrahimshaykh/idea-generator-go-nogo/blob/main/jobs/finetune/colab_train.ipynb).
+To evaluate the already published model without training, open
+[colab_eval.ipynb in Colab](https://colab.research.google.com/github/ibrahimshaykh/idea-generator-go-nogo/blob/main/jobs/finetune/colab_eval.ipynb).
 
 The notebook trains the model, exports a q8_0 GGUF (the scorer loads GGUF through `llama-cpp-python`; q8_0 also fits the 2 GB
 limit of a release asset), and only then compares it with the base model and the rule baseline.

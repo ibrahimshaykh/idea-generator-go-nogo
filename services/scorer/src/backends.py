@@ -8,6 +8,7 @@ crashing. Every fallback is counted and recorded."""
 from __future__ import annotations
 
 import json
+import os
 from collections import Counter
 from collections.abc import Callable
 from typing import Any, Protocol
@@ -46,7 +47,8 @@ class LocalBackend:
         except ImportError as exc:
             raise BackendUnavailable("llama-cpp-python is not installed in this image") from exc
         try:
-            self._llm = Llama(model_path=self.model_path, n_ctx=2048, verbose=False)
+            layers = int(os.environ.get("MODEL_GPU_LAYERS", "0"))  # -1 puts every layer on the GPU; the cluster runs on CPU
+            self._llm = Llama(model_path=self.model_path, n_ctx=2048, n_gpu_layers=layers, verbose=False)
         except (ValueError, OSError) as exc:
             raise BackendUnavailable(f"cannot load {self.model_path}: {exc}") from exc
 
@@ -54,7 +56,10 @@ class LocalBackend:
         if self._llm is None:
             self.load()
         assert self._llm is not None  # load() sets it or raises
-        out = self._llm.create_chat_completion(messages=messages, temperature=0, max_tokens=300)
+        try:
+            out = self._llm.create_chat_completion(messages=messages, temperature=0, max_tokens=300)
+        except ValueError as exc:  # llama.cpp raises this for a prompt longer than the context window
+            raise BackendUnavailable(f"local call failed: {exc}") from exc
         return str(out["choices"][0]["message"]["content"])
 
 
