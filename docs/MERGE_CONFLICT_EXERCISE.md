@@ -5,7 +5,7 @@ Owner: JOINT. Scheduled: Week 4, Friday joint session (harness/30, issue J-2). S
 
 ## Sacrificial section (both members edit ONLY the line marked `CONFLICT-LINE`)
 ```
-Team motto: CONFLICT-LINE original text before the exercise
+Team motto: ship it fast (Salman)
 ```
 
 ## Steps
