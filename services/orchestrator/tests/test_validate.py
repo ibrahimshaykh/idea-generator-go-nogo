@@ -279,3 +279,23 @@ def test_discover_stops_at_tokens_cap_before_calling_model(monkeypatch):
             assert errors == [{"code": "BUDGET_EXCEEDED", "message": "Discover reached the tokens cap"}]
         finally:
             client.portal.call(debate.close)
+
+
+@pytest.mark.parametrize(("decision", "cost"), [("approved", 0.21), ("declined", 0.0)])
+def test_approved_deep_search_is_charged_to_the_run_cost(decision, cost):
+    policy = yaml.safe_load(Path("config/budgets.yaml").read_text(encoding="utf-8"))
+    policy["deep_search_estimate_usd"] = 0.21
+
+    def mock(request):
+        if request.url.path == "/scout":
+            return httpx.Response(200, json={})
+        return httpx.Response(200, json={"items": []})
+
+    urls = {name: f"http://{name}" for name in ("persistence", "kb", "scouts")}
+    backends = Backends(urls, policy["timeouts_s"], policy["retries"]["max"], transport=httpx.MockTransport(mock))
+    work = Workflow(MemoryRuns(), backends, policy, "r1", "w1")
+    run = Run("run_1", "u_1", "validate", {}, phase="evidence")
+    run.context = {"idea": {"text": "An offline planner.", "title": "Planner"}, "evidence": [], "deep_search": decision}
+    import asyncio
+    assert asyncio.run(work.search_deep(run)) is True
+    assert run.spent["cost_micro_usd"] / 1_000_000 == cost

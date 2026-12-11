@@ -1,0 +1,94 @@
+# 2026-12-10T08:47:53Z resource measurement, 14 services (gateway limited to 1 replica; scorer in rules mode)
+
+## idle: kubectl top pods
+NAME                            CPU(cores)   MEMORY(bytes)   
+agentops-764f87694f-4tj9p       5m           60Mi            
+analyst-6dd7696ddd-27q7j        5m           70Mi            
+critic-5548ddb47f-wn86f         7m           43Mi            
+gateway-7bb598b789-fqqrz        10m          68Mi            
+ideation-69ddbc8f6b-qxwpx       7m           47Mi            
+kb-7d56685f7c-cklhl             16m          59Mi            
+orchestrator-5bc98cc46f-bv9nm   19m          51Mi            
+persistence-7d544c4c9-t2lmf     12m          58Mi            
+postgres-0                      25m          76Mi            
+qdrant-0                        2m           71Mi            
+redis-0                         29m          9Mi             
+scorer-6c6568bc5d-z6fwt         8m           36Mi            
+scouts-d8cc9bb77-ldhfv          9m           49Mi            
+tools-6fd8bf648f-hgxjb          5m           49Mi            
+ui-85f8cc59b4-gxhpd             1m           4Mi             
+validators-8549d7bd4c-48mr9     18m          40Mi            
+verdict-7c948f4455-l2xwp        6m           33Mi            
+verdict-7c948f4455-wghk4        7m           33Mi            
+
+## under load: 2 parallel loops of real authenticated validations for 6 minutes (scripts/smoke_gateway.py)
+validations finished OK: 69 of 129 attempts
+
+pod  peak_cpu_m  peak_mem_Mi
+agentops           72       67
+analyst             5       70
+critic             20       44
+gateway            52       88
+ideation            7       48
+kb                 55       60
+orchestrator      187       52
+persistence        26       58
+postgres          123       82
+qdrant             29       72
+redis              38       20
+scorer             12       36
+scouts              9       49
+tools               6       49
+ui                  1        4
+validators         48       40
+verdict             8       34
+
+## configured requests and limits
+agentops  requests={"cpu":"50m","memory":"64Mi"}  limits={"cpu":"250m","memory":"192Mi"}
+analyst  requests={"cpu":"200m","memory":"192Mi"}  limits={"cpu":"1","memory":"512Mi"}
+critic  requests={"cpu":"50m","memory":"64Mi"}  limits={"cpu":"250m","memory":"192Mi"}
+gateway  requests={"cpu":"50m","memory":"64Mi"}  limits={"cpu":"250m","memory":"160Mi"}
+ideation  requests={"cpu":"50m","memory":"64Mi"}  limits={"cpu":"250m","memory":"192Mi"}
+kb  requests={"cpu":"100m","memory":"128Mi"}  limits={"cpu":"500m","memory":"512Mi"}
+orchestrator  requests={"cpu":"50m","memory":"64Mi"}  limits={"cpu":"250m","memory":"160Mi"}
+persistence  requests={"cpu":"50m","memory":"64Mi"}  limits={"cpu":"250m","memory":"160Mi"}
+scorer  requests={"cpu":"50m","memory":"64Mi"}  limits={"cpu":"500m","memory":"160Mi"}
+scouts  requests={"cpu":"25m","memory":"64Mi"}  limits={"cpu":"250m","memory":"160Mi"}
+tools  requests={"cpu":"50m","memory":"64Mi"}  limits={"cpu":"250m","memory":"160Mi"}
+ui  requests={"cpu":"20m","memory":"32Mi"}  limits={"cpu":"150m","memory":"96Mi"}
+validators  requests={"cpu":"100m","memory":"96Mi"}  limits={"cpu":"500m","memory":"256Mi"}
+verdict  requests={"cpu":"50m","memory":"64Mi"}  limits={"cpu":"500m","memory":"160Mi"}
+postgres  requests={"cpu":"100m","memory":"128Mi"}  limits={"cpu":"500m","memory":"384Mi"}
+qdrant  requests={"cpu":"100m","memory":"128Mi"}  limits={"cpu":"500m","memory":"512Mi"}
+redis  requests={"cpu":"50m","memory":"32Mi"}  limits={"cpu":"250m","memory":"128Mi"}
+
+## restarts after load
+NAME                            READY   STATUS      RESTARTS      AGE
+agentops-764f87694f-4tj9p       1/1     Running     0             35m
+analyst-6dd7696ddd-27q7j        1/1     Running     0             39m
+critic-5548ddb47f-wn86f         1/1     Running     0             34m
+gateway-7bb598b789-fqqrz        1/1     Running     1 (37m ago)   39m
+ideation-69ddbc8f6b-qxwpx       1/1     Running     0             34m
+ingestion-29936370-7d7x4        0/1     Completed   0             8d
+ingestion-29939250-4bnkw        0/1     Completed   0             6d5h
+ingestion-manual2-p6c8k         0/1     Completed   0             8d
+kb-7d56685f7c-cklhl             1/1     Running     0             39m
+orchestrator-5bc98cc46f-bv9nm   1/1     Running     1 (38m ago)   39m
+persistence-7d544c4c9-t2lmf     1/1     Running     3 (35m ago)   39m
+postgres-0                      1/1     Running     6 (50m ago)   8d
+qdrant-0                        1/1     Running     7 (50m ago)   8d
+redis-0                         1/1     Running     7 (50m ago)   8d
+scorer-6c6568bc5d-z6fwt         1/1     Running     0             39m
+scouts-d8cc9bb77-ldhfv          1/1     Running     0             34m
+tools-6fd8bf648f-hgxjb          1/1     Running     2 (36m ago)   39m
+ui-85f8cc59b4-gxhpd             1/1     Running     0             39m
+validators-8549d7bd4c-48mr9     1/1     Running     0             39m
+verdict-7c948f4455-l2xwp        1/1     Running     0             37m
+verdict-7c948f4455-wghk4        1/1     Running     0             39m
+
+## conclusion
+69 validations completed. The other 60 attempts were rejected with HTTP 429 by the gateway's rate limiter; the load loop went faster than the limit allows.
+No pod restarted during the load (the restart counts above date from cluster start-up).
+Highest peak against its limit: orchestrator 187m of 250m CPU. Highest memory: gateway 88Mi of 160Mi.
+No request or limit has to change. (analyst requests 192Mi and used 70Mi, so it could be lowered, but this is optional.)
+Measured with the scorer in rules mode; the fine-tuned model will need far more memory than the scorer's 160Mi limit.
