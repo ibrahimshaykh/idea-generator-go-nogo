@@ -46,7 +46,8 @@ def analyse(cards: list[dict[str, Any]], today: date, k: int = 48) -> dict[str, 
             from .trends import window
 
             s = [{"month": m.isoformat(), "launches": 0, "mentions": 0} for m in window(today)]
-        verdict = classify(s, len(niche.members), p75, len(funding))
+        # the current month is still filling up (on the 1st it is empty), so trends are judged on complete months only
+        verdict = classify(s[:-1], len(niche.members), p75, len(funding))
         rank = sum(1 for x in sizes if x <= len(niche.members)) / len(sizes)
         out_niches.append(
             {

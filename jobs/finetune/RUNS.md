@@ -12,7 +12,7 @@ Two runs exist (below). The published model is the second one, and it has no com
 | `python jobs/finetune/train.py --dry-run` plan | done (settings, token budget, dataset hashes) |
 | Training run, merged weights, SHA-256 of the exported zip (`MODEL_SHA256`) | done (Colab T4, 2026-12-05) |
 | Release asset `scorer-lora-v1` | published (second run), asset digest matches `MODEL_SHA256` |
-| Base vs fine-tuned comparison of the published model | **not done** |
+| Comparison of the published model on the 60 hand-checked rows | done for rules vs fine-tuned (2026-12-10, `eval/finetune/RESULTS.md`); base and hosted not run |
 
 ## Run 2026-12-05 09:56 UTC: trained
 
