@@ -1,0 +1,4 @@
+# 2026-12-10T08:20:58Z bash scripts/smoke_test.sh
+deployment "gateway" successfully rolled out
+SMOKE OK GO 81.0 (run_cf3868d593464c05a68d30efbebc3aed)
+exit 0

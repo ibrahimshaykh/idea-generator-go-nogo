@@ -1,0 +1,23 @@
+# 2026-12-10T08:20:57Z kubectl get pods -n idea-validator -o wide (images tagged 48508e6 + local analyst fix)
+NAME                            READY   STATUS      RESTARTS        AGE     IP             NODE             NOMINATED NODE   READINESS GATES
+agentops-764f87694f-4tj9p       1/1     Running     0               2m3s    10.244.12.54   idea-validator   <none>           <none>
+analyst-6dd7696ddd-27q7j        1/1     Running     0               6m42s   10.244.12.11   idea-validator   <none>           <none>
+critic-5548ddb47f-wn86f         1/1     Running     0               95s     10.244.12.35   idea-validator   <none>           <none>
+gateway-7bb598b789-fqqrz        1/1     Running     1 (4m30s ago)   6m31s   10.244.12.5    idea-validator   <none>           <none>
+ideation-69ddbc8f6b-qxwpx       1/1     Running     0               68s     10.244.12.32   idea-validator   <none>           <none>
+ingestion-29936370-7d7x4        0/1     Completed   0               8d      <none>         idea-validator   <none>           <none>
+ingestion-29939250-4bnkw        0/1     Completed   0               6d4h    <none>         idea-validator   <none>           <none>
+ingestion-manual2-p6c8k         0/1     Completed   0               8d      <none>         idea-validator   <none>           <none>
+kb-7d56685f7c-cklhl             1/1     Running     0               6m34s   10.244.12.17   idea-validator   <none>           <none>
+orchestrator-5bc98cc46f-bv9nm   1/1     Running     1 (4m51s ago)   6m33s   10.244.12.47   idea-validator   <none>           <none>
+persistence-7d544c4c9-t2lmf     1/1     Running     3 (2m25s ago)   6m30s   10.244.12.48   idea-validator   <none>           <none>
+postgres-0                      1/1     Running     6 (17m ago)     8d      10.244.12.1    idea-validator   <none>           <none>
+qdrant-0                        1/1     Running     7 (17m ago)     8d      10.244.12.31   idea-validator   <none>           <none>
+redis-0                         1/1     Running     7 (17m ago)     8d      10.244.12.51   idea-validator   <none>           <none>
+scorer-6c6568bc5d-z6fwt         1/1     Running     0               6m28s   10.244.12.53   idea-validator   <none>           <none>
+scouts-d8cc9bb77-ldhfv          1/1     Running     0               54s     10.244.12.19   idea-validator   <none>           <none>
+tools-6fd8bf648f-hgxjb          1/1     Running     2 (2m59s ago)   6m22s   10.244.12.63   idea-validator   <none>           <none>
+ui-85f8cc59b4-gxhpd             1/1     Running     0               6m20s   10.244.12.52   idea-validator   <none>           <none>
+validators-8549d7bd4c-48mr9     1/1     Running     0               6m12s   10.244.12.33   idea-validator   <none>           <none>
+verdict-7c948f4455-l2xwp        1/1     Running     0               4m45s   10.244.12.42   idea-validator   <none>           <none>
+verdict-7c948f4455-wghk4        1/1     Running     0               6m6s    10.244.12.60   idea-validator   <none>           <none>

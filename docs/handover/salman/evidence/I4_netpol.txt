@@ -1,0 +1,136 @@
+# 2026-12-10T09:38:16Z bash scripts/netpol_test.sh WITH NetworkPolicies
+NAME                     POD-SELECTOR           AGE
+allow-dns                <none>                 6d23h
+allow-internet-m5-only   egress-internet=true   6d23h
+allow-intra-namespace    egress-intra=true      6d23h
+default-deny-egress      <none>                 6d23h
+ui-to-gateway-only       app=ui                 6d23h
+
+== 1) non-M5 pod (gateway) -> https://example.com  (expected: FAIL) ==
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/local/lib/python3.12/http/client.py", line 1336, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1382, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1331, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1091, in _send_output
+    self.send(msg)
+  File "/usr/local/lib/python3.12/http/client.py", line 1035, in send
+    self.connect()
+  File "/usr/local/lib/python3.12/http/client.py", line 1470, in connect
+    super().connect()
+  File "/usr/local/lib/python3.12/http/client.py", line 1001, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/usr/local/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1392, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error timed out>
+command terminated with exit code 1
+RESULT: blocked as expected
+== 2) M5 pod (tools) -> https://example.com  (expected: SUCCESS) ==
+HTTP 200
+RESULT: M5 reaches the internet as expected
+== 3) in-cluster traffic still works: gateway -> orchestrator ==
+b'{"status":"ok","service":"orchestrator"}'
+exit 0
+
+# 2026-12-10T09:38:48Z all NetworkPolicies deleted, same test (the gateway is now expected to reach the internet)
+networkpolicy.networking.k8s.io "allow-dns" deleted from idea-validator namespace
+networkpolicy.networking.k8s.io "allow-internet-m5-only" deleted from idea-validator namespace
+networkpolicy.networking.k8s.io "allow-intra-namespace" deleted from idea-validator namespace
+networkpolicy.networking.k8s.io "default-deny-egress" deleted from idea-validator namespace
+networkpolicy.networking.k8s.io "ui-to-gateway-only" deleted from idea-validator namespace
+== 1) non-M5 pod (gateway) -> https://example.com  (expected: FAIL) ==
+REACHED
+RESULT: UNEXPECTED SUCCESS -> policy NOT enforced
+exit 1
+
+# 2026-12-10T09:39:09Z policies re-applied from k8s/_shared/networkpolicy.yaml
+networkpolicy.networking.k8s.io/default-deny-egress created
+networkpolicy.networking.k8s.io/allow-dns created
+networkpolicy.networking.k8s.io/allow-intra-namespace created
+networkpolicy.networking.k8s.io/ui-to-gateway-only created
+networkpolicy.networking.k8s.io/allow-internet-m5-only created
+== 1) non-M5 pod (gateway) -> https://example.com  (expected: FAIL) ==
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/local/lib/python3.12/http/client.py", line 1336, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1382, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1331, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1091, in _send_output
+    self.send(msg)
+  File "/usr/local/lib/python3.12/http/client.py", line 1035, in send
+    self.connect()
+  File "/usr/local/lib/python3.12/http/client.py", line 1470, in connect
+    super().connect()
+  File "/usr/local/lib/python3.12/http/client.py", line 1001, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/usr/local/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1392, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error timed out>
+command terminated with exit code 1
+RESULT: blocked as expected
+== 2) M5 pod (tools) -> https://example.com  (expected: SUCCESS) ==
+HTTP 200
+RESULT: M5 reaches the internet as expected
+== 3) in-cluster traffic still works: gateway -> orchestrator ==
+b'{"status":"ok","service":"orchestrator"}'
+exit 0

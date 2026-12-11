@@ -305,6 +305,8 @@ class Workflow:
             await self.emit(run, "approval_required", run.pending_approval)
             return False
         if decision != "declined":
+            # ponytail: charges the policy estimate, not a metered bill; meter real spend when a paid source exists
+            await self.charge(run, cost_micro_usd=round(estimate * COST_UNIT))
             collection = await self.tool(run, "scouts", "POST", "/scout", body={
                 "source": "hackernews", "query": run.context["idea"]["title"], "run_id": run.run_id,
             })
